@@ -1,13 +1,15 @@
 # We are DIGITAL VEIL
 We research, validate, design and build digital products for some of the world’s most successful brands.
 
-## Guides: cost-efficient AI at scale
+## The AI Engineering Handbook
 
-Practical, local-first examples for building and orchestrating AI with open-source tooling, measured cost and quality, and greater control for users.
+Practical, local-first guides for using, building, evaluating and training AI systems. Explore the [live academy](https://digitalveil.co.uk/guides/), [four-track curriculum](guides/CURRICULUM.md), and [machine-readable catalogue](guides/catalogue.json).
 
 1. [Turn messy notes into to-do lists with local AI](guides/01-model-routing/README.md) — a local personal to-do assistant with Qwen and Inkling 2 Mini.
 
 2. [Build your own personal admin agent](guides/02-personal-admin-agent/README.md) — a local weekly briefing with source evidence, draft replies and versioned rules.
+
+3. [Train your first language model from scratch](guides/03-train-first-language-model/README.md) — train and evaluate a tiny character bigram model on a CPU, with no dependencies.
 
 # TODO
 
