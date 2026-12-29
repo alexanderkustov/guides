@@ -1,0 +1,31 @@
+/* Academy learning paths and lesson progression */
+.path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.path-overview{display:flex;flex-direction:column;gap:8px;min-width:0}
+.path-overview h3,.path-overview p{margin:0}
+.path-overview .path-audience{font-size:.84rem;color:var(--muted);font-weight:600}
+.path-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto;padding-top:8px}
+.path-actions .button{font-size:.79rem;white-space:normal;text-align:center}
+.path-actions .text-link{display:inline-flex;min-height:44px;align-items:center;font-size:.85rem}
+.path-lessons{scroll-margin-top:24px;margin:32px 0 44px}
+.path-lessons[hidden]{display:none!important}
+.path-heading{padding:16px 0 12px;border-top:3px solid #000}
+.path-heading .eyebrow{color:var(--muted);margin:0 0 4px}
+.path-heading h3{font-size:clamp(1.45rem,3vw,1.95rem);margin:0 0 8px}
+.path-heading p:last-child{margin:0}
+.path-lessons .guide-card{border-width:2px;padding:clamp(14px,3vw,25px)}
+.path-lessons .guide-card h4{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;line-height:1.2;font-size:clamp(1.25rem,2.8vw,1.7rem);margin:12px 0 8px}
+.path-lessons .guide-card .card-byline{margin-bottom:8px}
+.lesson-prep{border-left:3px solid #000;padding:10px 14px;background:#fff2b5;margin:16px 0;font-size:.92rem;overflow-wrap:anywhere}
+.lesson-prep p{margin:0 0 6px}.lesson-prep p:last-child{margin:0}
+.lesson-prep a{font-weight:600}
+.lesson-navigation{margin:32px 0;border-top:3px solid #000;padding-top:16px}
+.lesson-navigation .eyebrow{color:var(--muted)}
+.lesson-nav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson-nav-link{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px;border:2px solid #000;background:#fff;text-decoration:none;padding:16px;min-height:88px;overflow-wrap:anywhere}
+.lesson-nav-link:hover{background:#fff2b5}
+.lesson-nav-link:last-child{background:#fff2b5}
+.lesson-nav-link:last-child:hover{background:var(--yellow)}
+.lesson-nav-link span{font:700 .75rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#333}
+.lesson-nav-link strong{line-height:1.35}
+@media(max-width:800px){.path-grid{grid-template-columns:1fr}.path-overview{padding:16px}.path-actions{flex-direction:row;flex-wrap:wrap;align-items:center}}
+@media(max-width:560px){.lesson-nav-grid{grid-template-columns:1fr}.path-lessons .guide-card{padding:16px}.path-heading{padding-top:12px}}

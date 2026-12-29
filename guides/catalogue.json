@@ -4,8 +4,8 @@
   "tracks": [
     {
       "id": "ai-fluency",
-      "title": "AI Fluency",
-      "summary": "Use AI thoughtfully before you automate anything.",
+      "title": "AI foundations",
+      "summary": "Understand why LLMs matter, run a model on your own hardware, and learn to ask for checkable results.",
       "planned": [
         "A practical productivity stack",
         "AI adoption maturity self-assessment"
@@ -17,8 +17,8 @@
     },
     {
       "id": "local-agent",
-      "title": "Local Agent",
-      "summary": "Build assistants that run on your hardware, with rules you own.",
+      "title": "Build useful local AI",
+      "summary": "Build a local assistant from first principles, then add tools, memory, measurable reliability and cost optimisation.",
       "planned": [
         "Local agents 101",
         "Routines and scheduling",
@@ -30,6 +30,27 @@
       "next_topics": [
         "Routines and scheduling",
         "Least privilege and safe tool use"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "under-the-hood",
+      "title": "Build an LLM from scratch",
+      "summary": "Train a tiny statistical model, open it up, then progress through tokenisation, neural prediction, attention and scaling.",
+      "planned": [
+        "Build a subword tokenizer",
+        "Train a neural next-token predictor",
+        "Implement attention from scratch",
+        "Build a miniature GPT-style Transformer",
+        "Pretraining, evaluation and checkpoints",
+        "Instruction tuning and fine-tuning",
+        "Quantisation, inference and serving",
+        "Scaling to distributed training",
+        "Train a reasoning model with a verifier and rewards"
+      ],
+      "next_topics": [
+        "Build a subword tokenizer",
+        "Train a neural next-token predictor"
       ],
       "status": "published"
     },
@@ -48,80 +69,56 @@
       ],
       "next_topics": [],
       "status": "roadmap"
-    },
-    {
-      "id": "under-the-hood",
-      "title": "Under the Hood",
-      "summary": "Train your own language model, then build toward the full LLM stack.",
-      "planned": [
-        "Build a subword tokenizer",
-        "Train a neural next-token predictor",
-        "Implement attention from scratch",
-        "Build a miniature GPT-style Transformer",
-        "Pretraining, evaluation and checkpoints",
-        "Instruction tuning and fine-tuning",
-        "Quantisation, inference and serving",
-        "Scaling to distributed training",
-        "Train a reasoning model with a verifier and rewards"
-      ],
-      "next_topics": [
-        "Build a subword tokenizer",
-        "Train a neural next-token predictor"
-      ],
-      "status": "published"
     }
   ],
   "guides": [
     {
-      "id": "01",
-      "slug": "01-model-routing",
-      "track": "local-agent",
-      "format": "tutorial",
-      "title": "Turn messy notes into to-do lists with local AI",
-      "summary": "Build a small personal to-do assistant with Qwen and Inkling 2 Mini.",
-      "tools": "Python · Ollama",
+      "id": "13",
+      "slug": "13-ai-as-a-product",
+      "track": "ai-fluency",
+      "format": "article",
+      "title": "Why LLMs changed the product, not just the model",
+      "summary": "Understand what changed from traditional ML to language models, and turn a local AI demo into a useful, measurable product.",
+      "tools": "No code · Local AI",
       "status": "published",
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.1",
-      "published_commit": "3c4b4058f896a1d3982865903fedca7e4aebede8",
-      "url": "https://digitalveil.co.uk/guides/01-model-routing/",
-      "markdown_url": "https://digitalveil.co.uk/guides/01-model-routing.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/01-model-routing"
+      "published_commit": "94f5d939540cf361f1da13f476680945f52d33d1",
+      "url": "https://digitalveil.co.uk/guides/13-ai-as-a-product/",
+      "markdown_url": "https://digitalveil.co.uk/guides/13-ai-as-a-product.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/13-ai-as-a-product",
+      "lesson_number": 1,
+      "lesson_count": 3,
+      "previous_guide_id": null,
+      "next_guide_id": "05",
+      "recommended_prerequisite_guide_ids": [],
+      "requirements": "No code. Read first; the optional local-model exercise can wait until Lesson 2."
     },
     {
-      "id": "02",
-      "slug": "02-personal-admin-agent",
-      "track": "local-agent",
+      "id": "05",
+      "slug": "05-first-local-model",
+      "track": "ai-fluency",
       "format": "tutorial",
-      "title": "Build your own personal admin agent",
-      "summary": "Prepare a weekly briefing from bills, appointments and notices, with versioned instructions, tests and draft replies.",
-      "tools": "Python · Ollama",
+      "title": "Your First Local Model",
+      "summary": "Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.",
+      "tools": "Ollama · Python optional",
       "status": "published",
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.1",
-      "published_commit": "7ee402314822ca493f5ed330442b50fce2348027",
-      "url": "https://digitalveil.co.uk/guides/02-personal-admin-agent/",
-      "markdown_url": "https://digitalveil.co.uk/guides/02-personal-admin-agent.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/02-personal-admin-agent"
-    },
-    {
-      "id": "03",
-      "slug": "03-train-first-language-model",
-      "track": "under-the-hood",
-      "format": "lab",
-      "title": "Train your first language model from scratch",
-      "summary": "Predict characters, fit a tiny probability model, save it and evaluate on held-out text. CPU only, no packages.",
-      "tools": "Python · CPU only",
-      "status": "published",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "version": "2026-12-29.2",
-      "published_commit": "b92c067374824d3d64741ac54392223863dc8e6f",
-      "url": "https://digitalveil.co.uk/guides/03-train-first-language-model/",
-      "markdown_url": "https://digitalveil.co.uk/guides/03-train-first-language-model.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/03-train-first-language-model"
+      "published_commit": "68aab9eb633f9812c2e9e5c1323f32c37e4e09bd",
+      "url": "https://digitalveil.co.uk/guides/05-first-local-model/",
+      "markdown_url": "https://digitalveil.co.uk/guides/05-first-local-model.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/05-first-local-model",
+      "lesson_number": 2,
+      "lesson_count": 3,
+      "previous_guide_id": "13",
+      "next_guide_id": "04",
+      "recommended_prerequisite_guide_ids": [
+        "13"
+      ],
+      "requirements": "No programming required. Install Ollama and choose a model that fits your hardware."
     },
     {
       "id": "04",
@@ -138,24 +135,15 @@
       "published_commit": "5b38e817fdeaeb4a0672dca75273f8a0cbaabd39",
       "url": "https://digitalveil.co.uk/guides/04-prompting-playbook/",
       "markdown_url": "https://digitalveil.co.uk/guides/04-prompting-playbook.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/04-prompting-playbook"
-    },
-    {
-      "id": "05",
-      "slug": "05-first-local-model",
-      "track": "local-agent",
-      "format": "tutorial",
-      "title": "Your First Local Model",
-      "summary": "Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.",
-      "tools": "Ollama · Python optional",
-      "status": "published",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "version": "2026-12-29.1",
-      "published_commit": "68aab9eb633f9812c2e9e5c1323f32c37e4e09bd",
-      "url": "https://digitalveil.co.uk/guides/05-first-local-model/",
-      "markdown_url": "https://digitalveil.co.uk/guides/05-first-local-model.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/05-first-local-model"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/04-prompting-playbook",
+      "lesson_number": 3,
+      "lesson_count": 3,
+      "previous_guide_id": "05",
+      "next_guide_id": null,
+      "recommended_prerequisite_guide_ids": [
+        "05"
+      ],
+      "requirements": "No code. An installed local model is useful for the prompt exercises."
     },
     {
       "id": "06",
@@ -172,7 +160,41 @@
       "published_commit": "289016907f9b28f860a7f8e663860e19682a310c",
       "url": "https://digitalveil.co.uk/guides/06-what-an-agent-is/",
       "markdown_url": "https://digitalveil.co.uk/guides/06-what-an-agent-is.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/06-what-an-agent-is"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/06-what-an-agent-is",
+      "lesson_number": 1,
+      "lesson_count": 9,
+      "previous_guide_id": null,
+      "next_guide_id": "02",
+      "recommended_prerequisite_guide_ids": [
+        "05",
+        "04"
+      ],
+      "requirements": "Python 3.10+ for the offline demo; a local model is optional."
+    },
+    {
+      "id": "02",
+      "slug": "02-personal-admin-agent",
+      "track": "local-agent",
+      "format": "tutorial",
+      "title": "Build your own personal admin agent",
+      "summary": "Prepare a weekly briefing from bills, appointments and notices, with versioned instructions, tests and draft replies.",
+      "tools": "Python · Ollama",
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "7ee402314822ca493f5ed330442b50fce2348027",
+      "url": "https://digitalveil.co.uk/guides/02-personal-admin-agent/",
+      "markdown_url": "https://digitalveil.co.uk/guides/02-personal-admin-agent.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/02-personal-admin-agent",
+      "lesson_number": 2,
+      "lesson_count": 9,
+      "previous_guide_id": "06",
+      "next_guide_id": "07",
+      "recommended_prerequisite_guide_ids": [
+        "06"
+      ],
+      "requirements": "Python 3.10+; Ollama and a local model for the AI-assisted version."
     },
     {
       "id": "07",
@@ -189,24 +211,15 @@
       "published_commit": "ec2de0ef5577b5079d35d041f30e0f14a07fc344",
       "url": "https://digitalveil.co.uk/guides/07-local-agent-workspace/",
       "markdown_url": "https://digitalveil.co.uk/guides/07-local-agent-workspace.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/07-local-agent-workspace"
-    },
-    {
-      "id": "08",
-      "slug": "08-build-ai-that-reasons",
-      "track": "under-the-hood",
-      "format": "lab",
-      "title": "Build an AI that reasons",
-      "summary": "Build a small symbolic reasoner, verify its decisions and give a local language model feedback to improve its answers.",
-      "tools": "Python · Ollama optional",
-      "status": "published",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "version": "2026-12-29.1",
-      "published_commit": "039ecc74827153b3c5d3a9930ca2cae03e54bae1",
-      "url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons/",
-      "markdown_url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/08-build-ai-that-reasons"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/07-local-agent-workspace",
+      "lesson_number": 3,
+      "lesson_count": 9,
+      "previous_guide_id": "02",
+      "next_guide_id": "09",
+      "recommended_prerequisite_guide_ids": [
+        "02"
+      ],
+      "requirements": "Python 3.10+; optional Ollama for real model calls."
     },
     {
       "id": "09",
@@ -223,7 +236,15 @@
       "published_commit": "49e820e1f5d8121ad65ab2f38f32a8f0b0f6d4bf",
       "url": "https://digitalveil.co.uk/guides/09-first-mcp-connector/",
       "markdown_url": "https://digitalveil.co.uk/guides/09-first-mcp-connector.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/09-first-mcp-connector"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/09-first-mcp-connector",
+      "lesson_number": 4,
+      "lesson_count": 9,
+      "previous_guide_id": "07",
+      "next_guide_id": "10",
+      "recommended_prerequisite_guide_ids": [
+        "07"
+      ],
+      "requirements": "Python 3.11+ and MCP SDK; optional tool-capable local model."
     },
     {
       "id": "10",
@@ -240,7 +261,41 @@
       "published_commit": "832043a6b54c4b76a23d7da6a8a6192603213e6e",
       "url": "https://digitalveil.co.uk/guides/10-context-engineering-memory/",
       "markdown_url": "https://digitalveil.co.uk/guides/10-context-engineering-memory.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/10-context-engineering-memory"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/10-context-engineering-memory",
+      "lesson_number": 5,
+      "lesson_count": 9,
+      "previous_guide_id": "09",
+      "next_guide_id": "08",
+      "recommended_prerequisite_guide_ids": [
+        "07",
+        "09"
+      ],
+      "requirements": "Python 3.10+; optional local model for the draft exercise."
+    },
+    {
+      "id": "08",
+      "slug": "08-build-ai-that-reasons",
+      "track": "local-agent",
+      "format": "lab",
+      "title": "Build an AI that reasons",
+      "summary": "Build a small symbolic reasoner, verify its decisions and give a local language model feedback to improve its answers.",
+      "tools": "Python · Ollama optional",
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "039ecc74827153b3c5d3a9930ca2cae03e54bae1",
+      "url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons/",
+      "markdown_url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/08-build-ai-that-reasons",
+      "lesson_number": 6,
+      "lesson_count": 9,
+      "previous_guide_id": "10",
+      "next_guide_id": "11",
+      "recommended_prerequisite_guide_ids": [
+        "06"
+      ],
+      "requirements": "Python 3.10+; optional local model for the proposal-and-repair loop."
     },
     {
       "id": "11",
@@ -257,7 +312,42 @@
       "published_commit": "9259c47f8fcfb88307ab42751355d322a294eb32",
       "url": "https://digitalveil.co.uk/guides/11-evaluate-local-agents/",
       "markdown_url": "https://digitalveil.co.uk/guides/11-evaluate-local-agents.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/11-evaluate-local-agents"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/11-evaluate-local-agents",
+      "lesson_number": 7,
+      "lesson_count": 9,
+      "previous_guide_id": "08",
+      "next_guide_id": "01",
+      "recommended_prerequisite_guide_ids": [
+        "08",
+        "09"
+      ],
+      "requirements": "Python 3.10+; Ollama or llama.cpp for real inference benchmarks."
+    },
+    {
+      "id": "01",
+      "slug": "01-model-routing",
+      "track": "local-agent",
+      "format": "tutorial",
+      "title": "Turn messy notes into to-do lists with local AI",
+      "summary": "Build a small personal to-do assistant with Qwen and Inkling 2 Mini.",
+      "tools": "Python · Ollama",
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "3c4b4058f896a1d3982865903fedca7e4aebede8",
+      "url": "https://digitalveil.co.uk/guides/01-model-routing/",
+      "markdown_url": "https://digitalveil.co.uk/guides/01-model-routing.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/01-model-routing",
+      "lesson_number": 8,
+      "lesson_count": 9,
+      "previous_guide_id": "11",
+      "next_guide_id": "12",
+      "recommended_prerequisite_guide_ids": [
+        "05",
+        "11"
+      ],
+      "requirements": "Python 3.10+ and Ollama with two installed local models. Choose a fallback model your hardware can run, rather than assuming Inkling will fit."
     },
     {
       "id": "12",
@@ -274,24 +364,43 @@
       "published_commit": "5189717ab045b5eecf716b5eeb898049629bd0d5",
       "url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/",
       "markdown_url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/12-local-personal-admin-capstone"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/12-local-personal-admin-capstone",
+      "lesson_number": 9,
+      "lesson_count": 9,
+      "previous_guide_id": "01",
+      "next_guide_id": null,
+      "recommended_prerequisite_guide_ids": [
+        "02",
+        "07",
+        "09",
+        "10",
+        "11",
+        "01"
+      ],
+      "requirements": "Python 3.11+ and MCP SDK; local model optional for draft wording."
     },
     {
-      "id": "13",
-      "slug": "13-ai-as-a-product",
-      "track": "ai-fluency",
-      "format": "article",
-      "title": "Why LLMs changed the product, not just the model",
-      "summary": "Understand what changed from traditional ML to language models, and turn a local AI demo into a useful, measurable product.",
-      "tools": "No code · Local AI",
+      "id": "03",
+      "slug": "03-train-first-language-model",
+      "track": "under-the-hood",
+      "format": "lab",
+      "title": "Train your first language model from scratch",
+      "summary": "Predict characters, fit a tiny probability model, save it and evaluate on held-out text. CPU only, no packages.",
+      "tools": "Python · CPU only",
       "status": "published",
       "published": "2026-12-29",
       "updated": "2026-12-29",
-      "version": "2026-12-29.1",
-      "published_commit": "94f5d939540cf361f1da13f476680945f52d33d1",
-      "url": "https://digitalveil.co.uk/guides/13-ai-as-a-product/",
-      "markdown_url": "https://digitalveil.co.uk/guides/13-ai-as-a-product.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/13-ai-as-a-product"
+      "version": "2026-12-29.2",
+      "published_commit": "b92c067374824d3d64741ac54392223863dc8e6f",
+      "url": "https://digitalveil.co.uk/guides/03-train-first-language-model/",
+      "markdown_url": "https://digitalveil.co.uk/guides/03-train-first-language-model.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/03-train-first-language-model",
+      "lesson_number": 1,
+      "lesson_count": 2,
+      "previous_guide_id": null,
+      "next_guide_id": "14",
+      "recommended_prerequisite_guide_ids": [],
+      "requirements": "Python 3.10+; no packages, pretrained model or GPU."
     },
     {
       "id": "14",
@@ -308,49 +417,54 @@
       "published_commit": "726e8dfe2b151291617162cec4b3a55a513a5c23",
       "url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works/",
       "markdown_url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works.md",
-      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/14-how-a-language-model-works"
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/14-how-a-language-model-works",
+      "lesson_number": 2,
+      "lesson_count": 2,
+      "previous_guide_id": "03",
+      "next_guide_id": null,
+      "recommended_prerequisite_guide_ids": [
+        "03"
+      ],
+      "requirements": "Read Lesson 1 first. Browser exercises need no installation; Python is optional."
     }
   ],
   "learning_paths": [
     {
-      "title": "Start here",
-      "summary": "Understand AI's product shift, learn prompting, run a local model and route simple tasks.",
+      "id": "ai-fluency",
+      "title": "AI foundations",
+      "short_title": "Foundations",
+      "summary": "Understand why LLMs matter, run a model on your own hardware, and learn to ask for checkable results.",
+      "audience": "Start here · no programming required",
       "guide_ids": [
         "13",
-        "04",
         "05",
-        "01"
+        "04"
       ]
     },
     {
-      "title": "Build a local assistant",
-      "summary": "Understand the agent loop, then add a workspace, MCP and scoped memory.",
+      "id": "local-agent",
+      "title": "Build useful local AI",
+      "short_title": "Local AI",
+      "summary": "Build a local assistant from first principles, then add tools, memory, measurable reliability and cost optimisation.",
+      "audience": "Practical Python · start after Foundations or equivalent",
       "guide_ids": [
         "06",
+        "02",
         "07",
         "09",
         "10",
-        "02"
-      ]
-    },
-    {
-      "title": "Make it reliable",
-      "summary": "Verify reasoning and measure the model's actual behaviour.",
-      "guide_ids": [
         "08",
-        "11"
-      ]
-    },
-    {
-      "title": "Bring it together",
-      "summary": "Run a complete review-first assistant with real local tools.",
-      "guide_ids": [
+        "11",
+        "01",
         "12"
       ]
     },
     {
-      "title": "Build the model itself",
-      "summary": "Train a tiny language model, explore its predictions and evaluation, then follow the Under the Hood roadmap.",
+      "id": "under-the-hood",
+      "title": "Build an LLM from scratch",
+      "short_title": "Model engineering",
+      "summary": "Train a tiny statistical model, open it up, then progress through tokenisation, neural prediction, attention and scaling.",
+      "audience": "Independent path · basic Python, no pretrained model",
       "guide_ids": [
         "03",
         "14"
@@ -358,10 +472,11 @@
     }
   ],
   "updated": "2026-12-29",
-  "version": "2026-12-29.3",
+  "version": "2026-12-29.4",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",
     "url": "https://github.com/alexanderkustov"
-  }
+  },
+  "sequence_note": "Guide IDs and URLs are permanent publication identifiers. The reading order is learning_paths[].guide_ids. Lesson numbers are scoped to each path. The model-engineering path is independent; Local Build is future roadmap only."
 }
