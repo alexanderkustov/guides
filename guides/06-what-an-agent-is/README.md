@@ -124,6 +124,6 @@ In this simple three-recipe problem, a deterministic loop can inspect every reci
 
 ## Where we go next
 
-You have seen the smallest useful pieces of an agent: a goal, a model, tools, state, a decision loop and a stop rule. Next we will give an agent a real local workspace with explicit read/write boundaries, rather than a hard-coded pantry.
+You have seen the smallest useful pieces of an agent: a goal, a model, tools, state, a decision loop and a stop rule. Next we will build a first personal assistant, then give it a real local workspace with explicit read/write boundaries.
 
-Continue with [Build your own personal admin agent](../02-personal-admin-agent/README.md) if you want a more substantial example now. Its weekly briefing uses a defined workflow, which is often the better engineering choice.
+Continue with [Build your own personal admin agent](../02-personal-admin-agent/README.md). Its weekly briefing uses a defined workflow, which is often the better engineering choice.

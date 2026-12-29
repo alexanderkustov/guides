@@ -75,6 +75,6 @@ The hard part of adopting AI is not always obtaining more intelligence. It is ch
 
 If a spreadsheet, rules or a small classifier solve the job, use them. If a language model earns its place, choose the smallest one that meets your measured needs. If an agent is justified, give it bounded tools and repeatable tests.
 
-Continue with [Turn messy notes into to-do lists](https://digitalveil.co.uk/guides/01-model-routing/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/) and the [local personal admin capstone](https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/). They move from an immediate experience to a measured local product.
+**Next:** [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), then [The Prompting Playbook](https://digitalveil.co.uk/guides/04-prompting-playbook/). Once these foundations are in place, follow Build useful local AI to move from a first successful local interaction to a measured, reliable product.
 
 **The principle: the model is a component. The product is the outcome a user can reliably achieve.**

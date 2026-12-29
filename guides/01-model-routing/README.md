@@ -92,7 +92,7 @@ They do not test model quality, real inference speed, or savings.
 
 The objective isn't to use more AI. It's to get the same useful outcome with less compute and more control.
 
-**Next:** [Build your own personal admin agent](../02-personal-admin-agent/README.md), then benchmark a real multi-model orchestration pipeline.
+**Next:** [Build the local personal admin capstone](../12-local-personal-admin-capstone/README.md). Model routing is an optional optimisation; apply it only when the evaluation justifies it.
 
 ### References
 

@@ -104,7 +104,7 @@ A well-written prompt is not a security boundary or a guarantee of truth. An age
 
 That's the useful skill: explain the task, make the constraints explicit, and inspect the output. It transfers across model families, although precise prompt behaviour differs between models.
 
-**Next:** [Build your own personal admin agent](../02-personal-admin-agent/README.md) to turn reusable instructions, examples and checks into a program. Or explore the first-local-model path in the handbook.
+**Next:** Continue to [What an agent actually is](../06-what-an-agent-is/README.md), the first lesson in Build useful local AI, to understand the difference between a prompt, a fixed workflow and an agent.
 
 ### References
 

@@ -102,4 +102,4 @@ Nine tests check current revisions, scope isolation, withdrawn preferences, requ
 
 This approach is informed by the broader ideas in [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), implemented here without a vendor-specific memory service.
 
-Next: evaluate the entire local assistant. We will test whether it actually gives the right answer, not whether it sounds helpful.
+**Next:** [Build an AI that reasons](../08-build-ai-that-reasons/README.md). Learn to verify the outcome of a small reasoning task before we evaluate the whole assistant.

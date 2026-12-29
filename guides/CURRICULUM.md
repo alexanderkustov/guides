@@ -2,7 +2,7 @@
 
 Learn AI without subscription dependency or vendor lock-in.
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.4.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.5.
 
 The handbook has three learning paths. Guide IDs and URLs remain permanent references, not lesson positions. Follow the numbered lessons within each path. AI foundations leads into the local AI application path; model engineering is independent. Planned lessons are proposals, not confirmed releases or paid course enrolments.
 

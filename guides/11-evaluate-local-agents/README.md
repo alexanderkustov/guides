@@ -81,4 +81,4 @@ The host prevents unsupported writes or messages, regardless of the model's resp
 
 Nine automated harness tests pass, covering correct and incorrect lookups, ambiguous requests, missing records, forbidden actions, invalid JSON, step limits and the mock Ollama adapter. The JSON reports contain the real reference runs. The mock test is not itself an inference benchmark.
 
-The next step is our capstone: a local-first personal admin assistant combining memory, verified tool access, task reasoning and evaluation into one runnable application.
+**Next:** [Turn messy notes into to-do lists with local AI](../01-model-routing/README.md). Use model routing to optimise measured cost and quality before building the capstone.

@@ -98,7 +98,7 @@ These are three smoke tests, not a robust measure of reasoning or agent quality.
 
 ## 5. Turn a working model into something useful
 
-A model is one component, not a complete agent. The runtime serves the model; your application supplies instructions, any approved tools, error handling, evaluation and permissions. You might use the small model for quick extraction and escalate uncertain cases to a larger local model, as in [Guide 01](../01-model-routing/README.md). [Guide 02](../02-personal-admin-agent/README.md) demonstrates a read-only personal admin agent.
+A model is one component, not a complete agent. The runtime serves the model; your application supplies instructions, any approved tools, error handling, evaluation and permissions. **Next:** [The Prompting Playbook](../04-prompting-playbook/README.md). Use the local model you just installed to learn how to specify a task and check its answer. Model routing and agent tools come later.
 
 You now have the first building block: an inference endpoint under your control. Keep the setup simple. Upgrade only when your own measurements show that the smaller model cannot do the job reliably.
 

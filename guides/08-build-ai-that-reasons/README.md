@@ -114,6 +114,8 @@ Eight tests verify the search, impossible cases, exact deadlines, failed proposa
 
 The loop we just built improves the system at inference time, not the model itself. To train a model that becomes better at these problems, we can generate many new problems, use the solver or verifier to label correct answers, and train on those examples. A later reinforcement-learning exercise could use success or failure as a reward. Keep held-out problems separate so the evaluation measures generalisation, not memorisation.
 
+**Next:** [Evaluate your local AI agent](../11-evaluate-local-agents/README.md). Apply the same idea of checking outcomes to tool-using models.
+
 This is the same broad distinction explored in [Scaling LLM Test-Time Compute Optimally](https://arxiv.org/abs/2408.03314) and [DeepSeek-R1](https://arxiv.org/abs/2501.12948): spending more computation during inference and changing behaviour during training are different engineering choices. Neither guarantees correct reasoning.
 
 A good first step is to make correctness measurable. Then you can improve the search, the model or both. If the small deterministic solver is faster and more reliable than an LLM, use the solver.

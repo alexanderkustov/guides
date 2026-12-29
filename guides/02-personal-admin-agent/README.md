@@ -84,7 +84,7 @@ Once your simple assistant works reliably, add explicit tool interfaces, persist
 
 The interview-first job handoff in this guide is inspired by Greg Isenberg and Ruben Hassid's advice on delegating AI work. The local implementation and synthetic tests are built for this handbook. Define the job, give examples, check the results, record corrections, and keep the human in control. A bigger model is not a substitute for good engineering.
 
-**Next:** benchmark quality, latency and cost on a labeled dataset before adding more autonomy.
+**Next:** [Set up a local agent workspace](../07-local-agent-workspace/README.md). Establish clear read/write boundaries first; later we will benchmark quality, latency and cost before adding autonomy.
 
 ### References
 
