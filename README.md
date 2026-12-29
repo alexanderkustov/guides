@@ -17,6 +17,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 6. [What an agent actually is](guides/06-what-an-agent-is/README.md) — a bounded dinner-planning agent with verified tool observations and a local model option.
 
+7. [Set up a local agent workspace](guides/07-local-agent-workspace/README.md) — turn notes into reviewable tasks with explicit input and output boundaries.
+
 # TODO
 
 - Add 4 work samples/case studies

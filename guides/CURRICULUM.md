@@ -27,11 +27,11 @@ Build assistants that run on your hardware, with rules you own.
 - [Build your own personal admin agent](02-personal-admin-agent/README.md)
 - [Your First Local Model](05-first-local-model/README.md)
 - [What an agent actually is](06-what-an-agent-is/README.md)
+- [Set up a local agent workspace](07-local-agent-workspace/README.md)
 
 ### Planned lessons
 
 - Local agents 101
-- Set up an agent workspace
 - Connect tools with MCP
 - Routines and scheduling
 - Reusable skills

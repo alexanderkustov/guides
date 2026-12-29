@@ -17,7 +17,6 @@
       "summary": "Build assistants that run on your hardware, with rules you own.",
       "planned": [
         "Local agents 101",
-        "Set up an agent workspace",
         "Connect tools with MCP",
         "Routines and scheduling",
         "Reusable skills",
@@ -115,6 +114,16 @@
       "format": "tutorial",
       "title": "What an agent actually is",
       "summary": "Build a tiny dinner-planning agent that checks your pantry, adapts to tool observations and stays within a budget.",
+      "tools": "Python · Ollama optional",
+      "status": "published"
+    },
+    {
+      "id": "07",
+      "slug": "07-local-agent-workspace",
+      "track": "local-agent",
+      "format": "tutorial",
+      "title": "Set up a local agent workspace",
+      "summary": "Turn meeting notes into reviewable tasks with a bounded local workspace, source evidence and create-only drafts.",
       "tools": "Python · Ollama optional",
       "status": "published"
     }
