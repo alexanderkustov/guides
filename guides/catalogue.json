@@ -17,7 +17,6 @@
       "summary": "Build assistants that run on your hardware, with rules you own.",
       "planned": [
         "Local agents 101",
-        "What an agent actually is",
         "Set up an agent workspace",
         "Connect tools with MCP",
         "Routines and scheduling",
@@ -107,6 +106,16 @@
       "title": "Your First Local Model",
       "summary": "Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.",
       "tools": "Ollama · Python optional",
+      "status": "published"
+    },
+    {
+      "id": "06",
+      "slug": "06-what-an-agent-is",
+      "track": "local-agent",
+      "format": "tutorial",
+      "title": "What an agent actually is",
+      "summary": "Build a tiny dinner-planning agent that checks your pantry, adapts to tool observations and stays within a budget.",
+      "tools": "Python · Ollama optional",
       "status": "published"
     }
   ]

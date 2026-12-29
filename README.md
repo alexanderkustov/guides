@@ -15,6 +15,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 5. [Your First Local Model](guides/05-first-local-model/README.md) — install Ollama, choose a suitable local model and compare three labelled smoke tests.
 
+6. [What an agent actually is](guides/06-what-an-agent-is/README.md) — a bounded dinner-planning agent with verified tool observations and a local model option.
+
 # TODO
 
 - Add 4 work samples/case studies
