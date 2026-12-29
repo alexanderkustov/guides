@@ -52,7 +52,8 @@
         "Pretraining, evaluation and checkpoints",
         "Instruction tuning and fine-tuning",
         "Quantisation, inference and serving",
-        "Scaling to distributed training"
+        "Scaling to distributed training",
+        "Train a reasoning model with a verifier and rewards"
       ]
     }
   ],
@@ -124,6 +125,16 @@
       "format": "tutorial",
       "title": "Set up a local agent workspace",
       "summary": "Turn meeting notes into reviewable tasks with a bounded local workspace, source evidence and create-only drafts.",
+      "tools": "Python · Ollama optional",
+      "status": "published"
+    },
+    {
+      "id": "08",
+      "slug": "08-build-ai-that-reasons",
+      "track": "under-the-hood",
+      "format": "lab",
+      "title": "Build an AI that reasons",
+      "summary": "Build a small symbolic reasoner, verify its decisions and give a local language model feedback to improve its answers.",
       "tools": "Python · Ollama optional",
       "status": "published"
     }

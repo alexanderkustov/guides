@@ -19,6 +19,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 7. [Set up a local agent workspace](guides/07-local-agent-workspace/README.md) — turn notes into reviewable tasks with explicit input and output boundaries.
 
+8. [Build an AI that reasons](guides/08-build-ai-that-reasons/README.md) — symbolic search, a deterministic verifier and an optional local LLM repair loop.
+
 # TODO
 
 - Add 4 work samples/case studies

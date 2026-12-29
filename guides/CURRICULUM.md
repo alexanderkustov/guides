@@ -61,6 +61,7 @@ Train your own language model, then build toward the full LLM stack.
 ### Available now
 
 - [Train your first language model from scratch](03-train-first-language-model/README.md)
+- [Build an AI that reasons](08-build-ai-that-reasons/README.md)
 
 ### Planned lessons
 
@@ -72,6 +73,7 @@ Train your own language model, then build toward the full LLM stack.
 - Instruction tuning and fine-tuning
 - Quantisation, inference and serving
 - Scaling to distributed training
+- Train a reasoning model with a verifier and rewards
 
 ## Model choices
 
