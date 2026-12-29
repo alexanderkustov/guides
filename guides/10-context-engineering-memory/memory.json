@@ -1,0 +1,14 @@
+[
+  {"id":"l1","scope":"lisbon-weekend","key":"hotel_budget","revision":1,"value":"£120 per night","source":"Original trip plan"},
+  {"id":"e1","scope":"edinburgh-work","key":"hotel_budget","revision":1,"value":"£200 per night","source":"Separate work trip"},
+  {"id":"l2","scope":"lisbon-weekend","key":"dates","revision":1,"value":"12–14 March 2027","source":"Confirmed personal dates"},
+  {"id":"l3","scope":"lisbon-weekend","key":"location","revision":1,"value":"Near a metro station","source":"Initial preference"},
+  {"id":"w1","scope":"home-office","key":"monitor","revision":1,"value":"27-inch screen","source":"Office shopping notes"},
+  {"id":"l4","scope":"lisbon-weekend","key":"hotel_budget","revision":2,"value":"£85 per night","source":"User explicitly reduced the budget"},
+  {"id":"e2","scope":"edinburgh-work","key":"location","revision":1,"value":"Walkable to conference centre","source":"Work trip notes"},
+  {"id":"l5","scope":"lisbon-weekend","key":"transport","revision":1,"value":"Public transport; no rental car","source":"Travel decision"},
+  {"id":"l6","scope":"lisbon-weekend","key":"hotel_preference","revision":1,"value":"Hotel with a pool","source":"Initial preference"},
+  {"id":"l7","scope":"lisbon-weekend","key":"hotel_preference","revision":2,"value":null,"source":"User withdrew the pool requirement"},
+  {"id":"w2","scope":"home-office","key":"chair","revision":1,"value":"Keep current chair for now","source":"Office budget update"},
+  {"id":"e3","scope":"edinburgh-work","key":"dates","revision":1,"value":"19–21 April 2027","source":"Conference dates"}
+]

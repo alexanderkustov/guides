@@ -17,7 +17,6 @@
       "summary": "Build assistants that run on your hardware, with rules you own.",
       "planned": [
         "Local agents 101",
-        "Context engineering and memory",
         "Routines and scheduling",
         "Reusable skills",
         "Agent teams and when to use them",
@@ -146,6 +145,16 @@
       "title": "Build your first MCP connector",
       "summary": "Connect a read-only household receipt catalogue to an MCP client and a local tool-capable language model.",
       "tools": "Python · MCP · Ollama optional",
+      "status": "published"
+    },
+    {
+      "id": "10",
+      "slug": "10-context-engineering-memory",
+      "track": "local-agent",
+      "format": "tutorial",
+      "title": "Context engineering and memory",
+      "summary": "Give a local AI only the current, relevant memory it needs, with explicit revisions, provenance and a context budget.",
+      "tools": "Python · Ollama optional",
       "status": "published"
     }
   ]

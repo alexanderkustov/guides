@@ -23,6 +23,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 9. [Build your first MCP connector](guides/09-first-mcp-connector/README.md) — a real read-only local MCP service with a model-independent client and optional Ollama tool calls.
 
+10. [Context engineering and memory](guides/10-context-engineering-memory/README.md) — scope, explicit memory revisions, source attribution and a bounded context for local models.
+
 # TODO
 
 - Add 4 work samples/case studies
