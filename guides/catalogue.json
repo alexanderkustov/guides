@@ -21,8 +21,7 @@
         "Reusable skills",
         "Agent teams and when to use them",
         "Working with agents day to day",
-        "Least privilege and safe tool use",
-        "Capstone: build a local personal admin assistant"
+        "Least privilege and safe tool use"
       ]
     },
     {
@@ -166,6 +165,16 @@
       "summary": "Benchmark local models on six labelled tool-use tasks, measuring correctness, invalid calls, latency and failures.",
       "tools": "Python · Ollama or llama.cpp",
       "status": "published"
+    },
+    {
+      "id": "12",
+      "slug": "12-local-personal-admin-capstone",
+      "track": "local-agent",
+      "format": "lab",
+      "title": "Capstone: build a local personal admin assistant",
+      "summary": "Combine scoped memory, real MCP tools, a verified weekly briefing and optional local-model drafts in one application.",
+      "tools": "Python · MCP · Local models",
+      "status": "published"
     }
   ],
   "learning_paths": [
@@ -195,6 +204,13 @@
       "guide_ids": [
         "08",
         "11"
+      ]
+    },
+    {
+      "title": "Bring it together",
+      "summary": "Run a complete review-first assistant with real local tools.",
+      "guide_ids": [
+        "12"
       ]
     },
     {

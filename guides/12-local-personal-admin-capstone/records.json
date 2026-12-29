@@ -1,0 +1,14 @@
+{
+  "notices": [
+    {"id":"insurance","scope":"household","status":"open","due":"2027-01-03","task":"Review car insurance renewal","source":"Insurance notice I-001","receipt_id":null},
+    {"id":"electrician","scope":"household","status":"open","due":"2027-01-06","task":"Confirm electrician visit","source":"Appointment note E-001","receipt_id":null},
+    {"id":"washer","scope":"household","status":"open","due":"2027-01-08","task":"Ask about washing machine repair","source":"Repair note W-001","receipt_id":"washer"},
+    {"id":"undated","scope":"household","status":"open","due":null,"task":"Check when the broadband contract ends","source":"Broadband note B-001","receipt_id":null},
+    {"id":"water","scope":"household","status":"done","due":"2027-01-02","task":"Review water bill","source":"Bill note U-001","receipt_id":null},
+    {"id":"future","scope":"household","status":"open","due":"2027-01-20","task":"Review boiler service","source":"Service note S-001","receipt_id":null},
+    {"id":"work","scope":"work","status":"open","due":"2027-01-05","task":"Review work roadmap","source":"Work note X-001","receipt_id":null}
+  ],
+  "receipts": {
+    "washer":{"item":"Washing machine","purchase_date":"2026-03-14","recorded_warranty_end":"2028-03-14","receipt_reference":"RECEIPT-001"}
+  }
+}

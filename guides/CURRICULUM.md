@@ -31,6 +31,7 @@ Build assistants that run on your hardware, with rules you own.
 - [Build your first MCP connector](09-first-mcp-connector/README.md)
 - [Context engineering and memory](10-context-engineering-memory/README.md)
 - [Evaluate your local AI agent](11-evaluate-local-agents/README.md)
+- [Capstone: build a local personal admin assistant](12-local-personal-admin-capstone/README.md)
 
 ### Planned lessons
 
@@ -40,7 +41,6 @@ Build assistants that run on your hardware, with rules you own.
 - Agent teams and when to use them
 - Working with agents day to day
 - Least privilege and safe tool use
-- Capstone: build a local personal admin assistant
 
 ## Local Build
 
@@ -104,13 +104,17 @@ Verify reasoning and measure the model's actual behaviour.
 - [Build an AI that reasons](08-build-ai-that-reasons/README.md)
 - [Evaluate your local AI agent](11-evaluate-local-agents/README.md)
 
+### Bring it together
+
+Run a complete review-first assistant with real local tools.
+
+- [Capstone: build a local personal admin assistant](12-local-personal-admin-capstone/README.md)
+
 ### Build the model itself
 
 Start with a tiny language model, then follow the Under the Hood roadmap.
 
 - [Train your first language model from scratch](03-train-first-language-model/README.md)
-
-Next capstone (planned): one local assistant uses scoped memory, a receipt connector, reviewed drafts and a repeatable evaluation suite. No automatic external actions.
 
 ## Model choices
 

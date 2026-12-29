@@ -27,6 +27,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 11. [Evaluate your local AI agent](guides/11-evaluate-local-agents/README.md) — real CPU-only benchmarks, labelled tool-use cases, raw model traces and reproduction instructions.
 
+12. [Capstone: build a local personal admin assistant](guides/12-local-personal-admin-capstone/README.md) — scoped memory, an actual local MCP server and client, deterministic planning, review-only drafts and recorded local-model output.
+
 # TODO
 
 - Add 4 work samples/case studies

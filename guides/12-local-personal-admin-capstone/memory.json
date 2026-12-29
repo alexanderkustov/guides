@@ -1,0 +1,6 @@
+[
+  {"id":"m1","scope":"household","key":"horizon_days","revision":1,"value":14},
+  {"id":"m2","scope":"household","key":"horizon_days","revision":2,"value":7},
+  {"id":"m3","scope":"household","key":"draft_style","revision":1,"value":"Concise, polite, no promises."},
+  {"id":"m4","scope":"work","key":"horizon_days","revision":1,"value":30}
+]

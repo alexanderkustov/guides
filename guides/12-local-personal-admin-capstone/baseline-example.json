@@ -1,0 +1,80 @@
+{
+  "status": "brief_for_review",
+  "as_of": "2027-01-04",
+  "through": "2027-01-10",
+  "memory_ids": [
+    "m2",
+    "m3"
+  ],
+  "due": [
+    {
+      "id": "insurance",
+      "scope": "household",
+      "status": "open",
+      "due": "2027-01-03",
+      "task": "Review car insurance renewal",
+      "source": "Insurance notice I-001",
+      "receipt_id": null,
+      "urgency": "overdue"
+    },
+    {
+      "id": "electrician",
+      "scope": "household",
+      "status": "open",
+      "due": "2027-01-06",
+      "task": "Confirm electrician visit",
+      "source": "Appointment note E-001",
+      "receipt_id": null,
+      "urgency": "due"
+    },
+    {
+      "id": "washer",
+      "scope": "household",
+      "status": "open",
+      "due": "2027-01-08",
+      "task": "Ask about washing machine repair",
+      "source": "Repair note W-001",
+      "receipt_id": "washer",
+      "urgency": "due"
+    }
+  ],
+  "needs_date": [
+    {
+      "id": "undated",
+      "scope": "household",
+      "status": "open",
+      "due": null,
+      "task": "Check when the broadband contract ends",
+      "source": "Broadband note B-001",
+      "receipt_id": null
+    }
+  ],
+  "tool_trace": [
+    "list_household_notices",
+    "lookup_receipt"
+  ],
+  "draft_context": {
+    "notice": {
+      "id": "washer",
+      "scope": "household",
+      "status": "open",
+      "due": "2027-01-08",
+      "task": "Ask about washing machine repair",
+      "source": "Repair note W-001",
+      "receipt_id": "washer",
+      "urgency": "due"
+    },
+    "receipt": {
+      "item": "Washing machine",
+      "purchase_date": "2026-03-14",
+      "recorded_warranty_end": "2028-03-14",
+      "receipt_reference": "RECEIPT-001"
+    },
+    "style": "Concise, polite, no promises."
+  },
+  "draft": {
+    "status": "draft_for_review",
+    "task_id": "washer",
+    "message": "Hello, I'd like to follow up: Ask about washing machine repair. Could you confirm the next steps?"
+  }
+}
