@@ -1,10 +1,22 @@
-# Digital Veil — Guide 01: Stop using expensive AI for everything
+# Digital Veil — Guide 01: Turn messy notes into to-do lists with local AI
 
-Most AI applications send every request to the same powerful model. But a routine classification task doesn't need the same intelligence as complex reasoning.
+Ever have a note on your phone full of things to remember? Imagine turning that jumble into a neat to-do list without sending your personal notes to a paid AI service.
 
 **Run AI locally. Use the smallest model that can do the job reliably. Escalate the rest.**
 
-This is a simple local-first model router: one lightweight model handles routine tickets and a more capable candidate reviews ambiguous cases. No paid inference API or API key is required.
+In this guide, we'll build a tiny personal assistant that runs on your own computer. One lightweight model turns everyday notes into tasks; Inkling 2 Mini handles cases the first model flags or fails to format. No paid inference API or API key is required.
+
+**Example input:** Pick up eggs and coffee on the way home. Call Mum on Sunday. Book a dentist appointment next week.
+
+An illustrative output:
+
+```text
+- [ ] Pick up eggs and coffee on the way home
+- [ ] Call Mum on Sunday
+- [ ] Book a dentist appointment next week
+```
+
+This is a sample of the desired output, not a measured model result.
 
 ## 1. Run the models locally
 
@@ -24,15 +36,15 @@ On a machine with less memory, try `ollama pull qwen2.5:7b` and run the example 
 
 ## 2. Build a simple AI router
 
-The example classifies a fictional customer-support ticket. The 1.5B model tries first. A `review` response, malformed JSON, or an unknown label triggers exactly one second attempt using Inkling 2 Mini, still running locally.
+The 1.5B model first extracts tasks and an exact supporting quote from the original note for each task. The program checks that the JSON has the expected structure and that each quote really appears in the note. A review flag, malformed output or unsupported quote triggers exactly one second attempt using Inkling 2 Mini, still running locally.
 
 ```mermaid
 flowchart LR
-    A[Ticket] --> B[Small local model]
-    B --> C{Valid accepted label?}
-    C -- Yes --> D[Return category]
+    A[Messy note] --> B[Small local model]
+    B --> C{Valid tasks and source quotes?}
+    C -- Yes --> D[Show to-do list]
     C -- No --> E[Inkling 2 Mini locally]
-    E --> F{Valid accepted label?}
+    E --> F{Valid tasks and source quotes?}
     F -- Yes --> D
     F -- No --> G[Human review]
 ```
@@ -40,37 +52,37 @@ flowchart LR
 The entire runnable implementation is in [router.py](router.py). The essential routing logic:
 
 ```python
-def route(ticket, chat, fast_model=FAST_MODEL, review_model=REVIEW_MODEL):
-    label = classify(fast_model, ticket, chat)
-    if label == "review":
-        label = classify(review_model, ticket, chat)
-    return label
+def route(note, chat, fast_model=FAST_MODEL, review_model=REVIEW_MODEL):
+    tasks = extract(fast_model, note, chat)
+    if tasks is None:
+        tasks = extract(review_model, note, chat)
+    return tasks
 ```
 
 The script connects to the Ollama endpoint on `127.0.0.1:11434` and limits the generated output. Keep the server in local-only mode and use downloaded models, not cloud tags. Run it from this guide's directory:
 
 ```bash
-python router.py "I was charged twice this month."
-python router.py "My app crashes and the payment didn't go through."
+python router.py
+python router.py "Buy milk tomorrow. Call the dentist next week."
 ```
 
-Expected categorisation of the first example is `billing`; the ambiguous second case may require review. Actual outputs depend on the models. The script does not take any actions on tickets.
+Run without arguments to try the built-in example. To avoid putting private text in your shell history, use `python router.py --stdin < note.txt` with a local text file instead. The script prints Markdown checkboxes, or asks for manual review if both models fail. It never creates reminders, changes your calendar or sends messages.
 
 ## 3. Understand the economics
 
 Assume the hardware is already owned and the models are running locally. Per-request **metered API charges are zero**. Local compute still consumes electricity and hardware capacity, so cost is not literally zero.
 
-For illustration, processing 10,000 requests through a hosted model at $0.01 per request would incur $100 in API charges. The local router incurs no such charge. If a measured local run were to take 10 hours at an average incremental 100 W, that would consume 1 kWh, or $0.25 at an assumed tariff of $0.25/kWh. This is a calculation with hypothetical inputs, **not a measured performance or savings claim**. At scale, include hardware depreciation, utilisation, cooling, maintenance, and the cost of retries and human review.
+For illustration, processing 10,000 notes through a hosted model at $0.01 per request would incur $100 in API charges. The local router incurs no such charge. If a measured local run were to take 10 hours at an average incremental 100 W, that would consume 1 kWh, or $0.25 at an assumed tariff of $0.25/kWh. This is a calculation with hypothetical inputs, **not a measured performance or savings claim**. At scale, include hardware depreciation, utilisation, cooling, maintenance, and the cost of retries and human review.
 
 A smaller-first router can also reduce compute time compared with running Inkling on every request, but only if the cost of routing and escalation is lower than the avoided heavier inference. Measure it before claiming savings.
 
 ## 4. Prove it before scaling
 
-Run the same labeled dataset through the small model alone, Inkling alone, and the router. Compare category accuracy, unresolved cases, escalation rate, wall-clock latency, throughput, and energy or compute cost.
+Run the same labeled dataset through the small model alone, Inkling alone, and the router. Compare task accuracy, missed tasks, invented details, unresolved cases, escalation rate, wall-clock latency, throughput, and energy or compute cost.
 
-Valid JSON and a model's own `review` label are not reliable measures of semantic correctness. A production system needs task-specific validation, measured error rates, an explicit policy for high-risk cases, and human oversight.
+Valid JSON, a matching source quote, and a model's own review flag are not reliable measures of semantic correctness: a model can still omit a task, paraphrase it incorrectly or attach a misleading quote. Dates and conditions must be checked against the original. A production system needs task-specific validation, measured error rates, an explicit policy for high-risk cases, and human oversight.
 
-The included [network-free tests](test_router.py) verify the routing branches, including malformed responses:
+The included [network-free tests](test_router.py) verify the routing branches, including malformed responses and invented source quotes:
 
 ```bash
 python -m unittest -v test_router
