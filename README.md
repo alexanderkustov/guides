@@ -7,6 +7,8 @@ Practical, local-first examples for building and orchestrating AI with open-sour
 
 1. [Turn messy notes into to-do lists with local AI](guides/01-model-routing/README.md) — a local personal to-do assistant with Qwen and Inkling 2 Mini.
 
+2. [Build your own personal admin agent](guides/02-personal-admin-agent/README.md) — a local weekly briefing with source evidence, draft replies and versioned rules.
+
 # TODO
 
 - Add 4 work samples/case studies

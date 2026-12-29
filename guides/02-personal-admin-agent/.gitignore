@@ -1,0 +1,5 @@
+/inbox/
+/private/
+/briefing.txt
+.venv/
+__pycache__/

@@ -92,7 +92,7 @@ They do not test model quality, real inference speed, or savings.
 
 The objective isn't to use more AI. It's to get the same useful outcome with less compute and more control.
 
-*Next guide: benchmarking a real multi-model orchestration pipeline.*
+**Next:** [Build your own personal admin agent](../02-personal-admin-agent/README.md), then benchmark a real multi-model orchestration pipeline.
 
 ### References
 

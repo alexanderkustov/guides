@@ -1,0 +1,7 @@
+{
+  "electricity.txt": {"status":"action","deadline":"2027-01-06","has_draft":false},
+  "dentist.txt": {"status":"action","deadline":"2027-01-05","has_draft":true},
+  "library.txt": {"status":"information","deadline":null,"has_draft":false},
+  "unclear.txt": {"status":"review","deadline":null,"has_draft":false},
+  "suspicious.txt": {"status":"review","deadline":null,"has_draft":false}
+}
