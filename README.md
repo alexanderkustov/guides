@@ -21,6 +21,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 8. [Build an AI that reasons](guides/08-build-ai-that-reasons/README.md) — symbolic search, a deterministic verifier and an optional local LLM repair loop.
 
+9. [Build your first MCP connector](guides/09-first-mcp-connector/README.md) — a real read-only local MCP service with a model-independent client and optional Ollama tool calls.
+
 # TODO
 
 - Add 4 work samples/case studies

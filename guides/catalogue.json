@@ -17,7 +17,7 @@
       "summary": "Build assistants that run on your hardware, with rules you own.",
       "planned": [
         "Local agents 101",
-        "Connect tools with MCP",
+        "Context engineering and memory",
         "Routines and scheduling",
         "Reusable skills",
         "Agent teams and when to use them",
@@ -136,6 +136,16 @@
       "title": "Build an AI that reasons",
       "summary": "Build a small symbolic reasoner, verify its decisions and give a local language model feedback to improve its answers.",
       "tools": "Python · Ollama optional",
+      "status": "published"
+    },
+    {
+      "id": "09",
+      "slug": "09-first-mcp-connector",
+      "track": "local-agent",
+      "format": "tutorial",
+      "title": "Build your first MCP connector",
+      "summary": "Connect a read-only household receipt catalogue to an MCP client and a local tool-capable language model.",
+      "tools": "Python · MCP · Ollama optional",
       "status": "published"
     }
   ]

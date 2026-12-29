@@ -28,11 +28,12 @@ Build assistants that run on your hardware, with rules you own.
 - [Your First Local Model](05-first-local-model/README.md)
 - [What an agent actually is](06-what-an-agent-is/README.md)
 - [Set up a local agent workspace](07-local-agent-workspace/README.md)
+- [Build your first MCP connector](09-first-mcp-connector/README.md)
 
 ### Planned lessons
 
 - Local agents 101
-- Connect tools with MCP
+- Context engineering and memory
 - Routines and scheduling
 - Reusable skills
 - Agent teams and when to use them
