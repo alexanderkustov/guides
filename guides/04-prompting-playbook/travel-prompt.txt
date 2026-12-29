@@ -1,0 +1,17 @@
+GOAL
+Choose the cheapest eligible train for my fictional morning appointment.
+
+FACTS
+I must arrive at the venue by 09:45. The station is a 10-minute walk from the venue. My maximum fare is £25.
+These are the only available trains:
+A: 08:10–09:22, £21
+B: 08:30–09:40, £15
+C: 07:50–09:05, £29
+D: 08:15–09:30, £24
+The second time is station arrival.
+
+RULES
+Calculate venue arrival for each option. Reject any fare above £25 or arrival after 09:45. Among eligible trains, choose the cheapest. If several have the same price, choose the earlier venue arrival. If none qualify, say so; do not silently relax constraints. If a required fact is missing, ask one specific question. Use only the supplied facts; do not search for or invent trains.
+
+OUTPUT
+Recommended train, fare, venue arrival, and one short reason. Then list all rejected options with reasons. Keep the answer under 120 words.

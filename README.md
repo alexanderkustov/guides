@@ -11,6 +11,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 3. [Train your first language model from scratch](guides/03-train-first-language-model/README.md) — train and evaluate a tiny character bigram model on a CPU, with no dependencies.
 
+4. [The Prompting Playbook](guides/04-prompting-playbook/README.md) — a no-code, model-agnostic introduction with copyable prompts and checked practice cases.
+
 # TODO
 
 - Add 4 work samples/case studies

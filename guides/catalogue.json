@@ -3,44 +3,102 @@
   "tagline": "Learn AI without subscription dependency or vendor lock-in.",
   "tracks": [
     {
-      "id": "ai-fluency", "title": "AI Fluency",
+      "id": "ai-fluency",
+      "title": "AI Fluency",
       "summary": "Use AI thoughtfully before you automate anything.",
-      "planned": ["The prompting playbook", "A practical productivity stack", "AI adoption maturity self-assessment"]
+      "planned": [
+        "A practical productivity stack",
+        "AI adoption maturity self-assessment"
+      ]
     },
     {
-      "id": "local-agent", "title": "Local Agent",
+      "id": "local-agent",
+      "title": "Local Agent",
       "summary": "Build assistants that run on your hardware, with rules you own.",
-      "planned": ["Local agents 101", "What an agent actually is", "Your first local model: Ollama and hardware choices", "Set up an agent workspace", "Connect tools with MCP", "Routines and scheduling", "Reusable skills", "Agent teams and when to use them", "Working with agents day to day", "Least privilege and safe tool use", "Agent evaluation and operating best practices"]
+      "planned": [
+        "Local agents 101",
+        "What an agent actually is",
+        "Your first local model: Ollama and hardware choices",
+        "Set up an agent workspace",
+        "Connect tools with MCP",
+        "Routines and scheduling",
+        "Reusable skills",
+        "Agent teams and when to use them",
+        "Working with agents day to day",
+        "Least privilege and safe tool use",
+        "Agent evaluation and operating best practices"
+      ]
     },
     {
-      "id": "local-build", "title": "Local Build",
+      "id": "local-build",
+      "title": "Local Build",
       "summary": "Use local models to plan, implement, test and review software.",
-      "planned": ["Local coding 101", "How coding agents work", "Your first coding session", "Planning before editing", "Subagents, reusable skills and hooks", "Testing, context and escalation", "Local AI engineering for teams"]
+      "planned": [
+        "Local coding 101",
+        "How coding agents work",
+        "Your first coding session",
+        "Planning before editing",
+        "Subagents, reusable skills and hooks",
+        "Testing, context and escalation",
+        "Local AI engineering for teams"
+      ]
     },
     {
-      "id": "under-the-hood", "title": "Under the Hood",
+      "id": "under-the-hood",
+      "title": "Under the Hood",
       "summary": "Train your own language model, then build toward the full LLM stack.",
-      "planned": ["Build a subword tokenizer", "Train a neural next-token predictor", "Implement attention from scratch", "Build a miniature GPT-style Transformer", "Pretraining, evaluation and checkpoints", "Instruction tuning and fine-tuning", "Quantisation, inference and serving", "Scaling to distributed training"]
+      "planned": [
+        "Build a subword tokenizer",
+        "Train a neural next-token predictor",
+        "Implement attention from scratch",
+        "Build a miniature GPT-style Transformer",
+        "Pretraining, evaluation and checkpoints",
+        "Instruction tuning and fine-tuning",
+        "Quantisation, inference and serving",
+        "Scaling to distributed training"
+      ]
     }
   ],
   "guides": [
     {
-      "id": "01", "slug": "01-model-routing", "track": "local-agent", "format": "tutorial",
+      "id": "01",
+      "slug": "01-model-routing",
+      "track": "local-agent",
+      "format": "tutorial",
       "title": "Turn messy notes into to-do lists with local AI",
       "summary": "Build a small personal to-do assistant with Qwen and Inkling 2 Mini.",
-      "tools": "Python · Ollama", "status": "published"
+      "tools": "Python · Ollama",
+      "status": "published"
     },
     {
-      "id": "02", "slug": "02-personal-admin-agent", "track": "local-agent", "format": "tutorial",
+      "id": "02",
+      "slug": "02-personal-admin-agent",
+      "track": "local-agent",
+      "format": "tutorial",
       "title": "Build your own personal admin agent",
       "summary": "Prepare a weekly briefing from bills, appointments and notices, with versioned instructions, tests and draft replies.",
-      "tools": "Python · Ollama", "status": "published"
+      "tools": "Python · Ollama",
+      "status": "published"
     },
     {
-      "id": "03", "slug": "03-train-first-language-model", "track": "under-the-hood", "format": "lab",
+      "id": "03",
+      "slug": "03-train-first-language-model",
+      "track": "under-the-hood",
+      "format": "lab",
       "title": "Train your first language model from scratch",
       "summary": "Predict characters, fit a tiny probability model, save it and evaluate on held-out text. CPU only, no packages.",
-      "tools": "Python · CPU only", "status": "published"
+      "tools": "Python · CPU only",
+      "status": "published"
+    },
+    {
+      "id": "04",
+      "slug": "04-prompting-playbook",
+      "track": "ai-fluency",
+      "format": "article",
+      "title": "The Prompting Playbook",
+      "summary": "Make useful prompts with clear goals, facts, constraints and checkable answers, using a fictional travel decision.",
+      "tools": "No code · Local AI",
+      "status": "published"
     }
   ]
 }

@@ -1,0 +1,14 @@
+GOAL
+What should the answer accomplish?
+
+FACTS
+What does the model know? Paste the relevant inputs, using fictitious or anonymised data where appropriate.
+
+RULES
+What is mandatory? What should it never assume? What should it do if the information is missing?
+
+OUTPUT
+What exact format and length would make the answer usable?
+
+CHECK
+What would make the result correct? Verify against the original facts yourself.

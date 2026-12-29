@@ -8,9 +8,12 @@ Published guides link to working examples. Planned topics are a roadmap, not com
 
 Use AI thoughtfully before you automate anything.
 
+### Available now
+
+- [The Prompting Playbook](04-prompting-playbook/README.md)
+
 ### Planned lessons
 
-- The prompting playbook
 - A practical productivity stack
 - AI adoption maturity self-assessment
 
