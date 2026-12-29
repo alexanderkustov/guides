@@ -22,7 +22,7 @@
         "Agent teams and when to use them",
         "Working with agents day to day",
         "Least privilege and safe tool use",
-        "Agent evaluation and operating best practices"
+        "Capstone: build a local personal admin assistant"
       ]
     },
     {
@@ -156,6 +156,53 @@
       "summary": "Give a local AI only the current, relevant memory it needs, with explicit revisions, provenance and a context budget.",
       "tools": "Python · Ollama optional",
       "status": "published"
+    },
+    {
+      "id": "11",
+      "slug": "11-evaluate-local-agents",
+      "track": "local-agent",
+      "format": "lab",
+      "title": "Evaluate your local AI agent",
+      "summary": "Benchmark local models on six labelled tool-use tasks, measuring correctness, invalid calls, latency and failures.",
+      "tools": "Python · Ollama or llama.cpp",
+      "status": "published"
+    }
+  ],
+  "learning_paths": [
+    {
+      "title": "Start here",
+      "summary": "Learn prompting, run a model locally, route simple tasks.",
+      "guide_ids": [
+        "04",
+        "05",
+        "01"
+      ]
+    },
+    {
+      "title": "Build a local assistant",
+      "summary": "Understand the agent loop, then add a workspace, MCP and scoped memory.",
+      "guide_ids": [
+        "06",
+        "07",
+        "09",
+        "10",
+        "02"
+      ]
+    },
+    {
+      "title": "Make it reliable",
+      "summary": "Verify reasoning and measure the model's actual behaviour.",
+      "guide_ids": [
+        "08",
+        "11"
+      ]
+    },
+    {
+      "title": "Build the model itself",
+      "summary": "Start with a tiny language model, then follow the Under the Hood roadmap.",
+      "guide_ids": [
+        "03"
+      ]
     }
   ]
 }

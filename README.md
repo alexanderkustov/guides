@@ -25,6 +25,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 10. [Context engineering and memory](guides/10-context-engineering-memory/README.md) — scope, explicit memory revisions, source attribution and a bounded context for local models.
 
+11. [Evaluate your local AI agent](guides/11-evaluate-local-agents/README.md) — real CPU-only benchmarks, labelled tool-use cases, raw model traces and reproduction instructions.
+
 # TODO
 
 - Add 4 work samples/case studies

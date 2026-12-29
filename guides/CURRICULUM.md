@@ -30,6 +30,7 @@ Build assistants that run on your hardware, with rules you own.
 - [Set up a local agent workspace](07-local-agent-workspace/README.md)
 - [Build your first MCP connector](09-first-mcp-connector/README.md)
 - [Context engineering and memory](10-context-engineering-memory/README.md)
+- [Evaluate your local AI agent](11-evaluate-local-agents/README.md)
 
 ### Planned lessons
 
@@ -39,7 +40,7 @@ Build assistants that run on your hardware, with rules you own.
 - Agent teams and when to use them
 - Working with agents day to day
 - Least privilege and safe tool use
-- Agent evaluation and operating best practices
+- Capstone: build a local personal admin assistant
 
 ## Local Build
 
@@ -75,6 +76,41 @@ Train your own language model, then build toward the full LLM stack.
 - Quantisation, inference and serving
 - Scaling to distributed training
 - Train a reasoning model with a verifier and rewards
+
+## Suggested learning path
+
+### Start here
+
+Learn prompting, run a model locally, route simple tasks.
+
+- [The Prompting Playbook](04-prompting-playbook/README.md)
+- [Your First Local Model](05-first-local-model/README.md)
+- [Turn messy notes into to-do lists with local AI](01-model-routing/README.md)
+
+### Build a local assistant
+
+Understand the agent loop, then add a workspace, MCP and scoped memory.
+
+- [What an agent actually is](06-what-an-agent-is/README.md)
+- [Set up a local agent workspace](07-local-agent-workspace/README.md)
+- [Build your first MCP connector](09-first-mcp-connector/README.md)
+- [Context engineering and memory](10-context-engineering-memory/README.md)
+- [Build your own personal admin agent](02-personal-admin-agent/README.md)
+
+### Make it reliable
+
+Verify reasoning and measure the model's actual behaviour.
+
+- [Build an AI that reasons](08-build-ai-that-reasons/README.md)
+- [Evaluate your local AI agent](11-evaluate-local-agents/README.md)
+
+### Build the model itself
+
+Start with a tiny language model, then follow the Under the Hood roadmap.
+
+- [Train your first language model from scratch](03-train-first-language-model/README.md)
+
+Next capstone (planned): one local assistant uses scoped memory, a receipt connector, reviewed drafts and a repeatable evaluation suite. No automatic external actions.
 
 ## Model choices
 

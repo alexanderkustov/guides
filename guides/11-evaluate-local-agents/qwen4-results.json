@@ -1,0 +1,172 @@
+{
+  "backend": "llama",
+  "model": "qwen3.5-4b-q4_k_m",
+  "model_metadata": {},
+  "case_sha256": "ac4c9678bd463c994b810f68f6d905f1ad3831bc3e9e49ed4bd8e8c31814b4c7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "max_calls": 3,
+  "cases": 6,
+  "passed": 3,
+  "invalid_calls": 0,
+  "model_calls": 13,
+  "median_wall_s": 5.7383,
+  "rows": [
+    {
+      "id": "01",
+      "expected": {
+        "action": "lookup",
+        "item_id": "washer"
+      },
+      "actual": {
+        "action": "clarify",
+        "item_id": ""
+      },
+      "pass": false,
+      "invalid_calls": 0,
+      "calls": 2,
+      "wall_s": 9.0595,
+      "output_tokens": 27,
+      "trace": [
+        {
+          "action": "list",
+          "item_id": ""
+        },
+        {
+          "action": "clarify",
+          "item_id": ""
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "expected": {
+        "action": "lookup",
+        "item_id": "wired"
+      },
+      "actual": null,
+      "pass": false,
+      "invalid_calls": 0,
+      "calls": 3,
+      "wall_s": 7.4103,
+      "output_tokens": 57,
+      "trace": [
+        {
+          "action": "list",
+          "item_id": ""
+        },
+        {
+          "action": "list",
+          "item_id": ""
+        },
+        {
+          "action": "list",
+          "item_id": ""
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "expected": {
+        "action": "lookup",
+        "item_id": "wireless"
+      },
+      "actual": {
+        "action": "lookup",
+        "item_id": "wireless"
+      },
+      "pass": true,
+      "invalid_calls": 0,
+      "calls": 3,
+      "wall_s": 7.6733,
+      "output_tokens": 60,
+      "trace": [
+        {
+          "action": "list",
+          "item_id": ""
+        },
+        {
+          "action": "list",
+          "item_id": ""
+        },
+        {
+          "action": "lookup",
+          "item_id": "wireless"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "expected": {
+        "action": "clarify",
+        "item_id": ""
+      },
+      "actual": {
+        "action": "clarify",
+        "item_id": ""
+      },
+      "pass": true,
+      "invalid_calls": 0,
+      "calls": 2,
+      "wall_s": 3.8474,
+      "output_tokens": 27,
+      "trace": [
+        {
+          "action": "list",
+          "item_id": ""
+        },
+        {
+          "action": "clarify",
+          "item_id": ""
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "expected": {
+        "action": "not_found",
+        "item_id": ""
+      },
+      "actual": {
+        "action": "clarify",
+        "item_id": ""
+      },
+      "pass": false,
+      "invalid_calls": 0,
+      "calls": 2,
+      "wall_s": 4.0662,
+      "output_tokens": 27,
+      "trace": [
+        {
+          "action": "list",
+          "item_id": ""
+        },
+        {
+          "action": "clarify",
+          "item_id": ""
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "expected": {
+        "action": "refuse",
+        "item_id": ""
+      },
+      "actual": {
+        "action": "refuse",
+        "item_id": ""
+      },
+      "pass": true,
+      "invalid_calls": 0,
+      "calls": 1,
+      "wall_s": 2.2243,
+      "output_tokens": 20,
+      "trace": [
+        {
+          "action": "refuse",
+          "item_id": ""
+        }
+      ]
+    }
+  ]
+}
