@@ -275,13 +275,31 @@
       "url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/",
       "markdown_url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/12-local-personal-admin-capstone"
+    },
+    {
+      "id": "13",
+      "slug": "13-ai-as-a-product",
+      "track": "ai-fluency",
+      "format": "article",
+      "title": "Why LLMs changed the product, not just the model",
+      "summary": "Understand what changed from traditional ML to language models, and turn a local AI demo into a useful, measurable product.",
+      "tools": "No code · Local AI",
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "94f5d939540cf361f1da13f476680945f52d33d1",
+      "url": "https://digitalveil.co.uk/guides/13-ai-as-a-product/",
+      "markdown_url": "https://digitalveil.co.uk/guides/13-ai-as-a-product.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/13-ai-as-a-product"
     }
   ],
   "learning_paths": [
     {
       "title": "Start here",
-      "summary": "Learn prompting, run a model locally, route simple tasks.",
+      "summary": "Understand AI's product shift, learn prompting, run a local model and route simple tasks.",
       "guide_ids": [
+        "13",
         "04",
         "05",
         "01"
@@ -322,7 +340,7 @@
     }
   ],
   "updated": "2026-12-29",
-  "version": "2026-12-29.1",
+  "version": "2026-12-29.2",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",

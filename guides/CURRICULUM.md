@@ -2,7 +2,7 @@
 
 Learn AI without subscription dependency or vendor lock-in.
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.2.
 
 Published guides link to working examples. Planned topics below are an undated, exploratory roadmap, not a confirmed teaching schedule or enrolment promise. Local Build has no published guides yet. The live handbook highlights only the near-term topics.
 
@@ -13,6 +13,7 @@ Use AI thoughtfully before you automate anything.
 ### Available now
 
 - [The Prompting Playbook](04-prompting-playbook/README.md)
+- [Why LLMs changed the product, not just the model](13-ai-as-a-product/README.md)
 
 ### Planned lessons
 
@@ -83,8 +84,9 @@ Train your own language model, then build toward the full LLM stack.
 
 ### Start here
 
-Learn prompting, run a model locally, route simple tasks.
+Understand AI's product shift, learn prompting, run a local model and route simple tasks.
 
+- [Why LLMs changed the product, not just the model](13-ai-as-a-product/README.md)
 - [The Prompting Playbook](04-prompting-playbook/README.md)
 - [Your First Local Model](05-first-local-model/README.md)
 - [Turn messy notes into to-do lists with local AI](01-model-routing/README.md)
