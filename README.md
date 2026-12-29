@@ -13,6 +13,8 @@ Practical, local-first guides for using, building, evaluating and training AI sy
 
 4. [The Prompting Playbook](guides/04-prompting-playbook/README.md) — a no-code, model-agnostic introduction with copyable prompts and checked practice cases.
 
+5. [Your First Local Model](guides/05-first-local-model/README.md) — install Ollama, choose a suitable local model and compare three labelled smoke tests.
+
 # TODO
 
 - Add 4 work samples/case studies

@@ -18,7 +18,6 @@
       "planned": [
         "Local agents 101",
         "What an agent actually is",
-        "Your first local model: Ollama and hardware choices",
         "Set up an agent workspace",
         "Connect tools with MCP",
         "Routines and scheduling",
@@ -98,6 +97,16 @@
       "title": "The Prompting Playbook",
       "summary": "Make useful prompts with clear goals, facts, constraints and checkable answers, using a fictional travel decision.",
       "tools": "No code · Local AI",
+      "status": "published"
+    },
+    {
+      "id": "05",
+      "slug": "05-first-local-model",
+      "track": "local-agent",
+      "format": "tutorial",
+      "title": "Your First Local Model",
+      "summary": "Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.",
+      "tools": "Ollama · Python optional",
       "status": "published"
     }
   ]

@@ -25,12 +25,12 @@ Build assistants that run on your hardware, with rules you own.
 
 - [Turn messy notes into to-do lists with local AI](01-model-routing/README.md)
 - [Build your own personal admin agent](02-personal-admin-agent/README.md)
+- [Your First Local Model](05-first-local-model/README.md)
 
 ### Planned lessons
 
 - Local agents 101
 - What an agent actually is
-- Your first local model: Ollama and hardware choices
 - Set up an agent workspace
 - Connect tools with MCP
 - Routines and scheduling
