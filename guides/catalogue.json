@@ -9,7 +9,11 @@
       "planned": [
         "A practical productivity stack",
         "AI adoption maturity self-assessment"
-      ]
+      ],
+      "next_topics": [
+        "A practical productivity stack"
+      ],
+      "status": "published"
     },
     {
       "id": "local-agent",
@@ -22,7 +26,12 @@
         "Agent teams and when to use them",
         "Working with agents day to day",
         "Least privilege and safe tool use"
-      ]
+      ],
+      "next_topics": [
+        "Routines and scheduling",
+        "Least privilege and safe tool use"
+      ],
+      "status": "published"
     },
     {
       "id": "local-build",
@@ -36,7 +45,9 @@
         "Subagents, reusable skills and hooks",
         "Testing, context and escalation",
         "Local AI engineering for teams"
-      ]
+      ],
+      "next_topics": [],
+      "status": "roadmap"
     },
     {
       "id": "under-the-hood",
@@ -52,7 +63,12 @@
         "Quantisation, inference and serving",
         "Scaling to distributed training",
         "Train a reasoning model with a verifier and rewards"
-      ]
+      ],
+      "next_topics": [
+        "Build a subword tokenizer",
+        "Train a neural next-token predictor"
+      ],
+      "status": "published"
     }
   ],
   "guides": [
@@ -64,7 +80,14 @@
       "title": "Turn messy notes into to-do lists with local AI",
       "summary": "Build a small personal to-do assistant with Qwen and Inkling 2 Mini.",
       "tools": "Python · Ollama",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "3c4b4058f896a1d3982865903fedca7e4aebede8",
+      "url": "https://digitalveil.co.uk/guides/01-model-routing/",
+      "markdown_url": "https://digitalveil.co.uk/guides/01-model-routing.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/01-model-routing"
     },
     {
       "id": "02",
@@ -74,7 +97,14 @@
       "title": "Build your own personal admin agent",
       "summary": "Prepare a weekly briefing from bills, appointments and notices, with versioned instructions, tests and draft replies.",
       "tools": "Python · Ollama",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "7ee402314822ca493f5ed330442b50fce2348027",
+      "url": "https://digitalveil.co.uk/guides/02-personal-admin-agent/",
+      "markdown_url": "https://digitalveil.co.uk/guides/02-personal-admin-agent.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/02-personal-admin-agent"
     },
     {
       "id": "03",
@@ -84,7 +114,14 @@
       "title": "Train your first language model from scratch",
       "summary": "Predict characters, fit a tiny probability model, save it and evaluate on held-out text. CPU only, no packages.",
       "tools": "Python · CPU only",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "b92c067374824d3d64741ac54392223863dc8e6f",
+      "url": "https://digitalveil.co.uk/guides/03-train-first-language-model/",
+      "markdown_url": "https://digitalveil.co.uk/guides/03-train-first-language-model.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/03-train-first-language-model"
     },
     {
       "id": "04",
@@ -94,7 +131,14 @@
       "title": "The Prompting Playbook",
       "summary": "Make useful prompts with clear goals, facts, constraints and checkable answers, using a fictional travel decision.",
       "tools": "No code · Local AI",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "5b38e817fdeaeb4a0672dca75273f8a0cbaabd39",
+      "url": "https://digitalveil.co.uk/guides/04-prompting-playbook/",
+      "markdown_url": "https://digitalveil.co.uk/guides/04-prompting-playbook.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/04-prompting-playbook"
     },
     {
       "id": "05",
@@ -104,7 +148,14 @@
       "title": "Your First Local Model",
       "summary": "Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.",
       "tools": "Ollama · Python optional",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "68aab9eb633f9812c2e9e5c1323f32c37e4e09bd",
+      "url": "https://digitalveil.co.uk/guides/05-first-local-model/",
+      "markdown_url": "https://digitalveil.co.uk/guides/05-first-local-model.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/05-first-local-model"
     },
     {
       "id": "06",
@@ -114,7 +165,14 @@
       "title": "What an agent actually is",
       "summary": "Build a tiny dinner-planning agent that checks your pantry, adapts to tool observations and stays within a budget.",
       "tools": "Python · Ollama optional",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "289016907f9b28f860a7f8e663860e19682a310c",
+      "url": "https://digitalveil.co.uk/guides/06-what-an-agent-is/",
+      "markdown_url": "https://digitalveil.co.uk/guides/06-what-an-agent-is.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/06-what-an-agent-is"
     },
     {
       "id": "07",
@@ -124,7 +182,14 @@
       "title": "Set up a local agent workspace",
       "summary": "Turn meeting notes into reviewable tasks with a bounded local workspace, source evidence and create-only drafts.",
       "tools": "Python · Ollama optional",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "ec2de0ef5577b5079d35d041f30e0f14a07fc344",
+      "url": "https://digitalveil.co.uk/guides/07-local-agent-workspace/",
+      "markdown_url": "https://digitalveil.co.uk/guides/07-local-agent-workspace.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/07-local-agent-workspace"
     },
     {
       "id": "08",
@@ -134,7 +199,14 @@
       "title": "Build an AI that reasons",
       "summary": "Build a small symbolic reasoner, verify its decisions and give a local language model feedback to improve its answers.",
       "tools": "Python · Ollama optional",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "039ecc74827153b3c5d3a9930ca2cae03e54bae1",
+      "url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons/",
+      "markdown_url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/08-build-ai-that-reasons"
     },
     {
       "id": "09",
@@ -144,7 +216,14 @@
       "title": "Build your first MCP connector",
       "summary": "Connect a read-only household receipt catalogue to an MCP client and a local tool-capable language model.",
       "tools": "Python · MCP · Ollama optional",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "49e820e1f5d8121ad65ab2f38f32a8f0b0f6d4bf",
+      "url": "https://digitalveil.co.uk/guides/09-first-mcp-connector/",
+      "markdown_url": "https://digitalveil.co.uk/guides/09-first-mcp-connector.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/09-first-mcp-connector"
     },
     {
       "id": "10",
@@ -154,7 +233,14 @@
       "title": "Context engineering and memory",
       "summary": "Give a local AI only the current, relevant memory it needs, with explicit revisions, provenance and a context budget.",
       "tools": "Python · Ollama optional",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "832043a6b54c4b76a23d7da6a8a6192603213e6e",
+      "url": "https://digitalveil.co.uk/guides/10-context-engineering-memory/",
+      "markdown_url": "https://digitalveil.co.uk/guides/10-context-engineering-memory.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/10-context-engineering-memory"
     },
     {
       "id": "11",
@@ -164,7 +250,14 @@
       "title": "Evaluate your local AI agent",
       "summary": "Benchmark local models on six labelled tool-use tasks, measuring correctness, invalid calls, latency and failures.",
       "tools": "Python · Ollama or llama.cpp",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "9259c47f8fcfb88307ab42751355d322a294eb32",
+      "url": "https://digitalveil.co.uk/guides/11-evaluate-local-agents/",
+      "markdown_url": "https://digitalveil.co.uk/guides/11-evaluate-local-agents.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/11-evaluate-local-agents"
     },
     {
       "id": "12",
@@ -174,7 +267,14 @@
       "title": "Capstone: build a local personal admin assistant",
       "summary": "Combine scoped memory, real MCP tools, a verified weekly briefing and optional local-model drafts in one application.",
       "tools": "Python · MCP · Local models",
-      "status": "published"
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "5189717ab045b5eecf716b5eeb898049629bd0d5",
+      "url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/",
+      "markdown_url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/12-local-personal-admin-capstone"
     }
   ],
   "learning_paths": [
@@ -220,5 +320,12 @@
         "03"
       ]
     }
-  ]
+  ],
+  "updated": "2026-12-29",
+  "version": "2026-12-29.1",
+  "publisher": "Digital Veil",
+  "maintainer": {
+    "name": "Alexander Kustov",
+    "url": "https://github.com/alexanderkustov"
+  }
 }

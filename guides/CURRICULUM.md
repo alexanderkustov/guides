@@ -2,7 +2,9 @@
 
 Learn AI without subscription dependency or vendor lock-in.
 
-Published guides link to working examples. Planned topics are a roadmap, not completed courses.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.1.
+
+Published guides link to working examples. Planned topics below are an undated, exploratory roadmap, not a confirmed teaching schedule or enrolment promise. Local Build has no published guides yet. The live handbook highlights only the near-term topics.
 
 ## AI Fluency
 
