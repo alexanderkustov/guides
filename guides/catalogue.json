@@ -117,7 +117,7 @@
       "status": "published",
       "published": "2026-12-29",
       "updated": "2026-12-29",
-      "version": "2026-12-29.1",
+      "version": "2026-12-29.2",
       "published_commit": "b92c067374824d3d64741ac54392223863dc8e6f",
       "url": "https://digitalveil.co.uk/guides/03-train-first-language-model/",
       "markdown_url": "https://digitalveil.co.uk/guides/03-train-first-language-model.md",
@@ -292,6 +292,23 @@
       "url": "https://digitalveil.co.uk/guides/13-ai-as-a-product/",
       "markdown_url": "https://digitalveil.co.uk/guides/13-ai-as-a-product.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/13-ai-as-a-product"
+    },
+    {
+      "id": "14",
+      "slug": "14-how-a-language-model-works",
+      "track": "under-the-hood",
+      "format": "article",
+      "title": "Inside your first language model: from counts to text",
+      "summary": "A visual, interactive walkthrough of Guide 03: tokenisation, transition counts, smoothing, cross-entropy, sampling and the path to GPT.",
+      "tools": "No code · Python optional",
+      "status": "published",
+      "published": "2026-12-29",
+      "updated": "2026-12-29",
+      "version": "2026-12-29.1",
+      "published_commit": "726e8dfe2b151291617162cec4b3a55a513a5c23",
+      "url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works/",
+      "markdown_url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/14-how-a-language-model-works"
     }
   ],
   "learning_paths": [
@@ -333,14 +350,15 @@
     },
     {
       "title": "Build the model itself",
-      "summary": "Start with a tiny language model, then follow the Under the Hood roadmap.",
+      "summary": "Train a tiny language model, explore its predictions and evaluation, then follow the Under the Hood roadmap.",
       "guide_ids": [
-        "03"
+        "03",
+        "14"
       ]
     }
   ],
   "updated": "2026-12-29",
-  "version": "2026-12-29.2",
+  "version": "2026-12-29.3",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",

@@ -2,7 +2,7 @@
 
 Learn AI without subscription dependency or vendor lock-in.
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.3.
 
 Published guides link to working examples. Planned topics below are an undated, exploratory roadmap, not a confirmed teaching schedule or enrolment promise. Local Build has no published guides yet. The live handbook highlights only the near-term topics.
 
@@ -67,6 +67,7 @@ Train your own language model, then build toward the full LLM stack.
 
 - [Train your first language model from scratch](03-train-first-language-model/README.md)
 - [Build an AI that reasons](08-build-ai-that-reasons/README.md)
+- [Inside your first language model: from counts to text](14-how-a-language-model-works/README.md)
 
 ### Planned lessons
 
@@ -116,9 +117,10 @@ Run a complete review-first assistant with real local tools.
 
 ### Build the model itself
 
-Start with a tiny language model, then follow the Under the Hood roadmap.
+Train a tiny language model, explore its predictions and evaluation, then follow the Under the Hood roadmap.
 
 - [Train your first language model from scratch](03-train-first-language-model/README.md)
+- [Inside your first language model: from counts to text](14-how-a-language-model-works/README.md)
 
 ## Model choices
 

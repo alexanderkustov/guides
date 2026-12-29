@@ -6,6 +6,8 @@ You need Python 3.10 or newer. No GPU, model download, library installation, sub
 
 **This is a tiny statistical language model, not an LLM.** It cannot reason, answer questions or follow instructions. It teaches the core ideas we will use when we build a neural model and, later, a Transformer.
 
+Want to understand the model rather than just run it? Read [Guide 14: Inside your first language model: from counts to text](https://digitalveil.co.uk/guides/14-how-a-language-model-works/) for an interactive walkthrough of every function, using the six characters in banana.
+
 ## 1. Turn text into tokens
 
 Start with the phrase `make tea`. A modern model might split it into subwords, but our first tokenizer simply treats every character, including spaces and newlines, as a token. Build a vocabulary of unique characters using only the training data, plus one special unknown token.
