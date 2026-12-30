@@ -140,7 +140,7 @@ Making the model swappable does not remove all dependencies: model weights, runt
 
 The useful promise is not that every model can replace every other model. It is that you own the workflow and can demonstrate which alternatives meet your requirements.
 
-**Next:** [Capstone: build a local personal admin assistant](../12-local-personal-admin-capstone/README.md). You now have the contract, evaluation and recovery patterns to carry into a complete application.
+**Next:** If your computer cannot run a model you need, [rent a cloud GPU without giving up control](../18-cloud-gpu-inference/README.md). Otherwise continue directly to the [personal-admin capstone](../12-local-personal-admin-capstone/README.md).
 
 ## References
 
