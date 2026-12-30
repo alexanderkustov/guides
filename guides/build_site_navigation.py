@@ -66,7 +66,10 @@ def render_guide(html, g, path, by_id, paths):
     html,n=re.subn(r'<p class="eyebrow">[^<]*</p>',f'<p class="eyebrow">{e(path["short_title"].upper())} / LESSON {g["lesson_number"]:02d} OF {g["lesson_count"]:02d}</p>',html,count=1)
     if n!=1: raise ValueError("Missing guide eyebrow in "+g["slug"])
     prep=[by_id[x] for x in g["recommended_prerequisite_guide_ids"]]
-    preparation=(" <p><strong>Recommended preparation:</strong> "+", ".join(lesson_link(x,f'Lesson {x["lesson_number"]} — {x["title"]}') for x in prep)+".</p>") if prep else ""
+    def prerequisite_label(x):
+        prefix = next(p["short_title"]+" · " for p in paths if p["id"]==x["track"]) if x["track"]!=g["track"] else ""
+        return f'{prefix}Lesson {x["lesson_number"]} — {x["title"]}'
+    preparation=(" <p><strong>Recommended preparation:</strong> "+", ".join(lesson_link(x,prerequisite_label(x)) for x in prep)+".</p>") if prep else ""
     prep_html=f'<!-- LEARNING-PREP START --><div class="lesson-prep"><p><strong>Requirements:</strong> {e(g["requirements"])}</p>{preparation}</div><!-- LEARNING-PREP END -->'
     html,n=re.subn(r'(<p class="guide-byline">.*?</p>)',lambda m:m.group(1)+prep_html,html,count=1,flags=re.S)
     if n!=1: raise ValueError("Missing byline in "+g["slug"])
