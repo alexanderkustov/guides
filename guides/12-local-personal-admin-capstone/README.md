@@ -121,4 +121,4 @@ Twelve tests verify the date window, overdue ordering, scope separation, duplica
 
 The baseline output verifies the task selection against the fixture. The real local generation is an example of wording, not a broad accuracy score. For a production version, add held-out task cases, actual user review, per-task success and failure logging, and multiple local model trials.
 
-Congratulations: you now have the foundations of an assistant you can run on your own hardware, inspect, modify and test. Next, make it a useful routine with explicit scheduling, monitoring and failure handling.
+Congratulations: you now have the foundations of an assistant you can run on your own hardware, inspect, modify and test. Next, practise [forward-deployed engineering](../15-forward-deployed-engineering/README.md): discover a fictional customer's problem and test the smallest safe fix. Scheduling, monitoring and failure handling follow in later lessons.

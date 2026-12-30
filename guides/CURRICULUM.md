@@ -2,7 +2,7 @@
 
 Learn AI without subscription dependency or vendor lock-in.
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-29 · Edition 2026-12-29.5.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-30 · Edition 2026-12-30.1.
 
 The handbook has three learning paths. Guide IDs and URLs remain permanent references, not lesson positions. Follow the numbered lessons within each path. AI foundations leads into the local AI application path; model engineering is independent. Planned lessons are proposals, not confirmed releases or paid course enrolments.
 
@@ -40,6 +40,7 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 7. [Evaluate your local AI agent](11-evaluate-local-agents/README.md) — Python 3.10+; Ollama or llama.cpp for real inference benchmarks.
 8. [Turn messy notes into to-do lists with local AI](01-model-routing/README.md) — Python 3.10+ and Ollama with two installed local models. Choose a fallback model your hardware can run, rather than assuming Inkling will fit.
 9. [Capstone: build a local personal admin assistant](12-local-personal-admin-capstone/README.md) — Python 3.11+ and MCP SDK; local model optional for draft wording.
+10. [Practise forward-deployed engineering with a fictional customer](15-forward-deployed-engineering/README.md) — Python 3.10+ and basic terminal skills. Optional local model for customer role-play; use fictional records.
 
 ### Planned lessons
 

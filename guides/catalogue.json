@@ -162,7 +162,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/06-what-an-agent-is.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/06-what-an-agent-is",
       "lesson_number": 1,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": null,
       "next_guide_id": "02",
       "recommended_prerequisite_guide_ids": [
@@ -188,7 +188,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/02-personal-admin-agent.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/02-personal-admin-agent",
       "lesson_number": 2,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "06",
       "next_guide_id": "07",
       "recommended_prerequisite_guide_ids": [
@@ -213,7 +213,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/07-local-agent-workspace.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/07-local-agent-workspace",
       "lesson_number": 3,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "02",
       "next_guide_id": "09",
       "recommended_prerequisite_guide_ids": [
@@ -238,7 +238,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/09-first-mcp-connector.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/09-first-mcp-connector",
       "lesson_number": 4,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "07",
       "next_guide_id": "10",
       "recommended_prerequisite_guide_ids": [
@@ -263,7 +263,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/10-context-engineering-memory.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/10-context-engineering-memory",
       "lesson_number": 5,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "09",
       "next_guide_id": "08",
       "recommended_prerequisite_guide_ids": [
@@ -289,7 +289,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/08-build-ai-that-reasons",
       "lesson_number": 6,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "10",
       "next_guide_id": "11",
       "recommended_prerequisite_guide_ids": [
@@ -314,7 +314,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/11-evaluate-local-agents.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/11-evaluate-local-agents",
       "lesson_number": 7,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "08",
       "next_guide_id": "01",
       "recommended_prerequisite_guide_ids": [
@@ -340,7 +340,7 @@
       "markdown_url": "https://digitalveil.co.uk/guides/01-model-routing.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/01-model-routing",
       "lesson_number": 8,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "11",
       "next_guide_id": "12",
       "recommended_prerequisite_guide_ids": [
@@ -359,16 +359,16 @@
       "tools": "Python · MCP · Local models",
       "status": "published",
       "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "version": "2026-12-29.1",
+      "updated": "2026-12-30",
+      "version": "2026-12-30.1",
       "published_commit": "5189717ab045b5eecf716b5eeb898049629bd0d5",
       "url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/",
       "markdown_url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone.md",
       "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/12-local-personal-admin-capstone",
       "lesson_number": 9,
-      "lesson_count": 9,
+      "lesson_count": 10,
       "previous_guide_id": "01",
-      "next_guide_id": null,
+      "next_guide_id": "15",
       "recommended_prerequisite_guide_ids": [
         "02",
         "07",
@@ -378,6 +378,33 @@
         "01"
       ],
       "requirements": "Python 3.11+ and MCP SDK; local model optional for draft wording."
+    },
+    {
+      "id": "15",
+      "slug": "15-forward-deployed-engineering",
+      "track": "local-agent",
+      "format": "lab",
+      "title": "Practise forward-deployed engineering with a fictional customer",
+      "summary": "Discover the real business problem before building, test a minimal local solution, explain it to staff and write an evidence-based handover.",
+      "tools": "Python · Local AI optional",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "version": "2026-12-30.1",
+      "published_commit": "ecd2b6eb9b113aed66908c9339771b3224c7b51e",
+      "url": "https://digitalveil.co.uk/guides/15-forward-deployed-engineering/",
+      "markdown_url": "https://digitalveil.co.uk/guides/15-forward-deployed-engineering.md",
+      "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/15-forward-deployed-engineering",
+      "lesson_number": 10,
+      "lesson_count": 10,
+      "previous_guide_id": "12",
+      "next_guide_id": null,
+      "recommended_prerequisite_guide_ids": [
+        "13",
+        "11",
+        "12"
+      ],
+      "requirements": "Python 3.10+ and basic terminal skills. Optional local model for customer role-play; use fictional records."
     },
     {
       "id": "03",
@@ -456,7 +483,8 @@
         "08",
         "11",
         "01",
-        "12"
+        "12",
+        "15"
       ]
     },
     {
@@ -471,8 +499,8 @@
       ]
     }
   ],
-  "updated": "2026-12-29",
-  "version": "2026-12-29.5",
+  "updated": "2026-12-30",
+  "version": "2026-12-30.1",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",
