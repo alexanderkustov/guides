@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-30",
+  "currency": "USD",
+  "gbp_per_usd_assumption": 0.78,
+  "vat_assumption": 0.20,
+  "month_hours": 730,
+  "uk_ios_subscriptions_gbp": {
+    "ChatGPT Plus": 19.99,
+    "Claude Pro monthly": 20.00
+  },
+  "sources": {
+    "aws_price_list": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261229175456/eu-west-2/index.csv",
+    "aws_price_list_publication": "2026-12-29T17:54:56Z",
+    "aws_ipv4": "https://aws.amazon.com/vpc/pricing/",
+    "runpod": "https://www.runpod.io/pricing",
+    "runpod_storage": "https://docs.runpod.io/storage/network-volumes",
+    "runpod_billing": "https://docs.runpod.io/accounts-billing/billing",
+    "chatgpt_uk_ios": "https://apps.apple.com/gb/app/chatgpt/id6448311069",
+    "claude_uk_ios": "https://apps.apple.com/gb/app/claude-by-anthropic/id6473753684",
+    "uk_vat": "https://www.gov.uk/vat-rates"
+  },
+  "scenarios": {
+    "aws96": {
+      "label": "AWS London g7e.4xlarge (96 GB)",
+      "sku": "BP9YMKDYGV7MRUFD",
+      "compute_usd_per_hour": 6.94905,
+      "ipv4_usd_per_hour": 0.005,
+      "persistent_gb": 150,
+      "persistent_usd_per_gb_month": 0.0928,
+      "storage_sku": "MJ9PYUE89BCM5XDZ",
+      "running_container_gb": 0,
+      "container_usd_per_gb_month": 0
+    },
+    "runpod96": {
+      "label": "Runpod RTX PRO 6000 (96 GB)",
+      "compute_usd_per_hour": 2.69,
+      "ipv4_usd_per_hour": 0,
+      "persistent_gb": 150,
+      "persistent_usd_per_gb_month": 0.09,
+      "running_container_gb": 20,
+      "container_usd_per_gb_month": 0.10
+    },
+    "runpod48": {
+      "label": "Runpod L40S (48 GB)",
+      "compute_usd_per_hour": 1.09,
+      "ipv4_usd_per_hour": 0,
+      "persistent_gb": 100,
+      "persistent_usd_per_gb_month": 0.09,
+      "running_container_gb": 20,
+      "container_usd_per_gb_month": 0.10
+    }
+  }
+}
