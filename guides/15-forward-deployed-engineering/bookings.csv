@@ -1,0 +1,13 @@
+booking_id,revision,unit,checkout_date,status
+B001,1,Studio-A,2027-01-04,confirmed
+B001,1,Studio-A,2027-01-04,confirmed
+B002,1,Studio-B,2027-01-04,confirmed
+B002,2,Studio-B,2027-01-05,confirmed
+B003,1,Studio-C,2027-01-04,confirmed
+B003,2,Studio-C,2027-01-04,cancelled
+B004,1,Studio-D,2027-01-04,confirmed
+B005,1,Studio-D,2027-01-04,confirmed
+B006,1,Studio-E,2027-01-04,confirmed
+B007,1,Studio-F,2027-01-04,confirmed
+B007,1,Studio-F,2027-01-04,cancelled
+B008,1,Studio-G,2027-01-06,confirmed

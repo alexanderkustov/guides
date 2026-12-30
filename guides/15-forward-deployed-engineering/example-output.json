@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-04",
+  "tasks": [
+    {
+      "unit": "Studio-A",
+      "booking_id": "B001"
+    },
+    {
+      "unit": "Studio-E",
+      "booking_id": "B006"
+    }
+  ],
+  "review": [
+    {
+      "reason": "conflicting_latest_revision",
+      "booking_ids": [
+        "B007"
+      ]
+    },
+    {
+      "reason": "same_unit_collision",
+      "unit": "Studio-D",
+      "booking_ids": [
+        "B004",
+        "B005"
+      ]
+    }
+  ]
+}
