@@ -2,7 +2,7 @@
 
 Learn AI without subscription dependency or vendor lock-in.
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-30 · Edition 2026-12-30.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Updated 2026-12-30 · Edition 2026-12-30.3.
 
 The handbook has three learning paths. Guide IDs and URLs remain permanent references, not lesson positions. Follow the numbered lessons within each path. AI foundations leads into the local AI application path; model engineering is independent. Planned lessons are proposals, not confirmed releases or paid course enrolments.
 
@@ -56,14 +56,15 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 
 ## Path 3: Build an LLM from scratch
 
-Train a tiny statistical model, open it up, then progress through tokenisation, neural prediction, attention and scaling.
+Explore foundational research, train a tiny statistical model, then progress through tokenisation, neural prediction, attention and scaling.
 
-**Starting point:** Independent path · basic Python, no pretrained model.
+**Starting point:** Independent path · optional reading, then basic Python.
 
 ### Available now
 
-1. [Train your first language model from scratch](03-train-first-language-model/README.md) — Python 3.10+; no packages, pretrained model or GPU.
-2. [Inside your first language model: from counts to text](14-how-a-language-model-works/README.md) — Read Lesson 1 first. Browser exercises need no installation; Python is optional.
+1. [Five foundational AI research papers: a guided reading path from Turing to Transformers](17-foundational-ai-papers/README.md) — No code. Optional guided reading, not a prerequisite for the practical language-model lab. Suggested reading time 150–190 minutes, plus the Chinchilla follow-up.
+2. [Train your first language model from scratch](03-train-first-language-model/README.md) — Python 3.10+; no packages, pretrained model or GPU.
+3. [Inside your first language model: from counts to text](14-how-a-language-model-works/README.md) — Read Train your first language model from scratch (Guide 03) first. Browser exercises need no installation; Python is optional.
 
 ### Planned lessons
 
