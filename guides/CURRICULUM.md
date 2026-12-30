@@ -50,6 +50,8 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 - Agent teams and when to use them
 - Working with agents day to day
 - Least privilege and safe tool use
+- Local multimodal workflows (images, receipts and PDFs)
+- Empirical red-teaming and adversarial testing
 
 ## Path 3: Build an LLM from scratch
 

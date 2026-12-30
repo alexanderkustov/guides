@@ -25,11 +25,15 @@
         "Reusable skills",
         "Agent teams and when to use them",
         "Working with agents day to day",
-        "Least privilege and safe tool use"
+        "Least privilege and safe tool use",
+        "Local multimodal workflows (images, receipts and PDFs)",
+        "Empirical red-teaming and adversarial testing"
       ],
       "next_topics": [
         "Routines and scheduling",
-        "Least privilege and safe tool use"
+        "Least privilege and safe tool use",
+        "Local multimodal workflows (images, receipts and PDFs)",
+        "Empirical red-teaming and adversarial testing"
       ],
       "status": "published"
     },

@@ -83,7 +83,7 @@ Try changing the smoothing value with --alpha, or compare a trigram model that l
 
 ## 5. The road to your own LLM
 
-This is the first lab in our Under the Hood track. Each subsequent lab will add one missing concept:
+This is the first lab in our Build an LLM from scratch track. Each subsequent lab will add one missing concept:
 
 1. Tokenisation and vocabulary: build a subword tokenizer.
 2. Neural next-token prediction: gradients, learned weights and cross-entropy.

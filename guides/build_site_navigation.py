@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parent
 BASE = "https://digitalveil.co.uk"
 
 def e(value): return escape(str(value), quote=True)
+def pretty_date(value):
+    from datetime import date
+    return date.fromisoformat(value).strftime("%d %b %Y").lstrip("0")
 def href(g): return "/guides/" + g["slug"] + "/"
 def lesson_link(g, label=None):
     return f'<a href="{href(g)}">{e(label or g["title"])}</a>'
@@ -28,13 +31,13 @@ def render_catalogue(cat, by_id):
     for i,p in enumerate(paths,1):
         gs=[by_id[gid] for gid in p["guide_ids"]]
         n=len(gs)
-        cards.append(f'<div class="track-card path-overview"><p class="eyebrow">PATH {i:02d} · {n} LESSONS</p><h3>{e(p["title"])}</h3><p class="path-audience">{e(p["audience"])}</p><p>{e(p["summary"])}</p><div class="path-actions"><a class="button" href="{href(gs[0])}">START LESSON 1</a><a class="text-link" data-path-jump href="#track-{e(p["id"])}">View all lessons</a></div></div>')
+        cards.append(f'<div class="track-card path-overview"><p class="eyebrow">PATH {i:02d} · {n} LESSONS</p><h3>{e(p["title"])}</h3><p class="path-audience">{e(p["audience"])}</p><p>{e(p["summary"])}</p><div class="path-actions"><a class="text-link" href="{href(gs[0])}">start lesson 1 ↗</a><a class="text-link" data-path-jump href="#track-{e(p["id"])}">view all lessons ↓</a></div></div>')
         rows=[]
         for g in gs:
             position=g["lesson_number"]
             metadata=f'LESSON {position:02d} / {n:02d}'
             tools=e(g["tools"].upper()+" · "+g["format"].upper())
-            rows.append(f'<a class="guide-card" href="{href(g)}" data-track="{e(p["id"])}" data-format="{e(g["format"])}" data-guide-id="{e(g["id"])}"><div class="card-meta"><span>{metadata}</span><span>{tools}</span></div><h4>{e(g["title"])}</h4><p>{e(g["summary"])}</p><p class="card-byline">Guide ID {e(g["id"])} · <time datetime="{e(g["updated"])}">29 Dec 2026</time> · Edition {e(g["version"])}</p><span class="read-label">READ LESSON →</span></a>')
+            rows.append(f'<a class="guide-card" href="{href(g)}" data-track="{e(p["id"])}" data-format="{e(g["format"])}" data-guide-id="{e(g["id"])}"><div class="card-meta"><span>{metadata}</span><span>{tools}</span></div><h4>{e(g["title"])}</h4><p>{e(g["summary"])}</p><p class="card-byline">Guide ID {e(g["id"])} · <time datetime="{e(g["updated"])}">{e(pretty_date(g["updated"]))}</time> · Edition {e(g["version"])}</p><span class="read-label">read lesson ↗</span></a>')
         groups.append(f'<section class="path-lessons" id="track-{e(p["id"])}" aria-labelledby="title-{e(p["id"])}" data-path-group><header class="path-heading"><p class="eyebrow">PATH {i:02d} · {n} PUBLISHED LESSONS</p><h3 id="title-{e(p["id"])}">{e(p["title"])}</h3><p>{e(p["summary"])}</p></header>{"".join(rows)}</section>')
     opt="".join(f'<option value="{e(p["id"])}">{e(p["title"])}</option>' for p in paths)
     roadmap=[]
@@ -45,22 +48,14 @@ def render_catalogue(cat, by_id):
     future=tracks.get("local-build")
     if future:
         roadmap.append(f'<div class="track-roadmap" id="track-local-build"><h3>Future specialisation: {e(future["title"])}</h3><p>{e(future["summary"])}</p><p class="eyebrow">ROADMAP ONLY · NO GUIDES PUBLISHED YET</p><details><summary>Planned topics</summary><ul>{"".join(f"<li>{e(x)}</li>" for x in future["planned"])}</ul></details></div>')
-    content=f'''
-<div class="hero"><p class="eyebrow">DIGITAL VEIL / OPEN AI ACADEMY</p><h1>The AI Engineering Handbook.</h1><p class="guide-byline">Maintained by <a href="https://github.com/alexanderkustov">Alexander Kustov</a> · Digital Veil · Updated <time datetime="{e(cat["updated"])}">29 Dec 2026</time> · Edition {e(cat["version"])}</p><p class="lead">Learn AI without subscription dependency or vendor lock-in.</p><p>Three learning paths, fourteen working lessons at launch. Start with AI foundations, learn to build useful local systems, or take the independent route into language model engineering. Free and self-paced.</p><div class="article-actions"><a class="button" href="{href(ordered[0])}">START LEARNING</a><a class="text-link" href="#learning-path">Choose a learning path</a></div></div>
-<section id="tracks" aria-labelledby="learning-path"><h2 id="learning-path" class="section-label">Choose your learning path</h2><div class="track-grid path-grid">{"".join(cards)}</div></section>
-<section id="published" class="published-section" aria-labelledby="published-title"><h2 id="published-title" class="section-label">All {len(ordered)} published lessons</h2><p>Follow the order within a path or search by topic. Guide IDs stay unchanged for existing links and references.</p><div class="catalogue-controls" hidden><label>Search<input type="search" id="guide-search" placeholder="Search lessons…" autocomplete="off"></label><label>Path<select id="guide-track"><option value="all">All paths</option>{opt}</select></label><label>Format<select id="guide-format"><option value="all">All formats</option><option value="article">Article</option><option value="tutorial">Tutorial</option><option value="lab">Lab</option></select></label></div><p class="filter-count" id="guide-count" role="status">{len(ordered)} lessons available</p><div id="guide-results">{"".join(groups)}</div><p id="guide-empty" hidden>No published lessons match. Try another search or path.</p></section>
-<section class="roadmap" aria-labelledby="roadmap"><h2 id="roadmap" class="section-label">What’s next</h2><p>These are proposed topics, not scheduled releases or enrolment promises. See the <a href="https://github.com/alexanderkustov/digitalveil.co.uk/blob/master/guides/CURRICULUM.md">full curriculum roadmap</a>.</p>{"".join(roadmap)}</section>
-'''
-    # Date labels mirror the existing catalogue. Use the ISO date dynamically
-    # for future lessons rather than relying on today's display date.
-    from datetime import date
-    for value in set([cat["updated"]]+[g["updated"] for g in ordered]):
-        pretty=date.fromisoformat(value).strftime("%d %b %Y").lstrip("0")
-        content=content.replace(f'datetime="{e(value)}">29 Dec 2026',f'datetime="{e(value)}">{pretty}')
-    content=content.replace("fourteen working lessons at launch",f"{len(ordered)} published lessons")
+    byline=f'Maintained by <a href="https://github.com/alexanderkustov">Alexander Kustov</a> · Digital Veil · Updated <time datetime="{e(cat["updated"])}">{e(pretty_date(cat["updated"]))}</time> · Edition {e(cat["version"])}'
     org={"@type":"Organization","name":"Digital Veil","url":BASE+"/","logo":BASE+"/og-image.png"}
     schema={"@context":"https://schema.org","@type":"CollectionPage","name":cat["title"],"url":BASE+"/guides/","description":cat["tagline"],"publisher":org,"editor":{"@type":"Person","name":"Alexander Kustov","url":"https://github.com/alexanderkustov"},"datePublished":"2026-12-29","dateModified":cat["updated"],"version":cat["version"],"inLanguage":"en-GB","mainEntity":{"@type":"ItemList","numberOfItems":len(ordered),"itemListElement":[{"@type":"ListItem","position":i,"name":g["title"],"url":g["url"]} for i,g in enumerate(ordered,1)]}}
-    return (ROOT/"catalogue_template.html").read_text().replace("{{SCHEMA}}",json.dumps(schema,ensure_ascii=False).replace("<","\\u003c")).replace("{{CONTENT}}",content)
+    replacements={"SCHEMA":json.dumps(schema,ensure_ascii=False).replace("<","\\u003c"),"BYLINE":byline,"TOTAL":str(len(ordered)),"PATH_OVERVIEWS":"".join(cards),"PATH_OPTIONS":opt,"RESULT_GROUPS":"".join(groups),"ROADMAP":"".join(roadmap)}
+    result=(ROOT/"catalogue_template.html").read_text()
+    for key,value in replacements.items():
+        result=result.replace("{{"+key+"}}",value)
+    return result
 
 def render_guide(html, g, path, by_id, paths):
     # Strip only our generated navigation on a rerun. Article content is unchanged.
