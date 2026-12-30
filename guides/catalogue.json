@@ -557,11 +557,24 @@
     }
   ],
   "updated": "2026-12-30",
-  "version": "2026-12-30.3",
+  "version": "2026-12-30.4",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",
     "url": "https://github.com/alexanderkustov"
   },
-  "sequence_note": "Guide IDs and URLs are permanent publication identifiers. The reading order is learning_paths[].guide_ids. Lesson numbers are scoped to each path. The model-engineering path is independent; Local Build is future roadmap only."
+  "sequence_note": "Guide IDs and URLs are permanent publication identifiers. The reading order is learning_paths[].guide_ids. Lesson numbers are scoped to each path. The model-engineering path is independent; Local Build is future roadmap only.",
+  "statement": {
+    "title": "AI for human flourishing",
+    "summary": "Digital Veil’s statement on human agency, shared productivity gains, open access to intelligence and the future of work.",
+    "format": "statement",
+    "status": "published",
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "version": "2026-12-30.4",
+    "url": "https://digitalveil.co.uk/guides/ai-for-human-flourishing/",
+    "markdown_url": "https://digitalveil.co.uk/guides/ai-for-human-flourishing.md",
+    "source": "https://github.com/alexanderkustov/digitalveil.co.uk/tree/master/guides/ai-for-human-flourishing",
+    "published_commit": "31dde1afa3ed8c1c0e651bdadd3efaec9c61c4ae"
+  }
 }

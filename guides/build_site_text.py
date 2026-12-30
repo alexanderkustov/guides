@@ -89,8 +89,20 @@ def main():
     llms+=f"- [Machine-readable catalogue]({BASE}/guides/catalogue.json): Titles, summaries, tracks, editorial metadata, and sequence.\n"
     llms+=f"- [Complete guide text]({BASE}/llms-full.txt): All published guides in one text file.\n"
     llms+=f"- [Privacy notice]({BASE}/privacy/) and [Terms]({BASE}/terms/).\n\n"
+    full=intro
+    statement=catalogue.get("statement")
+    if statement:
+        statement_source=(ROOT/"ai-for-human-flourishing"/"README.md").read_text()
+        lines=statement_source.splitlines(keepends=True)
+        metadata=(f"\n\nDigital Veil · Statement of principles (not a lesson) · Published {statement['published']} · "
+                  f"Updated {statement['updated']} · Edition {statement['version']}.\n\n"
+                  f"Canonical: {statement['url']} · Public source: {statement['source']}\n\n")
+        statement_text=lines[0].rstrip()+metadata+"".join(lines[1:]).lstrip()
+        (output_dir/"ai-for-human-flourishing.md").write_text(statement_text.rstrip()+"\n")
+        llms+=f"## Statement of principles\n\n- [{statement['title']}]({statement['markdown_url']}): {statement['summary']} ([HTML]({statement['url']})). This is not a numbered lesson.\n\n"
+        full+="## Statement of principles\n\n"+statement_text.rstrip()+"\n\n---\n\n"
     llms+="## Published guides in learning order\n\n"
-    full=intro+"## Published guides in learning order\n\n"
+    full+="## Published guides in learning order\n\n"
     for path in paths:
         llms+=f"### {path['title']}\n\n{path['summary']}\n\n"
         full+=f"## Learning path: {path['title']}\n\n{path['summary']}\n\n"
