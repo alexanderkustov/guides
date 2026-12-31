@@ -31,8 +31,9 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 14. [Routines and scheduling](https://digitalveil.co.uk/guides/23-routines-and-scheduling/) — Schedule a local weekly briefing safely with atomic lockfiles, per-week idempotency, quiet hours, graceful model fallback and JSONL run logs.
 15. [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/) — Attack your own local assistant with a reproducible suite of prompt-injection, path-traversal, memory-poisoning, exfiltration and benign control cases.
 16. [Your own AI stack in one evening: n8n, Ollama, Qdrant, PostgreSQL](guides/25-self-hosted-ai-stack/README.md) — Build a local automation stack with Docker, run an Ollama chat workflow, and retrieve evidence from your own documents using Qdrant and PostgreSQL.
-17. [Capstone: build a local personal admin assistant](guides/12-local-personal-admin-capstone/README.md) — Combine scoped memory, real MCP tools, a verified weekly briefing and optional local-model drafts in one application.
-18. [Practise forward-deployed engineering with a fictional customer](guides/15-forward-deployed-engineering/README.md) — Discover the real business problem before building, test a minimal local solution, explain it to staff and write an evidence-based handover.
+17. [Pentest your own app with an AI agent: evidence before release](guides/26-ai-assisted-pentesting/README.md) — Use Shannon-style evidence-led application security testing, written scope and a local regression lab to verify fixes without exposing real systems.
+18. [Capstone: build a local personal admin assistant](guides/12-local-personal-admin-capstone/README.md) — Combine scoped memory, real MCP tools, a verified weekly briefing and optional local-model drafts in one application.
+19. [Practise forward-deployed engineering with a fictional customer](guides/15-forward-deployed-engineering/README.md) — Discover the real business problem before building, test a minimal local solution, explain it to staff and write an evidence-based handover.
 
 ## Path 3: Build an LLM from scratch
 
