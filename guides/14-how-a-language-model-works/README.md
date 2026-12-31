@@ -1,10 +1,10 @@
 # Digital Veil — Guide 14: Inside your first language model: from counts to text
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.4.
 
 Canonical guide: https://digitalveil.co.uk/guides/14-how-a-language-model-works/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/14-how-a-language-model-works
 
-Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 3 of 3 · Permanent guide ID 14.
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 3 of 4 · Permanent guide ID 14.
 
 Requirements: Read Train your first language model from scratch (Guide 03) first. Browser exercises need no installation; Python is optional.
 
@@ -158,6 +158,8 @@ Modern autoregressive language models usually learn to predict the next token th
 - Transformer decoder: combine masked attention, feed-forward layers and residual connections.
 - Large language model: scale data, parameters and compute, then evaluate, adapt and deploy carefully.
 
-This is a teaching progression, not the sole historical path to language modelling. Next we will build a subword tokeniser and move from counting to learning numerical weights, before implementing attention from scratch.
+This is a teaching progression, not the sole historical path to language modelling.
+
+**Next:** [Build a subword tokeniser](https://digitalveil.co.uk/guides/27-subword-tokeniser/). Follow a repair note from UTF-8 bytes to the IDs a predictor will see.
 
 References: [Speech and Language Processing — N-gram Language Models](https://web.stanford.edu/~jurafsky/slp3/) and [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Return to [Guide 03](https://digitalveil.co.uk/guides/03-train-first-language-model/) to run the complete code.
