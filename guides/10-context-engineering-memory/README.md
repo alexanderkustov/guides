@@ -1,6 +1,6 @@
 # Context engineering and memory
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/10-context-engineering-memory/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/10-context-engineering-memory
 
@@ -74,7 +74,7 @@ Transport     Public transport; no rental car
 
 The old budget, the withdrawn pool requirement and the work trip are absent. The program retains source IDs and source labels alongside the four values.
 
-In this fictional dataset, the compact JSON representation of all 12 records contains 1,557 characters. The four selected records use 534 characters, about 66% less. This is a measured character comparison, not a measured token reduction or inference speedup. Actual token counts depend on the tokenizer and full prompt.
+In this fictional dataset, the compact JSON representation of all 12 records contains 1,557 characters. The four selected records use 534 characters, about 66% less. This is a measured character comparison, not a measured token reduction or inference speedup. Actual token counts depend on the tokeniser and full prompt.
 
 ## 4. Don't silently remove important constraints
 

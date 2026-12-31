@@ -1,6 +1,6 @@
 # Digital Veil — Guide 03: Train your first language model from scratch
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/03-train-first-language-model/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/03-train-first-language-model
 
@@ -20,7 +20,7 @@ Want to understand the model rather than just run it? Read [Guide 14: Inside you
 
 ## 1. Turn text into tokens
 
-Start with the phrase `make tea`. A modern model might split it into subwords, but our first tokenizer simply treats every character, including spaces and newlines, as a token. Build a vocabulary of unique characters using only the training data, plus one special unknown token.
+Start with the phrase `make tea`. A modern model might split it into subwords, but our first tokeniser simply treats every character, including spaces and newlines, as a token. Build a vocabulary of unique characters using only the training data, plus one special unknown token.
 
 The included [training data](https://github.com/alexanderkustov/guides/blob/master/guides/03-train-first-language-model/data/train.txt) contains short household notes such as:
 
@@ -72,7 +72,7 @@ In our actual CPU run using Python 3.12.16 and the checked-in sample files:
 - Trained held-out perplexity: 9.87
 - Saved model: 3,163 bytes
 
-Cross-entropy here is the mean negative log probability of the actual next character. Perplexity is exp(cross-entropy). Lower is better when comparing on the same data with the same tokenizer. The model learned some useful patterns compared with uniformly guessing characters, but this is a single miniature dataset, not a benchmark of language understanding or a result comparable to an LLM's token-level perplexity.
+Cross-entropy here is the mean negative log probability of the actual next character. Perplexity is exp(cross-entropy). Lower is better when comparing on the same data with the same tokeniser. The model learned some useful patterns compared with uniformly guessing characters, but this is a single miniature dataset, not a benchmark of language understanding or a result comparable to an LLM's token-level perplexity.
 
 One real generated continuation with the command above:
 
@@ -95,7 +95,7 @@ Try changing the smoothing value with --alpha, or compare a trigram model that l
 
 This is the first lab in our Build an LLM from scratch track. Each subsequent lab will add one missing concept:
 
-1. Tokenisation and vocabulary: build a subword tokenizer.
+1. Tokenisation and vocabulary: build a subword tokeniser.
 2. Neural next-token prediction: gradients, learned weights and cross-entropy.
 3. Attention: calculate how earlier tokens influence predictions.
 4. A miniature GPT-style Transformer: embeddings, masked attention and decoder blocks.

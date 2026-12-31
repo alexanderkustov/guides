@@ -47,3 +47,5 @@ Explore foundational research, train a tiny statistical model, then progress thr
 [AI for human flourishing](guides/ai-for-human-flourishing/README.md) is our standalone statement of principles. The public repository contains the lesson Markdown, code and tests; integration limitations are recorded in the catalogue and each lesson.
 
 Automated publication and [security checks](SECURITY-QA.md) run in GitHub Actions. Security reports redact candidate secret values and never upgrade dependencies automatically.
+
+[Book edition](https://digitalveil.co.uk/book/) is generated from this same source. Run `node scripts/build_book.mjs --public-source` with Node 24 to create a local searchable book in `book-dist/`; the builder verifies the pinned mdBook release. Run `python scripts/check_british_english.py` for a prose report, or `--strict` for CI. Code, links, quotations and technical terms are deliberately excluded where appropriate.

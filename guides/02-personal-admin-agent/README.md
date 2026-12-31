@@ -1,6 +1,6 @@
 # Digital Veil — Guide 02: Build your own personal admin agent
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/02-personal-admin-agent/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/02-personal-admin-agent
 
@@ -82,7 +82,7 @@ python -m unittest -v test_agent
 python agent.py --check-examples --as-of 2027-01-03
 ```
 
-The first command runs network-free tests using mocked model outputs: schema failures, invented quotes, false dates, bounded retries, file limits, sorting and draft handling. The second actually runs the local model and checks basic labeled fields. It does not prove semantic accuracy: inspect source meaning, missing tasks, invented details and draft quality manually. We have tested the program logic and the command-line example with simulated model responses, not benchmarked a real model.
+The first command runs network-free tests using mocked model outputs: schema failures, invented quotes, false dates, bounded retries, file limits, sorting and draft handling. The second actually runs the local model and checks basic labelled fields. It does not prove semantic accuracy: inspect source meaning, missing tasks, invented details and draft quality manually. We have tested the program logic and the command-line example with simulated model responses, not benchmarked a real model.
 
 A separate model can later review outputs against the examples, but use explicit pass/fail criteria rather than trusting a subjective 1–5 score. Never let repeated model calls become an unlimited loop.
 

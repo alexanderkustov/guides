@@ -1,6 +1,6 @@
 # Digital Veil — Guide 01: Turn messy notes into to-do lists with local AI
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/01-model-routing/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/01-model-routing
 
@@ -90,7 +90,7 @@ A smaller-first router can also reduce compute time compared with running Inklin
 
 ## 4. Prove it before scaling
 
-Run the same labeled dataset through the small model alone, Inkling alone, and the router. Compare task accuracy, missed tasks, invented details, unresolved cases, escalation rate, wall-clock latency, throughput, and energy or compute cost.
+Run the same labelled dataset through the small model alone, Inkling alone, and the router. Compare task accuracy, missed tasks, invented details, unresolved cases, escalation rate, wall-clock latency, throughput, and energy or compute cost.
 
 Valid JSON, a matching source quote, and a model's own review flag are not reliable measures of semantic correctness: a model can still omit a task, paraphrase it incorrectly or attach a misleading quote. Dates and conditions must be checked against the original. A production system needs task-specific validation, measured error rates, an explicit policy for high-risk cases, and human oversight.
 

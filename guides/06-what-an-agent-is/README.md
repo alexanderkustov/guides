@@ -1,6 +1,6 @@
 # What an agent actually is
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/06-what-an-agent-is/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/06-what-an-agent-is
 
@@ -42,7 +42,7 @@ Goal → model chooses an action
 
 There is no magic "agent model". A normal language model generates a proposed next action. Your program owns the tools, supplies observations to the next model call, decides when a result is acceptable and enforces a stopping condition.
 
-The model's output is a request, not authorization.
+The model's output is a request, not authorisation.
 
 ## Try it: dinner for £3
 

@@ -1,6 +1,6 @@
 # No single-vendor lock-in: build a tested local AI fallback
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-31 · Edition 2026-12-31.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/16-no-vendor-lock-in/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/16-no-vendor-lock-in
 
@@ -148,7 +148,7 @@ Two models on one local server can protect against a poor model update but not a
 - **A repeatable acceptance suite:** model quality is measured against the same named cases.
 - **A failure plan:** a tested local option or an explicit manual stop, rather than an untested fallback.
 
-Making the model swappable does not remove all dependencies: model weights, runtime, licenses, integrations, compute and power still matter. The goal is to make dependencies visible, measurable and replaceable where practical.
+Making the model swappable does not remove all dependencies: model weights, runtime, licences, integrations, compute and power still matter. The goal is to make dependencies visible, measurable and replaceable where practical.
 
 The useful promise is not that every model can replace every other model. It is that you own the workflow and can demonstrate which alternatives meet your requirements.
 

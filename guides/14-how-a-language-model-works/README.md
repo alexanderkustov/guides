@@ -1,6 +1,6 @@
 # Digital Veil — Guide 14: Inside your first language model: from counts to text
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/14-how-a-language-model-works/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/14-how-a-language-model-works
 
@@ -26,7 +26,7 @@ Vocabulary: a  b  n  <UNK>
 Input bank: b  a  n  <UNK>
 ```
 
-These are four possible tokens, not four words. Spaces, punctuation and line breaks would also be tokens if they appeared in the training text. The original Python builds its vocabulary only from the training text; a character such as k in bank or d in band is unseen and gets mapped to the unknown symbol. GPT-style tokenizers generally map chunks of text (often subwords or bytes) to integer IDs instead.
+These are four possible tokens, not four words. Spaces, punctuation and line breaks would also be tokens if they appeared in the training text. The original Python builds its vocabulary only from the training text; a character such as k in bank or d in band is unseen and gets mapped to the unknown symbol. GPT-style tokenisers generally map chunks of text (often subwords or bytes) to integer IDs instead.
 
 ## 2. Training — count neighbouring pairs
 
@@ -91,7 +91,7 @@ loss = -(ln(0.4) + ln(0.5) + ln(1/6)) / 3
 perplexity = exp(loss) ≈ 3.107
 ```
 
-A uniform distribution over four symbols has loss ln(4) and perplexity 4. A perfect assignment has perplexity 1. The lower toy-model perplexity here means it assigns higher probability, on average in log space, to these three validation targets than uniform guessing. It does not mean the model is 3.107 times better, and it is not an accuracy percentage. Only compare perplexity on the same data and tokenizer.
+A uniform distribution over four symbols has loss ln(4) and perplexity 4. A perfect assignment has perplexity 1. The lower toy-model perplexity here means it assigns higher probability, on average in log space, to these three validation targets than uniform guessing. It does not mean the model is 3.107 times better, and it is not an accuracy percentage. Only compare perplexity on the same data and tokeniser.
 
 The interactive evaluation below is a worked example with a three-transition fixture. It is not independent evidence of real language ability: banana and band even share an initial pair. If you tune alpha using this validation sample, you need a fresh test set for unbiased evaluation. The actual Guide 03 run used 518 training characters, 150 validation targets, vocabulary size 25, and achieved 9.87 perplexity against 25.00 uniform. Keep those results separate from these miniature calculations.
 
@@ -158,6 +158,6 @@ Modern autoregressive language models usually learn to predict the next token th
 - Transformer decoder: combine masked attention, feed-forward layers and residual connections.
 - Large language model: scale data, parameters and compute, then evaluate, adapt and deploy carefully.
 
-This is a teaching progression, not the sole historical path to language modelling. Next we will build a subword tokenizer and move from counting to learning numerical weights, before implementing attention from scratch.
+This is a teaching progression, not the sole historical path to language modelling. Next we will build a subword tokeniser and move from counting to learning numerical weights, before implementing attention from scratch.
 
 References: [Speech and Language Processing — N-gram Language Models](https://web.stanford.edu/~jurafsky/slp3/) and [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Return to [Guide 03](https://digitalveil.co.uk/guides/03-train-first-language-model/) to run the complete code.

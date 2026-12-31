@@ -24,6 +24,14 @@ jobs:
         with:
           node-version: '24'
       - run: python scripts/check_publication.py
+      - name: British English prose check
+        run: |
+          python -B -m unittest discover -s tests -p test_british_english.py -v
+          python scripts/check_british_english.py --strict
+      - name: Compile book edition from canonical source
+        run: |
+          node --test tests/book.test.mjs
+          node scripts/build_book.mjs --public-source
       - name: Install offline-test dependencies and PDF utilities
         run: |
           python -m pip install -r guides/09-first-mcp-connector/requirements.txt -r guides/12-local-personal-admin-capstone/requirements.txt

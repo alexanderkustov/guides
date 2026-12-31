@@ -1,6 +1,6 @@
 # Digital Veil — Guide 05: Your First Local Model
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
 
 Canonical guide: https://digitalveil.co.uk/guides/05-first-local-model/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/05-first-local-model
 
@@ -56,7 +56,7 @@ Here are candidate models and approximate listed download sizes as of 29 Decembe
 
 Check available memory, not just installed RAM. On an 8 GB laptop, start with the smallest option and short prompts; on machines with more headroom, test 3B–9B models before downloading a heavy one. Dedicated GPUs have their own video memory; Apple silicon shares memory between CPU and GPU. If a model barely fits, choose a smaller model or shorter context rather than forcing it to swap.
 
-Different models and variants have different licences. Check the model card and license before commercial or redistributed use.
+Different models and variants have different licences. Check the model card and licence before commercial or redistributed use.
 
 ## 3. Have your first conversation
 
@@ -104,7 +104,7 @@ python probe.py --model ministral-3:3b
 python -m unittest -v test_probe
 ```
 
-The probe uses the same three labelled prompts, temperature, 4,096-token context and response limit. Its JSON report includes model tag and digest, per-case output and pass/fail, timing and a total score. Compare quality first. Stop a model before measuring a cold start; a later request may be faster because the model or prompt is cached. Compare warm runs separately, on the same machine and settings. Generation tokens per second differ from full request latency; different models tokenize text differently, so also compare wall-clock time.
+The probe uses the same three labelled prompts, temperature, 4,096-token context and response limit. Its JSON report includes model tag and digest, per-case output and pass/fail, timing and a total score. Compare quality first. Stop a model before measuring a cold start; a later request may be faster because the model or prompt is cached. Compare warm runs separately, on the same machine and settings. Generation tokens per second differ from full request latency; different models tokenise text differently, so also compare wall-clock time.
 
 These are three smoke tests, not a robust measure of reasoning or agent quality. Seven network-free tests validate the probe logic using simulated responses. No real model performance or savings are claimed here; run it on your hardware and keep the results. Measure actual energy consumption before attaching monetary figures to electricity usage.
 
