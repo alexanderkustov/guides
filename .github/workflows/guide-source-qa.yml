@@ -1,0 +1,42 @@
+name: Guide source QA
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: guide-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+      - run: python scripts/check_publication.py
+      - name: Install offline-test dependencies and PDF utilities
+        run: |
+          python -m pip install -r guides/09-first-mcp-connector/requirements.txt -r guides/12-local-personal-admin-capstone/requirements.txt
+          command -v pdftotext && command -v pdfinfo && command -v pdftoppm || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Run isolated Python test suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in guides/*; do
+            if compgen -G "$dir/test_*.py" > /dev/null; then
+              echo "Testing $dir"
+              (cd "$dir" && python -B -m unittest discover -v)
+            fi
+          done
+      - name: Browser-model maths tests
+        run: node --test guides/14-how-a-language-model-works/bigram-demo.test.mjs

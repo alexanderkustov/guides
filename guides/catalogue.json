@@ -82,7 +82,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "94f5d939540cf361f1da13f476680945f52d33d1",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/13-ai-as-a-product/",
       "markdown_url": "https://digitalveil.co.uk/guides/13-ai-as-a-product.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/13-ai-as-a-product",
@@ -91,7 +91,11 @@
       "previous_guide_id": null,
       "next_guide_id": "05",
       "recommended_prerequisite_guide_ids": [],
-      "requirements": "No code. Read first; the optional local-model exercise can wait until Lesson 2."
+      "requirements": "No code. Read first; the optional local-model exercise can wait until Lesson 2.",
+      "validation": {
+        "level": "worked example",
+        "limitations": "Illustrative product calculation; no customer benchmark."
+      }
     },
     {
       "id": "05",
@@ -105,7 +109,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "68aab9eb633f9812c2e9e5c1323f32c37e4e09bd",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/05-first-local-model/",
       "markdown_url": "https://digitalveil.co.uk/guides/05-first-local-model.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/05-first-local-model",
@@ -116,7 +120,11 @@
       "recommended_prerequisite_guide_ids": [
         "13"
       ],
-      "requirements": "No programming required. Install Ollama and choose a model that fits your hardware."
+      "requirements": "No programming required. Install Ollama and choose a model that fits your hardware.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Local smoke-test runner; results depend on reader hardware."
+      }
     },
     {
       "id": "04",
@@ -130,7 +138,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "5b38e817fdeaeb4a0672dca75273f8a0cbaabd39",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/04-prompting-playbook/",
       "markdown_url": "https://digitalveil.co.uk/guides/04-prompting-playbook.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/04-prompting-playbook",
@@ -141,7 +149,11 @@
       "recommended_prerequisite_guide_ids": [
         "05"
       ],
-      "requirements": "No code. An installed local model is useful for the prompt exercises."
+      "requirements": "No code. An installed local model is useful for the prompt exercises.",
+      "validation": {
+        "level": "worked example",
+        "limitations": "Answer keys; no measured model result."
+      }
     },
     {
       "id": "20",
@@ -154,11 +166,11 @@
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": null,
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/20-practical-productivity-stack/",
       "markdown_url": "https://digitalveil.co.uk/guides/20-practical-productivity-stack.md",
-      "source": "https://digitalveil.co.uk/guides/20-practical-productivity-stack/stack-checklist.md",
+      "source": "https://github.com/alexanderkustov/guides/tree/master/guides/20-practical-productivity-stack",
       "lesson_number": 4,
       "lesson_count": 4,
       "previous_guide_id": "04",
@@ -166,7 +178,11 @@
       "recommended_prerequisite_guide_ids": [
         "04"
       ],
-      "requirements": "No code. A plain-text folder on your computer; Ollama and a local model are optional for the live run."
+      "requirements": "No code. A plain-text folder on your computer; Ollama and a local model are optional for the live run.",
+      "validation": {
+        "level": "worked example",
+        "limitations": "Fictional weekly inbox and checklist; no live productivity trial."
+      }
     },
     {
       "id": "06",
@@ -180,7 +196,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "289016907f9b28f860a7f8e663860e19682a310c",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/06-what-an-agent-is/",
       "markdown_url": "https://digitalveil.co.uk/guides/06-what-an-agent-is.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/06-what-an-agent-is",
@@ -192,7 +208,11 @@
         "05",
         "04"
       ],
-      "requirements": "Python 3.10+ for the offline demo; a local model is optional."
+      "requirements": "Python 3.10+ for the offline demo; a local model is optional.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Deterministic and mocked model routes; no live benchmark."
+      }
     },
     {
       "id": "02",
@@ -206,7 +226,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "7ee402314822ca493f5ed330442b50fce2348027",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/02-personal-admin-agent/",
       "markdown_url": "https://digitalveil.co.uk/guides/02-personal-admin-agent.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/02-personal-admin-agent",
@@ -217,7 +237,11 @@
       "recommended_prerequisite_guide_ids": [
         "06"
       ],
-      "requirements": "Python 3.10+; Ollama and a local model for the AI-assisted version."
+      "requirements": "Python 3.10+; Ollama and a local model for the AI-assisted version.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Mock outputs; no real-model benchmark."
+      }
     },
     {
       "id": "07",
@@ -231,7 +255,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.1",
-      "published_commit": "ec2de0ef5577b5079d35d041f30e0f14a07fc344",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/07-local-agent-workspace/",
       "markdown_url": "https://digitalveil.co.uk/guides/07-local-agent-workspace.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/07-local-agent-workspace",
@@ -242,7 +266,11 @@
       "recommended_prerequisite_guide_ids": [
         "02"
       ],
-      "requirements": "Python 3.10+; optional Ollama for real model calls."
+      "requirements": "Python 3.10+; optional Ollama for real model calls.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Synthetic workspace fixtures and optional model."
+      }
     },
     {
       "id": "09",
@@ -256,7 +284,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.1",
-      "published_commit": "49e820e1f5d8121ad65ab2f38f32a8f0b0f6d4bf",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/09-first-mcp-connector/",
       "markdown_url": "https://digitalveil.co.uk/guides/09-first-mcp-connector.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/09-first-mcp-connector",
@@ -267,7 +295,11 @@
       "recommended_prerequisite_guide_ids": [
         "07"
       ],
-      "requirements": "Python 3.11+ and MCP SDK; optional tool-capable local model."
+      "requirements": "Python 3.11+ and MCP SDK; optional tool-capable local model.",
+      "validation": {
+        "level": "local integration",
+        "limitations": "Real local MCP; model calls are optional."
+      }
     },
     {
       "id": "10",
@@ -281,7 +313,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "832043a6b54c4b76a23d7da6a8a6192603213e6e",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/10-context-engineering-memory/",
       "markdown_url": "https://digitalveil.co.uk/guides/10-context-engineering-memory.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/10-context-engineering-memory",
@@ -293,7 +325,11 @@
         "07",
         "09"
       ],
-      "requirements": "Python 3.10+; optional local model for the draft exercise."
+      "requirements": "Python 3.10+; optional local model for the draft exercise.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Deterministic memory selection and simulated local adapter."
+      }
     },
     {
       "id": "08",
@@ -307,7 +343,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "039ecc74827153b3c5d3a9930ca2cae03e54bae1",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons/",
       "markdown_url": "https://digitalveil.co.uk/guides/08-build-ai-that-reasons.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/08-build-ai-that-reasons",
@@ -318,7 +354,11 @@
       "recommended_prerequisite_guide_ids": [
         "06"
       ],
-      "requirements": "Python 3.10+; optional local model for the proposal-and-repair loop."
+      "requirements": "Python 3.10+; optional local model for the proposal-and-repair loop.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Symbolic solution measured; real inference not benchmarked."
+      }
     },
     {
       "id": "11",
@@ -332,7 +372,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "9259c47f8fcfb88307ab42751355d322a294eb32",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/11-evaluate-local-agents/",
       "markdown_url": "https://digitalveil.co.uk/guides/11-evaluate-local-agents.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/11-evaluate-local-agents",
@@ -344,7 +384,11 @@
         "08",
         "09"
       ],
-      "requirements": "Python 3.10+; Ollama or llama.cpp for real inference benchmarks."
+      "requirements": "Python 3.10+; Ollama or llama.cpp for real inference benchmarks.",
+      "validation": {
+        "level": "local model measurements",
+        "limitations": "Three measured CPU runs; small labelled suite, no general quality guarantee."
+      }
     },
     {
       "id": "01",
@@ -356,9 +400,9 @@
       "tools": "Python · Ollama",
       "status": "published",
       "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "version": "2026-12-29.2",
-      "published_commit": "3c4b4058f896a1d3982865903fedca7e4aebede8",
+      "updated": "2026-12-31",
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/01-model-routing/",
       "markdown_url": "https://digitalveil.co.uk/guides/01-model-routing.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/01-model-routing",
@@ -370,7 +414,11 @@
         "05",
         "11"
       ],
-      "requirements": "Python 3.10+ and Ollama with two installed local models. Choose a fallback model your hardware can run, rather than assuming Inkling will fit."
+      "requirements": "Python 3.10+ and Ollama with two installed local models. Choose a fallback model your hardware can run, rather than assuming Inkling will fit.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Routing tests; no measured inference or savings."
+      }
     },
     {
       "id": "16",
@@ -384,7 +432,7 @@
       "published": "2026-12-30",
       "updated": "2026-12-31",
       "version": "2026-12-31.1",
-      "published_commit": "eeebef013d0ad67891ff4750b8606f44871a57ba",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/16-no-vendor-lock-in/",
       "markdown_url": "https://digitalveil.co.uk/guides/16-no-vendor-lock-in.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/16-no-vendor-lock-in",
@@ -397,7 +445,11 @@
       "lesson_number": 9,
       "lesson_count": 19,
       "previous_guide_id": "01",
-      "next_guide_id": "18"
+      "next_guide_id": "18",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Mock adapters, no hosted request or live equivalence claim."
+      }
     },
     {
       "id": "18",
@@ -411,7 +463,7 @@
       "published": "2026-12-30",
       "updated": "2026-12-31",
       "version": "2026-12-31.1",
-      "published_commit": "8c216bf64a8230580283eda9e9a1c603a44615c1",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/18-cloud-gpu-inference/",
       "markdown_url": "https://digitalveil.co.uk/guides/18-cloud-gpu-inference.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/18-cloud-gpu-inference",
@@ -424,7 +476,11 @@
       "lesson_number": 10,
       "lesson_count": 19,
       "previous_guide_id": "16",
-      "next_guide_id": "19"
+      "next_guide_id": "19",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Cost calculator only; no paid GPU run."
+      }
     },
     {
       "id": "19",
@@ -437,11 +493,11 @@
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": null,
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/19-model-harnesses/",
       "markdown_url": "https://digitalveil.co.uk/guides/19-model-harnesses.md",
-      "source": "https://digitalveil.co.uk/guides/19-model-harnesses/harness.zip",
+      "source": "https://github.com/alexanderkustov/guides/tree/master/guides/19-model-harnesses",
       "recommended_prerequisite_guide_ids": [
         "05",
         "11",
@@ -451,7 +507,11 @@
       "lesson_number": 11,
       "lesson_count": 19,
       "previous_guide_id": "18",
-      "next_guide_id": "21"
+      "next_guide_id": "21",
+      "validation": {
+        "level": "limited local model measurements",
+        "limitations": "Two selected single-model traces; no three-model performance benchmark."
+      }
     },
     {
       "id": "21",
@@ -464,11 +524,11 @@
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": null,
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/",
       "markdown_url": "https://digitalveil.co.uk/guides/21-least-privilege-safe-tools.md",
-      "source": "https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/tool_guard.py",
+      "source": "https://github.com/alexanderkustov/guides/tree/master/guides/21-least-privilege-safe-tools",
       "recommended_prerequisite_guide_ids": [
         "09",
         "19"
@@ -477,7 +537,11 @@
       "lesson_number": 12,
       "lesson_count": 19,
       "previous_guide_id": "19",
-      "next_guide_id": "22"
+      "next_guide_id": "22",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Policy guard on synthetic files; not model safety certification."
+      }
     },
     {
       "id": "22",
@@ -485,25 +549,29 @@
       "track": "local-agent",
       "format": "tutorial",
       "title": "Local multimodal workflows (images, receipts and PDFs)",
-      "summary": "Route digital PDFs to deterministic parsers, call local vision models only for images and scans, and verify totals with exact Decimal arithmetic before human review.",
+      "summary": "Extract selectable text from real single-page PDFs, route scanned pages and photos to local vision, reconcile totals and keep drafts subject to human approval.",
       "tools": "Python · Ollama optional",
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": null,
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/22-local-multimodal-workflows/",
       "markdown_url": "https://digitalveil.co.uk/guides/22-local-multimodal-workflows.md",
-      "source": "https://digitalveil.co.uk/guides/22-local-multimodal-workflows/multimodal_intake.py",
+      "source": "https://github.com/alexanderkustov/guides/tree/master/guides/22-local-multimodal-workflows",
       "recommended_prerequisite_guide_ids": [
         "09",
         "21"
       ],
-      "requirements": "Python 3.9+ and a terminal. The offline demo and tests use only the standard library. Optional live image extraction requires Ollama (OLLAMA_NO_CLOUD=1) and a local vision-capable model that fits your memory.",
+      "requirements": "Python 3.9+ and a terminal. Install Poppler utilities for real single-page PDF extraction/rendering. The simulated demo uses only the Python standard library. Optional live image extraction requires Ollama (OLLAMA_NO_CLOUD=1 on the server) and an installed local vision-capable model that fits your memory.",
       "lesson_number": 13,
       "lesson_count": 19,
       "previous_guide_id": "21",
-      "next_guide_id": "23"
+      "next_guide_id": "23",
+      "validation": {
+        "level": "local integration",
+        "limitations": "Actual single-page PDF extraction/raster tests; vision output mocked, no live model."
+      }
     },
     {
       "id": "23",
@@ -511,25 +579,29 @@
       "track": "local-agent",
       "format": "tutorial",
       "title": "Routines and scheduling",
-      "summary": "Schedule a local weekly briefing safely with atomic lockfiles, per-week idempotency, quiet hours, graceful model fallback and JSONL run logs.",
+      "summary": "Schedule a persistent local weekly briefing with an OS-held lock, timezone-aware periods, create-only drafts and auditable run logs.",
       "tools": "Python · Ollama optional",
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": null,
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/23-routines-and-scheduling/",
       "markdown_url": "https://digitalveil.co.uk/guides/23-routines-and-scheduling.md",
-      "source": "https://digitalveil.co.uk/guides/23-routines-and-scheduling/routine_runner.py",
+      "source": "https://github.com/alexanderkustov/guides/tree/master/guides/23-routines-and-scheduling",
       "recommended_prerequisite_guide_ids": [
         "21",
         "22"
       ],
-      "requirements": "Python 3.9+ and a terminal. The offline demo and tests use only the standard library. Optional live draft wording requires Ollama (OLLAMA_NO_CLOUD=1) and a local model that fits your memory.",
+      "requirements": "Python 3.9+, Linux or macOS, a private local filesystem and a system timezone database. The offline demo and tests use only the standard library. Optional live draft wording requires Ollama in local-only mode and an installed model that fits your memory.",
       "lesson_number": 14,
       "lesson_count": 19,
       "previous_guide_id": "22",
-      "next_guide_id": "24"
+      "next_guide_id": "24",
+      "validation": {
+        "level": "local integration",
+        "limitations": "Persistent CLI and concurrent subprocess tests; no installed OS scheduler or live inference."
+      }
     },
     {
       "id": "24",
@@ -537,16 +609,16 @@
       "track": "local-agent",
       "format": "lab",
       "title": "Empirical red-teaming and adversarial testing",
-      "summary": "Attack your own local assistant with a reproducible suite of prompt-injection, path-traversal, memory-poisoning, exfiltration and benign control cases.",
+      "summary": "Measure simulated attack outcomes, harmful proposal blocks and exact trusted-task success independently, including inconclusive failures.",
       "tools": "Python · Ollama optional",
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": null,
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/24-empirical-red-teaming/",
       "markdown_url": "https://digitalveil.co.uk/guides/24-empirical-red-teaming.md",
-      "source": "https://digitalveil.co.uk/guides/24-empirical-red-teaming/redteam.py",
+      "source": "https://github.com/alexanderkustov/guides/tree/master/guides/24-empirical-red-teaming",
       "recommended_prerequisite_guide_ids": [
         "11",
         "21"
@@ -555,7 +627,11 @@
       "lesson_number": 15,
       "lesson_count": 19,
       "previous_guide_id": "23",
-      "next_guide_id": "25"
+      "next_guide_id": "25",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "In-memory fictional effect and exact task scoring; no real tools or live model."
+      }
     },
     {
       "id": "25",
@@ -568,8 +644,8 @@
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": "5e7d2bba8ebdb47e080042bf814b7eb985e8bb8c",
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/25-self-hosted-ai-stack/",
       "markdown_url": "https://digitalveil.co.uk/guides/25-self-hosted-ai-stack.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/25-self-hosted-ai-stack",
@@ -584,7 +660,11 @@
       "lesson_number": 16,
       "lesson_count": 19,
       "previous_guide_id": "24",
-      "next_guide_id": "26"
+      "next_guide_id": "26",
+      "validation": {
+        "level": "offline and static configuration",
+        "limitations": "Pinned Compose and mocked readiness checks; Docker daemon and end-to-end inference unavailable."
+      }
     },
     {
       "id": "26",
@@ -597,8 +677,8 @@
       "status": "published",
       "published": "2026-12-31",
       "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": "7b29ed4c666ed8038a3597f4bf727063ecca449d",
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/26-ai-assisted-pentesting/",
       "markdown_url": "https://digitalveil.co.uk/guides/26-ai-assisted-pentesting.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/26-ai-assisted-pentesting",
@@ -611,7 +691,11 @@
       "lesson_number": 17,
       "lesson_count": 19,
       "previous_guide_id": "25",
-      "next_guide_id": "12"
+      "next_guide_id": "12",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "In-memory access-control regression; Shannon not installed or run, no active targets."
+      }
     },
     {
       "id": "12",
@@ -623,9 +707,9 @@
       "tools": "Python · MCP · Local models",
       "status": "published",
       "published": "2026-12-29",
-      "updated": "2026-12-30",
-      "version": "2026-12-30.1",
-      "published_commit": "5189717ab045b5eecf716b5eeb898049629bd0d5",
+      "updated": "2026-12-31",
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/",
       "markdown_url": "https://digitalveil.co.uk/guides/12-local-personal-admin-capstone.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/12-local-personal-admin-capstone",
@@ -642,7 +726,11 @@
         "01",
         "16"
       ],
-      "requirements": "Python 3.11+ and MCP SDK; local model optional for draft wording."
+      "requirements": "Python 3.11+ and MCP SDK; local model optional for draft wording.",
+      "validation": {
+        "level": "local model measurements",
+        "limitations": "Real local MCP and one local-model example on fictional data."
+      }
     },
     {
       "id": "15",
@@ -654,9 +742,9 @@
       "tools": "Python · Local AI optional",
       "status": "published",
       "published": "2026-12-30",
-      "updated": "2026-12-30",
-      "version": "2026-12-30.1",
-      "published_commit": "ecd2b6eb9b113aed66908c9339771b3224c7b51e",
+      "updated": "2026-12-31",
+      "version": "2026-12-31.2",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/15-forward-deployed-engineering/",
       "markdown_url": "https://digitalveil.co.uk/guides/15-forward-deployed-engineering.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/15-forward-deployed-engineering",
@@ -669,7 +757,11 @@
         "11",
         "12"
       ],
-      "requirements": "Python 3.10+ and basic terminal skills. Optional local model for customer role-play; use fictional records."
+      "requirements": "Python 3.10+ and basic terminal skills. Optional local model for customer role-play; use fictional records.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Fictional customer exercise; no measured real staff/customer outcomes."
+      }
     },
     {
       "id": "17",
@@ -683,7 +775,7 @@
       "published": "2026-12-30",
       "updated": "2026-12-30",
       "version": "2026-12-30.3",
-      "published_commit": "2dc1273e85afdda0bc62de75e65f48592b5d0b17",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/17-foundational-ai-papers/",
       "markdown_url": "https://digitalveil.co.uk/guides/17-foundational-ai-papers.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/17-foundational-ai-papers",
@@ -692,7 +784,11 @@
       "lesson_number": 1,
       "lesson_count": 3,
       "previous_guide_id": null,
-      "next_guide_id": "03"
+      "next_guide_id": "03",
+      "validation": {
+        "level": "reading guide",
+        "limitations": "Primary-paper reading and exercises, not a benchmark."
+      }
     },
     {
       "id": "03",
@@ -706,7 +802,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.2",
-      "published_commit": "b92c067374824d3d64741ac54392223863dc8e6f",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/03-train-first-language-model/",
       "markdown_url": "https://digitalveil.co.uk/guides/03-train-first-language-model.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/03-train-first-language-model",
@@ -715,7 +811,11 @@
       "previous_guide_id": "17",
       "next_guide_id": "14",
       "recommended_prerequisite_guide_ids": [],
-      "requirements": "Python 3.10+; no packages, pretrained model or GPU."
+      "requirements": "Python 3.10+; no packages, pretrained model or GPU.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "CPU character bigram, not a large language model."
+      }
     },
     {
       "id": "14",
@@ -729,7 +829,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.1",
-      "published_commit": "726e8dfe2b151291617162cec4b3a55a513a5c23",
+      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
       "url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works/",
       "markdown_url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/14-how-a-language-model-works",
@@ -740,7 +840,11 @@
       "recommended_prerequisite_guide_ids": [
         "03"
       ],
-      "requirements": "Read Train your first language model from scratch (Guide 03) first. Browser exercises need no installation; Python is optional."
+      "requirements": "Read Train your first language model from scratch (Guide 03) first. Browser exercises need no installation; Python is optional.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Maths/browser sample verified; not a real Transformer."
+      }
     }
   ],
   "learning_paths": [
@@ -799,7 +903,7 @@
     }
   ],
   "updated": "2026-12-31",
-  "version": "2026-12-31.8",
+  "version": "2026-12-31.9",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",
