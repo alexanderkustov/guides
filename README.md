@@ -1,6 +1,6 @@
 # Digital Veil — The AI Engineering Handbook
 
-Practical, local-first guides for using, building, evaluating and training AI systems. [Live academy](https://digitalveil.co.uk/guides/) · [Curriculum](guides/CURRICULUM.md) · [Machine-readable catalogue](guides/catalogue.json)
+Learn AI without subscription dependency or vendor lock-in. [Live academy](https://digitalveil.co.uk/guides/) · [Curriculum](guides/CURRICULUM.md) · [Machine-readable catalogue](guides/catalogue.json) · [Core mission and publication criteria](GUIDES_CRITERIA.md)
 
 ## Path 1: AI foundations
 
@@ -9,7 +9,7 @@ Understand why LLMs matter, run a model on your own hardware, and learn to ask f
 1. [Why LLMs changed the product, not just the model](guides/13-ai-as-a-product/README.md) — Understand what changed from traditional ML to language models, and turn a local AI demo into a useful, measurable product.
 2. [Your First Local Model](guides/05-first-local-model/README.md) — Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.
 3. [The Prompting Playbook](guides/04-prompting-playbook/README.md) — Make useful prompts with clear goals, facts, constraints and checkable answers, using a fictional travel decision.
-4. [A practical productivity stack](https://digitalveil.co.uk/guides/20-practical-productivity-stack/) — Build a calm, local-first daily workflow with plain-text files, reusable prompts and clear rules for when not to use AI.
+4. [A practical productivity stack](guides/20-practical-productivity-stack/README.md) — Build a calm, local-first daily workflow with plain-text files, reusable prompts and clear rules for when not to use AI.
 
 ## Path 2: Build useful local AI
 
@@ -25,11 +25,11 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 8. [Turn messy notes into to-do lists with local AI](guides/01-model-routing/README.md) — Build a small personal to-do assistant with Qwen and Inkling 2 Mini.
 9. [No single-vendor lock-in: build a tested local AI fallback](guides/16-no-vendor-lock-in/README.md) — Keep prompts, context and checks in files you own; swap model APIs and rehearse a local fallback with a reproducible meeting-notes task.
 10. [Rent a cloud GPU without giving up control of your AI](guides/18-cloud-gpu-inference/README.md) — Run a large open-weight model on AWS or Runpod, connect through a private tunnel, and compare UK rental and subscription costs with a tested calculator.
-11. [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/) — Compare popular AI harnesses, then build a Python harness for Qwen, Inkling and Ministral. Test concurrent requests, disagreement and timeouts before approving a draft.
-12. [Least privilege and safe tool use](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/) — Harden a local agent outside the model with tool allowlists, canonical path confinement, argument schemas, step budgets and JSONL audit logs.
-13. [Local multimodal workflows (images, receipts and PDFs)](https://digitalveil.co.uk/guides/22-local-multimodal-workflows/) — Route digital PDFs to deterministic parsers, call local vision models only for images and scans, and verify totals with exact Decimal arithmetic before human review.
-14. [Routines and scheduling](https://digitalveil.co.uk/guides/23-routines-and-scheduling/) — Schedule a local weekly briefing safely with atomic lockfiles, per-week idempotency, quiet hours, graceful model fallback and JSONL run logs.
-15. [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/) — Attack your own local assistant with a reproducible suite of prompt-injection, path-traversal, memory-poisoning, exfiltration and benign control cases.
+11. [Run local models in parallel and build your own harness](guides/19-model-harnesses/README.md) — Compare popular AI harnesses, then build a Python harness for Qwen, Inkling and Ministral. Test concurrent requests, disagreement and timeouts before approving a draft.
+12. [Least privilege and safe tool use](guides/21-least-privilege-safe-tools/README.md) — Harden a local agent outside the model with tool allowlists, canonical path confinement, argument schemas, step budgets and JSONL audit logs.
+13. [Local multimodal workflows (images, receipts and PDFs)](guides/22-local-multimodal-workflows/README.md) — Extract selectable text from real single-page PDFs, route scanned pages and photos to local vision, reconcile totals and keep drafts subject to human approval.
+14. [Routines and scheduling](guides/23-routines-and-scheduling/README.md) — Schedule a persistent local weekly briefing with an OS-held lock, timezone-aware periods, create-only drafts and auditable run logs.
+15. [Empirical red-teaming and adversarial testing](guides/24-empirical-red-teaming/README.md) — Measure simulated attack outcomes, harmful proposal blocks and exact trusted-task success independently, including inconclusive failures.
 16. [Your own AI stack in one evening: n8n, Ollama, Qdrant, PostgreSQL](guides/25-self-hosted-ai-stack/README.md) — Build a local automation stack with Docker, run an Ollama chat workflow, and retrieve evidence from your own documents using Qdrant and PostgreSQL.
 17. [Pentest your own app with an AI agent: evidence before release](guides/26-ai-assisted-pentesting/README.md) — Use Shannon-style evidence-led application security testing, written scope and a local regression lab to verify fixes without exposing real systems.
 18. [Capstone: build a local personal admin assistant](guides/12-local-personal-admin-capstone/README.md) — Combine scoped memory, real MCP tools, a verified weekly briefing and optional local-model drafts in one application.
@@ -44,4 +44,4 @@ Explore foundational research, train a tiny statistical model, then progress thr
 3. [Inside your first language model: from counts to text](guides/14-how-a-language-model-works/README.md) — A visual, interactive walkthrough of Guide 03: tokenisation, transition counts, smoothing, cross-entropy, sampling and the path to GPT.
 
 
-[AI for human flourishing](guides/ai-for-human-flourishing/README.md) is our standalone statement of principles. Lessons 19–24 are currently hosted on the live academy; follow their links for code and examples.
+[AI for human flourishing](guides/ai-for-human-flourishing/README.md) is our standalone statement of principles. The public repository contains the lesson Markdown, code and tests; integration limitations are recorded in the catalogue and each lesson.

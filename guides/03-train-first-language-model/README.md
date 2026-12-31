@@ -1,5 +1,15 @@
 # Digital Veil — Guide 03: Train your first language model from scratch
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/03-train-first-language-model/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/03-train-first-language-model
+
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 2 of 3 · Permanent guide ID 03.
+
+Requirements: Python 3.10+; no packages, pretrained model or GPU.
+
+Previous lesson: [Five foundational AI research papers: a guided reading path from Turing to Transformers](https://digitalveil.co.uk/guides/17-foundational-ai-papers/) · Next lesson: [Inside your first language model: from counts to text](https://digitalveil.co.uk/guides/14-how-a-language-model-works/)
+
 Every large language model starts with a deceptively simple task: predict what comes next. Before running someone else's model, let's build the smallest useful teaching example of that process ourselves.
 
 You need Python 3.10 or newer. No GPU, model download, library installation, subscription or API key. The example learns from two tiny, original sample text files about everyday tasks. It saves the fitted model to a file you can inspect.
@@ -12,7 +22,7 @@ Want to understand the model rather than just run it? Read [Guide 14: Inside you
 
 Start with the phrase `make tea`. A modern model might split it into subwords, but our first tokenizer simply treats every character, including spaces and newlines, as a token. Build a vocabulary of unique characters using only the training data, plus one special unknown token.
 
-The included [training data](data/train.txt) contains short household notes such as:
+The included [training data](https://github.com/alexanderkustov/guides/blob/master/guides/03-train-first-language-model/data/train.txt) contains short household notes such as:
 
 ```text
 make tea before work
@@ -20,7 +30,7 @@ buy milk and eggs
 call the dentist on monday
 ```
 
-Keep the separate [held-out text](data/valid.txt) away from training. We will use it only to evaluate predictions. In a real project, collect appropriately licensed data, remove personal information and duplicates, and make separate training, validation and final test splits.
+Keep the separate [held-out text](https://github.com/alexanderkustov/guides/blob/master/guides/03-train-first-language-model/data/valid.txt) away from training. We will use it only to evaluate predictions. In a real project, collect appropriately licensed data, remove personal information and duplicates, and make separate training, validation and final test splits.
 
 ## 2. Learn to predict the next character
 
@@ -40,8 +50,8 @@ Modern neural networks learn much richer conditional probabilities using numeric
 Clone the source and run the training command:
 
 ```bash
-git clone https://github.com/alexanderkustov/digitalveil.co.uk.git
-cd digitalveil.co.uk/guides/03-train-first-language-model
+git clone https://github.com/alexanderkustov/guides.git
+cd guides/guides/03-train-first-language-model
 python tiny_lm.py train
 python tiny_lm.py generate --prompt "make " --length 60 --seed 7
 ```
@@ -73,7 +83,7 @@ m aitadkylg? te aftegoml acnfgngerkalkusd?ais l rnk
 
 It is mostly nonsense. That's the point: learning local character patterns does not mean understanding language. A question mark represents an unknown token sampled by this toy model.
 
-Run the seven included [tests](test_tiny_lm.py) to check counts, probability normalisation, smoothing, unknown characters, evaluation and repeatable sampling:
+Run the seven included [tests](https://github.com/alexanderkustov/guides/blob/master/guides/03-train-first-language-model/test_tiny_lm.py) to check counts, probability normalisation, smoothing, unknown characters, evaluation and repeatable sampling:
 
 ```bash
 python -m unittest -v test_tiny_lm
@@ -96,7 +106,7 @@ This is the first lab in our Build an LLM from scratch track. Each subsequent la
 
 The aim is to understand and reproduce the stack from first principles. A tiny educational implementation is attainable on a laptop; training a useful large model requires far more data, compute, evaluation and engineering.
 
-[Source and tests](tiny_lm.py) are MIT-licensed in this guide directory.
+[Source and tests](https://github.com/alexanderkustov/guides/blob/master/guides/03-train-first-language-model/tiny_lm.py) are MIT-licensed in this guide directory.
 
 ### References
 

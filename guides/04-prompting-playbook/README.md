@@ -1,5 +1,17 @@
 # Digital Veil — Guide 04: The Prompting Playbook
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/04-prompting-playbook/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/04-prompting-playbook
+
+Learning path: [AI foundations](https://digitalveil.co.uk/guides/#track-ai-fluency) · Lesson 3 of 4 · Permanent guide ID 04.
+
+Requirements: No code. An installed local model is useful for the prompt exercises.
+
+Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/).
+
+Previous lesson: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/) · Next lesson: [A practical productivity stack](https://digitalveil.co.uk/guides/20-practical-productivity-stack/)
+
 You do not need a collection of magic phrases to use AI well. You need to describe the work clearly enough that you can tell whether the result is right.
 
 Suppose you need to choose a train for a morning appointment. If you ask, “What's the cheapest train?”, you might get a cheap journey that arrives too late. The problem is not always the model. It may be that you never stated the actual requirements.
@@ -21,7 +33,7 @@ This is an exercise, not a real train timetable. The answer comes from the suppl
 
 ## 2. Give the model a job, not a magic phrase
 
-Try this exact [copyable prompt](travel-prompt.txt). The structure makes the decision boundary visible.
+Try this exact [copyable prompt](https://github.com/alexanderkustov/guides/blob/master/guides/04-prompting-playbook/travel-prompt.txt). The structure makes the decision boundary visible.
 
 ```prompt
 GOAL
@@ -67,7 +79,7 @@ Compare the structured prompt with the vague prompt, but give both the same time
 
 ## 4. Check what the model actually does
 
-Change the problem and see whether the behaviour survives. The [practice cases](practice-cases.md) supply explicit expected responses:
+Change the problem and see whether the behaviour survives. The [practice cases](https://github.com/alexanderkustov/guides/blob/master/guides/04-prompting-playbook/practice-cases.md) supply explicit expected responses:
 
 - Normal case: choose A and compute 09:32.
 - Lower budget: change £25 to £18 everywhere in the prompt. Correct answer: no eligible train.
@@ -79,7 +91,7 @@ Show examples when the output format is difficult to describe, but do not overlo
 
 ## 5. Make your best prompts reusable
 
-Use the [plain-text template](prompt-template.txt) for other everyday tasks: choosing between quotes, analysing your own notes, or preparing a shopping list.
+Use the [plain-text template](https://github.com/alexanderkustov/guides/blob/master/guides/04-prompting-playbook/prompt-template.txt) for other everyday tasks: choosing between quotes, analysing your own notes, or preparing a shopping list.
 
 ```prompt
 GOAL
@@ -104,7 +116,7 @@ A well-written prompt is not a security boundary or a guarantee of truth. An age
 
 That's the useful skill: explain the task, make the constraints explicit, and inspect the output. It transfers across model families, although precise prompt behaviour differs between models.
 
-**Next:** Continue to [What an agent actually is](../06-what-an-agent-is/README.md), the first lesson in Build useful local AI, to understand the difference between a prompt, a fixed workflow and an agent.
+**Next:** Continue to [A practical productivity stack](https://digitalveil.co.uk/guides/20-practical-productivity-stack/) to turn these prompting habits into a calm, local-first weekly workflow.
 
 ### References
 

@@ -1,10 +1,20 @@
 # Five foundational AI research papers: a guided reading path from Turing to Transformers
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-30 · Edition 2026-12-30.3.
+
+Canonical guide: https://digitalveil.co.uk/guides/17-foundational-ai-papers/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/17-foundational-ai-papers
+
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 1 of 3 · Permanent guide ID 17.
+
+Requirements: No code. Optional guided reading, not a prerequisite for the practical language-model lab. Suggested reading time 150–190 minutes, plus the Chinchilla follow-up.
+
+Next lesson: [Train your first language model from scratch](https://digitalveil.co.uk/guides/03-train-first-language-model/)
+
 You do not need to read every equation in a research paper on the first pass. You need to understand which problem the authors addressed, how they tested their answer, and what their evidence does **not** establish.
 
 This is an optional academic companion to the **Build an LLM from scratch** path. It is organised by learning value rather than publication date. Start with machine intelligence as an observable problem, see what made neural networks practical, learn how scale changes performance, then work through architecture and the mechanics of learning.
 
-**Budget:** 150–190 minutes across the five core papers, plus approximately 10–15 minutes for the Chinchilla follow-up. These are suggested first-pass reading times, not measured completion times. No coding or AI subscription is required. If you prefer to learn by doing, jump straight to [Train your first language model from scratch](../03-train-first-language-model/README.md) and return to the papers as questions arise.
+**Budget:** 150–190 minutes across the five core papers, plus approximately 10–15 minutes for the Chinchilla follow-up. These are suggested first-pass reading times, not measured completion times. No coding or AI subscription is required. If you prefer to learn by doing, jump straight to [Train your first language model from scratch](https://digitalveil.co.uk/guides/03-train-first-language-model/) and return to the papers as questions arise.
 
 ## The reading order
 
@@ -135,9 +145,9 @@ If you can answer those questions, you have gained more than from copying ten eq
 
 ## Where to go next
 
-The handbook's [tiny language-model lab](../03-train-first-language-model/README.md) gives you a concrete baseline: learn probabilities from counts, measure held-out loss and generate text. The [interactive explanation](../14-how-a-language-model-works/README.md) connects those calculations to sampling and perplexity. The subsequent model-engineering roadmap moves into tokenisers, neural next-token prediction, attention, Transformers and training. The reading list is optional; return to the relevant paper as you build each component.
+The handbook's [tiny language-model lab](https://digitalveil.co.uk/guides/03-train-first-language-model/) gives you a concrete baseline: learn probabilities from counts, measure held-out loss and generate text. The [interactive explanation](https://digitalveil.co.uk/guides/14-how-a-language-model-works/) connects those calculations to sampling and perplexity. The subsequent model-engineering roadmap moves into tokenisers, neural next-token prediction, attention, Transformers and training. The reading list is optional; return to the relevant paper as you build each component.
 
-For application engineers, [Evaluate your local AI agent](../11-evaluate-local-agents/README.md) makes the same evidence-first discipline practical: evaluate specific task outcomes rather than how persuasive a model sounds.
+For application engineers, [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/) makes the same evidence-first discipline practical: evaluate specific task outcomes rather than how persuasive a model sounds.
 
 These are links to the original papers and author/publisher-hosted copies; this guide does not redistribute the papers or their figures. This is a curated learning route, not a complete history of machine learning or a claim that these five papers invented every underlying technique.
 

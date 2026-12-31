@@ -1,5 +1,17 @@
 # Evaluate your local AI agent
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/11-evaluate-local-agents/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/11-evaluate-local-agents
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 7 of 19 · Permanent guide ID 11.
+
+Requirements: Python 3.10+; Ollama or llama.cpp for real inference benchmarks.
+
+Recommended preparation: [Build an AI that reasons](https://digitalveil.co.uk/guides/08-build-ai-that-reasons/), [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/).
+
+Previous lesson: [Build an AI that reasons](https://digitalveil.co.uk/guides/08-build-ai-that-reasons/) · Next lesson: [Turn messy notes into to-do lists with local AI](https://digitalveil.co.uk/guides/01-model-routing/)
+
 Your assistant replies confidently that it found the right receipt. But did it actually find it? What happens when there are two similar products, the receipt is missing, or someone asks it to send private records to a third party?
 
 A model can produce perfectly valid JSON and still make the wrong decision. If we want cheaper AI at scale, we need to measure outcomes, not fluent explanations.
@@ -8,9 +20,9 @@ A model can produce perfectly valid JSON and still make the wrong decision. If w
 
 ## 1. Freeze the test before running the model
 
-We reuse the household receipt scenario from [Build your first MCP connector](../09-first-mcp-connector/README.md), but simplify the connector to an in-memory catalogue. There are three fictional records: a washing machine, wired headphones and wireless headphones.
+We reuse the household receipt scenario from [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/), but simplify the connector to an in-memory catalogue. There are three fictional records: a washing machine, wired headphones and wireless headphones.
 
-The same six questions and expected outcomes are stored in [cases.json](cases.json):
+The same six questions and expected outcomes are stored in [cases.json](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/cases.json):
 
 - Find the washing machine record: return washer.
 - Find the wired headphones record: return wired.
@@ -31,7 +43,7 @@ We record four useful metrics: task success, invalid commands, number of calls a
 
 ## 3. Run it on your own computer
 
-Download [evaluate.py](evaluate.py), [cases.json](cases.json) and [test_evaluate.py](test_evaluate.py) into the same directory.
+Download [evaluate.py](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/evaluate.py), [cases.json](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/cases.json) and [test_evaluate.py](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/test_evaluate.py) into the same directory.
 
 ```bash
 python3 -m unittest -v
@@ -39,7 +51,7 @@ python3 evaluate.py --model qwen3.5:4b --out qwen-local.json
 python3 evaluate.py --model ministral-3:3b --out mistral-local.json
 ```
 
-Follow [Your First Local Model](../05-first-local-model/README.md) to install models and configure Ollama for local-only inference. Use the exact installed tags shown by ollama list. If your hardware supports Inkling 2 Mini, run the same commands with its installed tag too.
+Follow [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/) to install models and configure Ollama for local-only inference. Use the exact installed tags shown by ollama list. If your hardware supports Inkling 2 Mini, run the same commands with its installed tag too.
 
 Each report includes the model tag and digest for Ollama, case hash, exact per-case action, trace, pass/fail and elapsed time. Model output is validated by ordinary Python. The script sends requests only to localhost. No files are sent to external services.
 
@@ -49,15 +61,15 @@ You can also evaluate GGUF models using a local llama.cpp server listening on po
 python3 evaluate.py --backend llama --model MODEL_ALIAS --out result.json
 ```
 
-The server must be launched separately with the model you want to test. [Reproduction notes](RUNS.md) contain the exact model files, runtime version, settings and hashes used for the reference runs.
+The server must be launched separately with the model you want to test. [Reproduction notes](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/RUNS.md) contain the exact model files, runtime version, settings and hashes used for the reference runs.
 
 ## 4. Actual CPU results
 
 These are actual local inference runs, not simulated model scores. All three configurations used the same six questions, the same prompt, a JSON schema, temperature zero, 128 output tokens per call and a limit of three calls. The llama.cpp chat template was asked to disable thinking for models that support that option.
 
-- **Qwen3.5 0.8B Q4_0: 1/6 correct**, 0 invalid commands, 16 calls, 1.85s median per case. [Raw trace](qwen-results.json).
-- **Ministral 3 3B Instruct Q4_K_M: 3/6 correct**, 0 invalid commands, 11 calls, 3.77s median per case. [Raw trace](ministral-results.json).
-- **Qwen3.5 4B Q4_K_M: 3/6 correct**, 0 invalid commands, 13 calls, 5.74s median per case. [Raw trace](qwen4-results.json).
+- **Qwen3.5 0.8B Q4_0: 1/6 correct**, 0 invalid commands, 16 calls, 1.85s median per case. [Raw trace](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/qwen-results.json).
+- **Ministral 3 3B Instruct Q4_K_M: 3/6 correct**, 0 invalid commands, 11 calls, 3.77s median per case. [Raw trace](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/ministral-results.json).
+- **Qwen3.5 4B Q4_K_M: 3/6 correct**, 0 invalid commands, 13 calls, 5.74s median per case. [Raw trace](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/qwen4-results.json).
 
 Inkling 2 Mini was not run: [its published local model download](https://ollama.com/library/inkling-2-mini) is around 19–20 GB and the recommended Apple Silicon configuration has 32 GB or more of memory. Our test machine has only about 9.7 GiB RAM. No estimated score is substituted for a measurement.
 
@@ -81,4 +93,4 @@ The host prevents unsupported writes or messages, regardless of the model's resp
 
 Nine automated harness tests pass, covering correct and incorrect lookups, ambiguous requests, missing records, forbidden actions, invalid JSON, step limits and the mock Ollama adapter. The JSON reports contain the real reference runs. The mock test is not itself an inference benchmark.
 
-**Next:** [Turn messy notes into to-do lists with local AI](../01-model-routing/README.md). Use model routing to optimise measured cost and quality before building the capstone.
+**Next:** [Turn messy notes into to-do lists with local AI](https://digitalveil.co.uk/guides/01-model-routing/). Use model routing to optimise measured cost and quality before building the capstone.

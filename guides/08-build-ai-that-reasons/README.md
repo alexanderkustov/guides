@@ -1,5 +1,17 @@
 # Build an AI that reasons
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/08-build-ai-that-reasons/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/08-build-ai-that-reasons
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 6 of 19 · Permanent guide ID 08.
+
+Requirements: Python 3.10+; optional local model for the proposal-and-repair loop.
+
+Recommended preparation: [What an agent actually is](https://digitalveil.co.uk/guides/06-what-an-agent-is/).
+
+Previous lesson: [Context engineering and memory](https://digitalveil.co.uk/guides/10-context-engineering-memory/) · Next lesson: [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/)
+
 It's four in the afternoon. You need to collect something from the pharmacy, visit the post office, buy groceries and get home by five. The nearest shop isn't necessarily the right place to go first.
 
 This is a small reasoning problem: your answer must respect facts, time constraints and the consequences of earlier decisions. A convincing explanation is not enough.
@@ -44,7 +56,7 @@ A reasoner should not accept that plan. It should find a different one.
 
 ## 3. Search and verify
 
-Download [reason.py](reason.py) and [test_reason.py](test_reason.py) into the same folder, or clone the public repository and enter this guide's directory.
+Download [reason.py](https://github.com/alexanderkustov/guides/blob/master/guides/08-build-ai-that-reasons/reason.py) and [test_reason.py](https://github.com/alexanderkustov/guides/blob/master/guides/08-build-ai-that-reasons/test_reason.py) into the same folder, or clone the public repository and enter this guide's directory.
 
 ```bash
 python3 reason.py
@@ -85,7 +97,7 @@ Propose → Check → Accept
            Propose again
 ```
 
-After configuring Ollama for local-only inference as in [Your First Local Model](../05-first-local-model/README.md), try an installed model:
+After configuring Ollama for local-only inference as in [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), try an installed model:
 
 ```bash
 python3 reason.py --model qwen3.5:4b --attempts 3
@@ -114,7 +126,7 @@ Eight tests verify the search, impossible cases, exact deadlines, failed proposa
 
 The loop we just built improves the system at inference time, not the model itself. To train a model that becomes better at these problems, we can generate many new problems, use the solver or verifier to label correct answers, and train on those examples. A later reinforcement-learning exercise could use success or failure as a reward. Keep held-out problems separate so the evaluation measures generalisation, not memorisation.
 
-**Next:** [Evaluate your local AI agent](../11-evaluate-local-agents/README.md). Apply the same idea of checking outcomes to tool-using models.
+**Next:** [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/). Apply the same idea of checking outcomes to tool-using models.
 
 This is the same broad distinction explored in [Scaling LLM Test-Time Compute Optimally](https://arxiv.org/abs/2408.03314) and [DeepSeek-R1](https://arxiv.org/abs/2501.12948): spending more computation during inference and changing behaviour during training are different engineering choices. Neither guarantees correct reasoning.
 

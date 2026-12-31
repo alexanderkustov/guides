@@ -1,8 +1,20 @@
 # Digital Veil — Guide 05: Your First Local Model
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/05-first-local-model/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/05-first-local-model
+
+Learning path: [AI foundations](https://digitalveil.co.uk/guides/#track-ai-fluency) · Lesson 2 of 4 · Permanent guide ID 05.
+
+Requirements: No programming required. Install Ollama and choose a model that fits your hardware.
+
+Recommended preparation: [Why LLMs changed the product, not just the model](https://digitalveil.co.uk/guides/13-ai-as-a-product/).
+
+Previous lesson: [Why LLMs changed the product, not just the model](https://digitalveil.co.uk/guides/13-ai-as-a-product/) · Next lesson: [The Prompting Playbook](https://digitalveil.co.uk/guides/04-prompting-playbook/)
+
 Imagine a text assistant that runs on your existing computer instead of sending each request to an AI subscription. You can start with a small model, try a real task, and find out how much larger a model you actually need.
 
-This guide uses Ollama to run an existing open-weight model. We are doing inference (using a trained model), not training it. For training from first principles, see [Guide 03](../03-train-first-language-model/README.md).
+This guide uses Ollama to run an existing open-weight model. We are doing inference (using a trained model), not training it. For training from first principles, see [Guide 03](https://digitalveil.co.uk/guides/03-train-first-language-model/).
 
 ## 1. Install the runtime and keep it local
 
@@ -76,11 +88,11 @@ If the model is slow or your machine becomes unresponsive, close other large app
 
 ## 4. Measure one small job
 
-Rather than choosing models from a leaderboard, compare them on your own task. The optional [probe.py](probe.py) requires Python 3.10+ and no third-party Python packages. It checks that the provided model is already available locally, sends three fictional shopping notes to the loopback API, validates the exact item and integer quantity, and reports wall-clock time, model-loading time and generation speed where Ollama supplies them.
+Rather than choosing models from a leaderboard, compare them on your own task. The optional [probe.py](https://github.com/alexanderkustov/guides/blob/master/guides/05-first-local-model/probe.py) requires Python 3.10+ and no third-party Python packages. It checks that the provided model is already available locally, sends three fictional shopping notes to the loopback API, validates the exact item and integer quantity, and reports wall-clock time, model-loading time and generation speed where Ollama supplies them.
 
 ```bash
-git clone https://github.com/alexanderkustov/digitalveil.co.uk.git
-cd digitalveil.co.uk/guides/05-first-local-model
+git clone https://github.com/alexanderkustov/guides.git
+cd guides/guides/05-first-local-model
 python probe.py --model qwen3.5:0.8b
 ```
 
@@ -98,7 +110,7 @@ These are three smoke tests, not a robust measure of reasoning or agent quality.
 
 ## 5. Turn a working model into something useful
 
-A model is one component, not a complete agent. The runtime serves the model; your application supplies instructions, any approved tools, error handling, evaluation and permissions. **Next:** [The Prompting Playbook](../04-prompting-playbook/README.md). Use the local model you just installed to learn how to specify a task and check its answer. Model routing and agent tools come later.
+A model is one component, not a complete agent. The runtime serves the model; your application supplies instructions, any approved tools, error handling, evaluation and permissions. **Next:** [The Prompting Playbook](https://digitalveil.co.uk/guides/04-prompting-playbook/). Use the local model you just installed to learn how to specify a task and check its answer. Model routing and agent tools come later.
 
 You now have the first building block: an inference endpoint under your control. Keep the setup simple. Upgrade only when your own measurements show that the smaller model cannot do the job reliably.
 

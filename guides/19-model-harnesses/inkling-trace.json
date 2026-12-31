@@ -1,0 +1,20 @@
+{
+  "scope": "Two single-model checks with the fictional brief. Selected fields from Ollama responses plus the validated source/time, before the completion check. No three-model benchmark.",
+  "date": "2026-12-31",
+  "hardware": "Apple M5, 24 GiB unified memory",
+  "python": "3.14.7",
+  "ollama": "0.40.26",
+  "model": "inkling-2-mini-fixed:latest",
+  "local_id_prefix": "060b22fb218b",
+  "architecture": "inkling2_loop",
+  "parameters": "26.1B",
+  "quantisation": "IQ2_XXS",
+  "local_size": "9.1 GB",
+  "fixture": "brief.txt",
+  "settings": {"workers": 1, "temperature": 0, "num_ctx": 2048, "think": false, "stream": false, "keep_alive": 0, "format": "SCHEMA from harness.py"},
+  "duration_unit": "nanoseconds",
+  "runs": [
+    {"num_predict": 256, "done": true, "done_reason": "length", "prompt_eval_count": 207, "eval_count": 256, "total_duration": 27936186625, "load_duration": 2850306041, "eval_duration": 22506356000, "content_characters": 29, "choice": ["B", "09:45"], "accepted": false},
+    {"num_predict": 512, "done": true, "done_reason": "stop", "prompt_eval_count": 207, "eval_count": 257, "total_duration": 27701603000, "load_duration": 2600015250, "eval_duration": 22378463000, "content_characters": 29, "choice": ["B", "09:45"], "accepted": true}
+  ]
+}

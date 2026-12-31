@@ -1,5 +1,17 @@
 # Build your first MCP connector
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.1.
+
+Canonical guide: https://digitalveil.co.uk/guides/09-first-mcp-connector/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/09-first-mcp-connector
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 4 of 19 · Permanent guide ID 09.
+
+Requirements: Python 3.11+ and MCP SDK; optional tool-capable local model.
+
+Recommended preparation: [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/).
+
+Previous lesson: [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/) · Next lesson: [Context engineering and memory](https://digitalveil.co.uk/guides/10-context-engineering-memory/)
+
 Your washing machine breaks down. Where did you put the receipt? Was the warranty recorded as one year or two? An AI can help find the answer, but it needs access to the right information, not guesswork.
 
 Instead of building a custom integration for every model, build a small service using an open protocol: MCP.
@@ -33,7 +45,7 @@ Our fictional household records contain two approved items: a washing machine an
 
 There is no general filesystem reader, account integration or payment tool. The server owns the data and does not access arbitrary paths based on a model request.
 
-Download [server.py](server.py), [client.py](client.py), [test_connector.py](test_connector.py) and [requirements.txt](requirements.txt) into one directory, or clone the public source repository and enter the guide's directory.
+Download [server.py](https://github.com/alexanderkustov/guides/blob/master/guides/09-first-mcp-connector/server.py), [client.py](https://github.com/alexanderkustov/guides/blob/master/guides/09-first-mcp-connector/client.py), [test_connector.py](https://github.com/alexanderkustov/guides/blob/master/guides/09-first-mcp-connector/test_connector.py) and [requirements.txt](https://github.com/alexanderkustov/guides/blob/master/guides/09-first-mcp-connector/requirements.txt) into one directory, or clone the public source repository and enter the guide's directory.
 
 Create an isolated Python environment:
 
@@ -77,7 +89,7 @@ python client.py --item headphones
 
 ## 4. Connect a local language model
 
-Follow [Your First Local Model](../05-first-local-model/README.md) and keep Ollama configured for local-only inference. Choose an installed model that supports tool calling; qwen3.5:4b is an example candidate, not a tested performance recommendation.
+Follow [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/) and keep Ollama configured for local-only inference. Choose an installed model that supports tool calling; qwen3.5:4b is an example candidate, not a tested performance recommendation.
 
 ```bash
 python client.py --model qwen3.5:4b --ask "Find my washing machine warranty date"

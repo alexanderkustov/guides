@@ -1,5 +1,15 @@
 # Digital Veil — Guide 13: Why LLMs changed the product, not just the model
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/13-ai-as-a-product/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/13-ai-as-a-product
+
+Learning path: [AI foundations](https://digitalveil.co.uk/guides/#track-ai-fluency) · Lesson 1 of 4 · Permanent guide ID 13.
+
+Requirements: No code. Read first; the optional local-model exercise can wait until Lesson 2.
+
+Next lesson: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/)
+
 Machine learning was commercially useful long before chatbots. The important shift was that language models made intelligence easier to access and reuse. Agents now face a similar challenge: turning a capability into a dependable product.
 
 ## Machine learning was already a business

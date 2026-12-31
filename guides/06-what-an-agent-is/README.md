@@ -1,5 +1,17 @@
 # What an agent actually is
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/06-what-an-agent-is/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/06-what-an-agent-is
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 1 of 19 · Permanent guide ID 06.
+
+Requirements: Python 3.10+ for the offline demo; a local model is optional.
+
+Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), [The Prompting Playbook](https://digitalveil.co.uk/guides/04-prompting-playbook/).
+
+Next lesson: [Build your own personal admin agent](https://digitalveil.co.uk/guides/02-personal-admin-agent/)
+
 It's 6 pm. You have food at home, £3 to spend on anything missing, and no idea what to cook.
 
 Ask a chatbot and you might get a recipe which sounds delicious but assumes you have Parmesan. Ask an agent with access to your pantry and prices and it can check what you actually have, discover that Parmesan would exceed your budget, and investigate another option. The important difference isn't the conversational interface. It's whether the system can take a permitted action, observe the result and use it to decide what to do next.
@@ -42,7 +54,7 @@ Our small test fixture has pasta, tomatoes, rice, beans and onion at home. Imagi
 
 These are invented prices for a programming exercise, not a real meal plan. We treat a missing ingredient as one pack; quantities, nutrition, allergies and food safety are outside this toy example.
 
-Download [agent.py](agent.py) and [test_agent.py](test_agent.py) into the same directory. Run:
+Download [agent.py](https://github.com/alexanderkustov/guides/blob/master/guides/06-what-an-agent-is/agent.py) and [test_agent.py](https://github.com/alexanderkustov/guides/blob/master/guides/06-what-an-agent-is/test_agent.py) into the same directory. Run:
 
 ```bash
 python3 agent.py
@@ -66,7 +78,7 @@ The JSON report includes the verified recommendation and the tool observations. 
 
 ## Replace the script with a local model
 
-If you completed [Your First Local Model](../05-first-local-model/README.md), keep Ollama configured with cloud functionality disabled and check your exact installed model tag using `ollama list`.
+If you completed [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), keep Ollama configured with cloud functionality disabled and check your exact installed model tag using `ollama list`.
 
 ```bash
 python3 agent.py --model qwen3.5:4b
@@ -126,4 +138,4 @@ In this simple three-recipe problem, a deterministic loop can inspect every reci
 
 You have seen the smallest useful pieces of an agent: a goal, a model, tools, state, a decision loop and a stop rule. Next we will build a first personal assistant, then give it a real local workspace with explicit read/write boundaries.
 
-Continue with [Build your own personal admin agent](../02-personal-admin-agent/README.md). Its weekly briefing uses a defined workflow, which is often the better engineering choice.
+Continue with [Build your own personal admin agent](https://digitalveil.co.uk/guides/02-personal-admin-agent/). Its weekly briefing uses a defined workflow, which is often the better engineering choice.

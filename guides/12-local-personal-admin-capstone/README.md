@@ -1,5 +1,17 @@
 # Capstone: build a local personal admin assistant
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/12-local-personal-admin-capstone
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 18 of 19 · Permanent guide ID 12.
+
+Requirements: Python 3.11+ and MCP SDK; local model optional for draft wording.
+
+Recommended preparation: [Build your own personal admin agent](https://digitalveil.co.uk/guides/02-personal-admin-agent/), [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/), [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/), [Context engineering and memory](https://digitalveil.co.uk/guides/10-context-engineering-memory/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/), [Turn messy notes into to-do lists with local AI](https://digitalveil.co.uk/guides/01-model-routing/), [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/).
+
+Previous lesson: [Pentest your own app with an AI agent: evidence before release](https://digitalveil.co.uk/guides/26-ai-assisted-pentesting/) · Next lesson: [Practise forward-deployed engineering with a fictional customer](https://digitalveil.co.uk/guides/15-forward-deployed-engineering/)
+
 It's Monday morning. You have an insurance renewal to review, an electrician appointment to confirm, a broken washing machine, and a broadband contract whose end date you need to check.
 
 Instead of opening half a dozen apps, imagine opening one local assistant. It shows what needs your attention this week, pulls the receipt relevant to a task you choose, and drafts a message you can review. It never sends anything, pays a bill or books an appointment.
@@ -24,11 +36,11 @@ Optional local LLM → message draft for review
 
 We use deterministic code for date arithmetic, permissions, filtering and source retrieval. We use a language model only for the optional wording.
 
-Why? In [Evaluate your local AI agent](../11-evaluate-local-agents/README.md), even models returning valid structured commands failed ordinary receipt lookup decisions. The answer is not always more AI. Use reliable software for what software can already do, and add the model where flexible language is useful.
+Why? In [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/), even models returning valid structured commands failed ordinary receipt lookup decisions. The answer is not always more AI. Use reliable software for what software can already do, and add the model where flexible language is useful.
 
 ## 2. Run your local assistant
 
-Download [admin.py](admin.py), [server.py](server.py), [records.json](records.json), [memory.json](memory.json), [requirements.txt](requirements.txt) and [test_admin.py](test_admin.py) into one directory, or clone this public repository and enter the capstone directory.
+Download [admin.py](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/admin.py), [server.py](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/server.py), [records.json](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/records.json), [memory.json](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/memory.json), [requirements.txt](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/requirements.txt) and [test_admin.py](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/test_admin.py) into one directory, or clone this public repository and enter the capstone directory.
 
 ```bash
 python3 -m venv .venv
@@ -71,11 +83,11 @@ python admin.py --draft washer
 
 Now the host calls a second MCP tool to retrieve the receipt reference, recorded warranty end and purchase date. It uses only the ID recorded on the selected task, never a model-generated path.
 
-The output includes the verified notice, receipt, tool calls and a simple template message. No external action occurs. The [baseline output](baseline-example.json) is the recorded result for the fictional example.
+The output includes the verified notice, receipt, tool calls and a simple template message. No external action occurs. The [baseline output](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/baseline-example.json) is the recorded result for the fictional example.
 
 ## 4. Add your local model
 
-With Ollama configured for local-only inference as in [Your First Local Model](../05-first-local-model/README.md), choose an installed model:
+With Ollama configured for local-only inference as in [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), choose an installed model:
 
 ```bash
 python admin.py --draft washer --model ministral-3:3b
@@ -91,9 +103,9 @@ We ran the complete workflow with Ministral 3B Q4_K_M locally on CPU, through ll
 Could you kindly provide information regarding the repair status of our washing machine? We’d appreciate any updates on potential issues or next steps.
 ```
 
-It passed task-ID validation, but the wording asks for the repair status rather than simply asking how to arrange a repair. That distinction may matter, so the user should edit it before sending. This is exactly why we call it a draft. [Full recorded output](model-example.json).
+It passed task-ID validation, but the wording asks for the repair status rather than simply asking how to arrange a repair. That distinction may matter, so the user should edit it before sending. This is exactly why we call it a draft. [Full recorded output](https://github.com/alexanderkustov/guides/blob/master/guides/12-local-personal-admin-capstone/model-example.json).
 
-For a local llama.cpp server, use --backend llama with its served model alias. The reference test used the same verified CPU runtime and Ministral 3B Q4_K_M GGUF from [Guide 11](../11-evaluate-local-agents/README.md). The default model adapter uses loopback only. No cloud fallback exists.
+For a local llama.cpp server, use --backend llama with its served model alias. The reference test used the same verified CPU runtime and Ministral 3B Q4_K_M GGUF from [Guide 11](https://digitalveil.co.uk/guides/11-evaluate-local-agents/). The default model adapter uses loopback only. No cloud fallback exists.
 
 ## 5. Give it memory without handing it the keys
 
@@ -121,4 +133,4 @@ Twelve tests verify the date window, overdue ordering, scope separation, duplica
 
 The baseline output verifies the task selection against the fixture. The real local generation is an example of wording, not a broad accuracy score. For a production version, add held-out task cases, actual user review, per-task success and failure logging, and multiple local model trials.
 
-Congratulations: you now have the foundations of an assistant you can run on your own hardware, inspect, modify and test. Next, practise [forward-deployed engineering](../15-forward-deployed-engineering/README.md): discover a fictional customer's problem and test the smallest safe fix. Scheduling, monitoring and failure handling follow in later lessons.
+Congratulations: you now have the foundations of an assistant you can run on your own hardware, inspect, modify and test. Next, practise [forward-deployed engineering](https://digitalveil.co.uk/guides/15-forward-deployed-engineering/): discover a fictional customer's problem and test the smallest safe fix. Apply the scheduling, monitoring and failure-handling habits already practised in earlier lessons.

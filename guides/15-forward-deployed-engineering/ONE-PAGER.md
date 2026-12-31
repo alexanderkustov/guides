@@ -23,6 +23,10 @@ ____
 How to use it, what a warning means, who approves, how to fall back:
 ____
 
+## People and outcomes (real pilot only)
+Staff baseline and pilot review/correction minutes, workload shifted or time returned, quality, staff feedback, skill retention with tool off, chosen use of recovered time, and agreed stop conditions:
+____
+
 ## Pilot and decision
 Baseline and pilot measures; owner approval; stopping condition; no claimed savings unless measured:
 ____

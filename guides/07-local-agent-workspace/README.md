@@ -1,5 +1,17 @@
 # Set up a local agent workspace
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.1.
+
+Canonical guide: https://digitalveil.co.uk/guides/07-local-agent-workspace/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/07-local-agent-workspace
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 3 of 19 · Permanent guide ID 07.
+
+Requirements: Python 3.10+; optional Ollama for real model calls.
+
+Recommended preparation: [Build your own personal admin agent](https://digitalveil.co.uk/guides/02-personal-admin-agent/).
+
+Previous lesson: [Build your own personal admin agent](https://digitalveil.co.uk/guides/02-personal-admin-agent/) · Next lesson: [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/)
+
 You have three meetings, a notebook full of decisions, and an hour before the next call. The last thing you want is to manually reconstruct who agreed to do what.
 
 But handing an AI access to your entire home directory is a bad solution. What if it reads a private contract, confuses an old note with a current one, or overwrites your original meeting record?
@@ -29,7 +41,7 @@ You could use this pattern for a personal project, a household task list, a free
 
 ## 2. Run the example before introducing AI
 
-Download [workspace.py](workspace.py), [test_workspace.py](test_workspace.py) and the two fictional sample notes: [friday.txt](example-workspace/inbox/friday.txt) and [monday.txt](example-workspace/inbox/monday.txt). Keep the same folder structure shown above, with the two Python files next to example-workspace.
+Download [workspace.py](https://github.com/alexanderkustov/guides/blob/master/guides/07-local-agent-workspace/workspace.py), [test_workspace.py](https://github.com/alexanderkustov/guides/blob/master/guides/07-local-agent-workspace/test_workspace.py) and the two fictional sample notes: [friday.txt](https://github.com/alexanderkustov/guides/blob/master/guides/07-local-agent-workspace/example-workspace/inbox/friday.txt) and [monday.txt](https://github.com/alexanderkustov/guides/blob/master/guides/07-local-agent-workspace/example-workspace/inbox/monday.txt). Keep the same folder structure shown above, with the two Python files next to example-workspace.
 
 ```bash
 python3 workspace.py
@@ -44,7 +56,7 @@ The program prints three draft tasks, with their original source filenames and e
 
 ## 3. Connect your local model
 
-Once you've followed [Your First Local Model](../05-first-local-model/README.md), disable cloud features in Ollama and check the exact installed tag with ollama list.
+Once you've followed [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), disable cloud features in Ollama and check the exact installed tag with ollama list.
 
 ```bash
 python3 workspace.py --model qwen3.5:4b
@@ -116,7 +128,7 @@ The demonstration and mock API tests have been run; real-model extraction accura
 
 ## 8. Why this isn't an autonomous agent yet
 
-In [What an agent actually is](../06-what-an-agent-is/README.md), the model chose between actions based on observations. Here we deliberately use a fixed extraction workflow: the steps are known, so a model-driven file-browsing loop would add cost and risk for no useful reason.
+In [What an agent actually is](https://digitalveil.co.uk/guides/06-what-an-agent-is/), the model chose between actions based on observations. Here we deliberately use a fixed extraction workflow: the steps are known, so a model-driven file-browsing loop would add cost and risk for no useful reason.
 
 We have still built a useful component for a future agent: a controlled workspace with explicit input and output permissions, provenance, a review boundary and a local model adapter. Next, connect a tool through a standard interface such as MCP, without handing the model the keys to your computer.
 

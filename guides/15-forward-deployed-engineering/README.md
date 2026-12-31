@@ -1,5 +1,17 @@
 # Digital Veil — Guide 15: Practise forward-deployed engineering with a fictional customer
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-31 · Edition 2026-12-31.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/15-forward-deployed-engineering/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/15-forward-deployed-engineering
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 19 of 19 · Permanent guide ID 15.
+
+Requirements: Python 3.10+ and basic terminal skills. Optional local model for customer role-play; use fictional records.
+
+Recommended preparation: [Why LLMs changed the product, not just the model](https://digitalveil.co.uk/guides/13-ai-as-a-product/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/), [Capstone: build a local personal admin assistant](https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/).
+
+Previous lesson: [Capstone: build a local personal admin assistant](https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/)
+
 A customer asks for an AI chatbot. What if the real problem is a spreadsheet that sends staff to the wrong place?
 
 Forward-deployed engineering is a way of working close to the people who use software. [OpenAI's London FDE role](https://openai.com/careers/forward-deployed-engineer-london-london-uk/) describes customer discovery, technical scoping, implementation and production rollout. [Palantir's architecture overview](https://www.palantir.com/docs/foundry/architecture-center/overview) describes engineers working closely with operational problems and feeding what they learn back into products. Those are examples of employers' stated responsibilities, not proof of a universal role definition or labour-market growth.
@@ -21,12 +33,12 @@ Do not accept the chatbot as the requirement. The customer is describing a sympt
 Clone the public repository and run the offline customer:
 
 ```bash
-git clone https://github.com/alexanderkustov/digitalveil.co.uk.git
-cd digitalveil.co.uk/guides/15-forward-deployed-engineering
+git clone https://github.com/alexanderkustov/guides.git
+cd guides/guides/15-forward-deployed-engineering
 python3 drill.py
 ```
 
-The scripted owner reveals facts only when you select a discovery question. It remembers which topics you asked about and reports omissions when you submit your problem statement. It is deliberately not a free-text AI judge. Avoid reading the [facilitator card](customer-card.md) and reference solution until after discovery.
+The scripted owner reveals facts only when you select a discovery question. It remembers which topics you asked about and reports omissions when you submit your problem statement. It is deliberately not a free-text AI judge. Avoid reading the [facilitator card](https://github.com/alexanderkustov/guides/blob/master/guides/15-forward-deployed-engineering/customer-card.md) and reference solution until after discovery.
 
 ## 2. Ask until the real problem is clear
 
@@ -34,7 +46,7 @@ Ask questions in your own words first. What happens from the first input to the 
 
 Try to understand one normal case, one exception and one failure before discussing implementation. Write the problem in three plain lines. The scripted debrief shows unasked topics, but asking every question does not establish that you understood the answers.
 
-For a less structured drill, ask a colleague to role-play the customer using the private facilitator card. Alternatively, use an already installed local model in a clean chat, with cloud features disabled as in [Your First Local Model](../05-first-local-model/README.md). Paste the facilitator card as context, then send this instruction:
+For a less structured drill, ask a colleague to role-play the customer using the private facilitator card. Alternatively, use an already installed local model in a clean chat, with cloud features disabled as in [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/). Paste the facilitator card as context, then send this instruction:
 
 ```text
 You play the fictional business owner in the supplied card.
@@ -68,9 +80,9 @@ In a real pilot, agree how to measure missed tasks, incorrect tasks, time spent 
 
 ## 4. Implement the smallest safe fix
 
-Use the [synthetic booking fixture](bookings.csv). Build your own preview first, with ordinary Python. The exact rules are small enough to be deterministic. Asking a general language model to infer cancellations and revisions from structured records adds avoidable uncertainty.
+Use the [synthetic booking fixture](https://github.com/alexanderkustov/guides/blob/master/guides/15-forward-deployed-engineering/bookings.csv). Build your own preview first, with ordinary Python. The exact rules are small enough to be deterministic. Asking a general language model to infer cancellations and revisions from structured records adds avoidable uncertainty.
 
-When ready, compare with our [reference implementation](reference.py):
+When ready, compare with our [reference implementation](https://github.com/alexanderkustov/guides/blob/master/guides/15-forward-deployed-engineering/reference.py):
 
 ```bash
 python3 reference.py --date 2027-01-04
@@ -79,7 +91,7 @@ python3 -m unittest -v test_reference
 
 The reference selects the latest revision per booking ID, holds ambiguous records for review, groups confirmed departures by unit and prints JSON. It refuses invalid rows rather than silently issuing a partial preview. It neither connects to any service nor sends the results.
 
-The actual checked-in fixture produced two tasks, Studio-A (B001) and Studio-E (B006). It withheld Studio-D because B004 and B005 both claimed it, and flagged B007 because its latest revision contained contradictory statuses. The moved and cancelled stays did not become tasks. See the [recorded output](example-output.json).
+The actual checked-in fixture produced two tasks, Studio-A (B001) and Studio-E (B006). It withheld Studio-D because B004 and B005 both claimed it, and flagged B007 because its latest revision contained contradictory statuses. The moved and cancelled stays did not become tasks. See the [recorded output](https://github.com/alexanderkustov/guides/blob/master/guides/15-forward-deployed-engineering/example-output.json).
 
 Eight tests passed, covering the fixture, duplicates, cancellations and moved bookings, contradictory revisions, collisions, row ordering, invalid input and a date with no departures. These are deterministic synthetic tests, not a production accuracy benchmark. The fixture has no measured customer savings or real operational usage.
 
@@ -89,11 +101,11 @@ A real export may have changing schemas, missing identifiers, midnight boundarie
 
 When a gap appears, pause the drill and solve that specific problem. You do not need to binge every course first.
 
-- Requirements unclear? Return to [The Prompting Playbook](../04-prompting-playbook/README.md) and express the outcome, evidence, constraints and acceptance checks.
-- Unsure whether an agent is needed? Read [What an agent actually is](../06-what-an-agent-is/README.md).
-- Need a safe file boundary? Use [Set up a local agent workspace](../07-local-agent-workspace/README.md).
-- Need an integration? Read [Build your first MCP connector](../09-first-mcp-connector/README.md) and the [official MCP documentation](https://modelcontextprotocol.io/).
-- Need to measure quality and failures? Return to [Evaluate your local AI agent](../11-evaluate-local-agents/README.md).
+- Requirements unclear? Return to [The Prompting Playbook](https://digitalveil.co.uk/guides/04-prompting-playbook/) and express the outcome, evidence, constraints and acceptance checks.
+- Unsure whether an agent is needed? Read [What an agent actually is](https://digitalveil.co.uk/guides/06-what-an-agent-is/).
+- Need a safe file boundary? Use [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/).
+- Need an integration? Read [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/) and the [official MCP documentation](https://modelcontextprotocol.io/).
+- Need to measure quality and failures? Return to [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/).
 
 [Claude Academy](https://academy.claude.com/courses) also lists relevant vendor-specific material on coding agents, MCP, skills and evals. Use its catalogue to select a lesson when it solves a real gap; there is no requirement to use Claude or buy a subscription for this exercise. Course availability and length can change. Vendor tutorials are references, not dependencies.
 
@@ -107,6 +119,10 @@ An example handover:
 
 Have the person repeat the workflow back: what happens when a booking is moved, when there is a review flag, and when the tool fails? Revise the explanation until they can operate it. Simulated acceptance is only a rehearsal. A real owner and staff must review the pilot, permissions, operating procedure and rollback path themselves.
 
+## People and outcomes: a real pilot acceptance check
+
+Before scaling a real deployment, have the housekeeping staff agree on the workflow and review the pilot with the owner. Measure the baseline and pilot together: minutes spent preparing lists, reviewing exceptions and correcting mistakes; missed or duplicate cleans; and time shifted onto cleaners rather than returned to them. Ask staff what they want to do with the time recovered. Run an unseen booking-change exercise with the tool off so a newcomer can still explain and operate the manual fallback. Record concerns, training needs and a stopping rule. No claimed staff benefit or savings without measuring it. The fictional lab cannot supply those real-world results.
+
 ## 7. Measure before claiming a business result
 
 For a pilot with real consent, record two baselines: preparation time including review and corrections, and correctness on independently checked departures and exceptions. Compare with the existing process over comparable runs. Track missed, duplicate and incorrect tasks separately, not just an aggregate accuracy figure.
@@ -117,7 +133,7 @@ Start with a read-only shadow pilot. Compare previews against the existing list 
 
 ## 8. Write the one-pager
 
-Complete the [delivery record template](ONE-PAGER.md). The deliverable is not a code screenshot. It is a short document that states:
+Complete the [delivery record template](https://github.com/alexanderkustov/guides/blob/master/guides/15-forward-deployed-engineering/ONE-PAGER.md). The deliverable is not a code screenshot. It is a short document that states:
 
 - The problem in three plain lines, and who experiences it.
 - What you asked, what you initially missed, and which facts remain unknown.

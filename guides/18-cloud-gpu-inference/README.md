@@ -1,8 +1,20 @@
 # Rent a cloud GPU without giving up control of your AI
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-31 · Edition 2026-12-31.1.
+
+Canonical guide: https://digitalveil.co.uk/guides/18-cloud-gpu-inference/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/18-cloud-gpu-inference
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 10 of 19 · Permanent guide ID 18.
+
+Requirements: Python 3.10+ for the offline calculator. Optional paid cloud deployment needs a cloud account, GPU quota and CLI access; skip it if local inference is enough.
+
+Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/), [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/).
+
+Previous lesson: [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/) · Next lesson: [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/)
+
 Your laptop runs small models comfortably, but a larger open-weight model may exceed its memory. You do not have to choose between buying expensive hardware and switching to a proprietary chat service. Rent a GPU for a few hours, run your own model server, and connect the same local workflow through an authenticated tunnel.
 
-**Prerequisites:** a terminal, basic Ollama knowledge and [model portability](../16-no-vendor-lock-in/README.md). Optional real deployment requires your own cloud account, GPU quota and payment authorisation. Allow 30–60 minutes for setup plus model download time. The calculator runs offline without an account. **The cloud procedure is documentation-based; no paid GPU was provisioned or real inference benchmarked for this guide.**
+**Prerequisites:** a terminal, basic Ollama knowledge and [model portability](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/). Optional real deployment requires your own cloud account, GPU quota and payment authorisation. Allow 30–60 minutes for setup plus model download time. The calculator runs offline without an account. **The cloud procedure is documentation-based; no paid GPU was provisioned or real inference benchmarked for this guide.**
 
 ## 1. Decide what actually needs more hardware
 
@@ -126,7 +138,7 @@ curl --fail --noproxy '*' \
   -d '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What is 17 plus 25?"}],"stream":false,"options":{"num_ctx":4096}}'
 ```
 
-You can now reuse the [portability lesson's evaluator](../16-no-vendor-lock-in/README.md), from its own directory:
+You can now reuse the [portability lesson's evaluator](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/), from its own directory:
 
 ```bash
 python3 evaluate.py --api ollama --model gpt-oss:120b \
@@ -178,14 +190,14 @@ The parity column compares money spent, **not equal intelligence or equal work c
 Reproduce or change the figures locally:
 
 ```bash
-git clone https://github.com/alexanderkustov/digitalveil.co.uk.git
-cd digitalveil.co.uk/guides/18-cloud-gpu-inference
+git clone https://github.com/alexanderkustov/guides.git
+cd guides/guides/18-cloud-gpu-inference
 python3 -m unittest -v test_cost
 python3 cost.py --hours 0 5 20 80 730 --fx 0.78 --vat 0.20
 python3 cost.py --hours 10 --fx 0.80 --vat 0.20 --extras-usd 5
 ```
 
-The [price snapshot](prices.json), [calculator](cost.py) and [seven passing tests](test_cost.py) are reproducible without a GPU. Seven tests check the arithmetic, persistent storage, running charges, spend parity and invalid inputs; they do not test cloud APIs. No actual paid inference was run.
+The [price snapshot](https://github.com/alexanderkustov/guides/blob/master/guides/18-cloud-gpu-inference/prices.json), [calculator](https://github.com/alexanderkustov/guides/blob/master/guides/18-cloud-gpu-inference/cost.py) and [seven passing tests](https://github.com/alexanderkustov/guides/blob/master/guides/18-cloud-gpu-inference/test_cost.py) are reproducible without a GPU. Seven tests check the arithmetic, persistent storage, running charges, spend parity and invalid inputs; they do not test cloud APIs. No actual paid inference was run.
 
 For an agent workload, measure total billed time including model loading and retries, number of correctly completed tasks, human review effort, and cost per successful task. Raw token speed or GPU price alone tells you very little about value.
 
@@ -202,6 +214,6 @@ Confirm the instance is stopped. Closing the laptop, shutting the model down or 
 
 The guiding principle is this: **own the model choice, workflow, data boundaries and evaluation; rent compute only when it is the right tool.** This pattern is a complement to local inference, not an argument that all AI should move to the cloud.
 
-**Next:** [Capstone: build a local personal admin assistant](../12-local-personal-admin-capstone/README.md). Keep the same application and its tests, whether a model is running on your laptop or in an explicitly selected remote environment.
+**Next:** [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/). Compare several reviewers on the same task and decide when to hold a draft.
 
 The handbook is free. For help adapting this pattern to your own infrastructure, [enquire about mentoring](https://digitalveil.co.uk/contact).

@@ -1,5 +1,17 @@
 # Digital Veil — Guide 14: Inside your first language model: from counts to text
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.1.
+
+Canonical guide: https://digitalveil.co.uk/guides/14-how-a-language-model-works/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/14-how-a-language-model-works
+
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 3 of 3 · Permanent guide ID 14.
+
+Requirements: Read Train your first language model from scratch (Guide 03) first. Browser exercises need no installation; Python is optional.
+
+Recommended preparation: [Train your first language model from scratch](https://digitalveil.co.uk/guides/03-train-first-language-model/).
+
+Previous lesson: [Train your first language model from scratch](https://digitalveil.co.uk/guides/03-train-first-language-model/)
+
 You have trained a tiny character model in [Guide 03](https://digitalveil.co.uk/guides/03-train-first-language-model/). Now open the model up. We will follow the same Python functions with just six training characters: `banana`.
 
 The whole journey is: training text → tokens → transition counts → probabilities → held-out evaluation → generated text. The trained state is saved as JSON. There are no embeddings, attention layers, neural weights or gradient descent. This is a statistical bigram model, not a large language model, but its prediction objective is a useful starting point.
@@ -100,7 +112,7 @@ Use Generate next token in the web exercise to follow the sampled transition, th
 The `main()` function exposes two commands. Training reads the training file, fits counts, evaluates on validation text and writes JSON. Generation loads JSON and samples; it does not train again.
 
 ```bash
-cd digitalveil.co.uk/guides/03-train-first-language-model
+cd guides/guides/03-train-first-language-model
 python tiny_lm.py train
 python tiny_lm.py generate --prompt "make " --length 80 --seed 7
 ```
@@ -117,9 +129,9 @@ print(evaluate(m, "band"))
 print(generate(m, "b", length=12, seed=7))
 ```
 
-Use the actual file name `tiny_lm.py`, not bigram.py. Read the [original source](https://github.com/alexanderkustov/digitalveil.co.uk/blob/master/guides/03-train-first-language-model/tiny_lm.py) and run its seven tests using `python -m unittest -v test_tiny_lm`.
+Use the actual file name `tiny_lm.py`, not bigram.py. Read the [original source](https://github.com/alexanderkustov/guides/blob/master/guides/03-train-first-language-model/tiny_lm.py) and run its seven tests using `python -m unittest -v test_tiny_lm`.
 
-The companion browser example is dependency-free. Its [source](https://github.com/alexanderkustov/digitalveil.co.uk/blob/master/guides/14-how-a-language-model-works/bigram-demo.mjs) uses the same formulas. Run `node --test bigram-demo.test.mjs` in the Guide 14 directory to check transition counts, smoothing, evaluation and sampling. All five tests pass; compared with the original Python at alpha 0.1, 1 and 5, probabilities for every previous token and the validation cross-entropy and perplexity agree to within 10⁻¹². Browser sampling is not a replay of Python's random sequence.
+The companion browser example is dependency-free. Its [source](https://github.com/alexanderkustov/guides/blob/master/guides/14-how-a-language-model-works/bigram-demo.mjs) uses the same formulas. Run `node --test bigram-demo.test.mjs` in the Guide 14 directory to check transition counts, smoothing, evaluation and sampling. All five tests pass; compared with the original Python at alpha 0.1, 1 and 5, probabilities for every previous token and the validation cross-entropy and perplexity agree to within 10⁻¹². Browser sampling is not a replay of Python's random sequence.
 
 ## 7. What this shares with GPT — and what it does not
 

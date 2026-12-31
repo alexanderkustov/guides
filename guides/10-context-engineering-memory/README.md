@@ -1,5 +1,17 @@
 # Context engineering and memory
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/10-context-engineering-memory/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/10-context-engineering-memory
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 5 of 19 · Permanent guide ID 10.
+
+Requirements: Python 3.10+; optional local model for the draft exercise.
+
+Recommended preparation: [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/), [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/).
+
+Previous lesson: [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/) · Next lesson: [Build an AI that reasons](https://digitalveil.co.uk/guides/08-build-ai-that-reasons/)
+
 Last week you told your AI that a hotel in Lisbon could cost £120 per night. Yesterday your budget changed to £85. You also have an unrelated Edinburgh trip with a £200 allowance.
 
 Today you ask for a hotel search brief. A useful assistant needs the £85 budget, the Lisbon dates and your transport preferences. It doesn't need every conversation you have ever had.
@@ -18,7 +30,7 @@ The practical rule is to store information deliberately and retrieve only what i
 
 ## 2. Start with ordinary JSON
 
-Download [memory.json](memory.json), [context.py](context.py) and [test_context.py](test_context.py) into the same folder. All the travel details are fictional.
+Download [memory.json](https://github.com/alexanderkustov/guides/blob/master/guides/10-context-engineering-memory/memory.json), [context.py](https://github.com/alexanderkustov/guides/blob/master/guides/10-context-engineering-memory/context.py) and [test_context.py](https://github.com/alexanderkustov/guides/blob/master/guides/10-context-engineering-memory/test_context.py) into the same folder. All the travel details are fictional.
 
 Each memory record has a unique ID, a scope, a key, an explicit revision, a value and its source. Here is the approved budget correction:
 
@@ -80,7 +92,7 @@ This is why a basic key-value store can be more useful than an indiscriminate ve
 
 ## 5. Feed the curated facts to your local model
 
-Follow [Your First Local Model](../05-first-local-model/README.md) and keep Ollama configured for local-only inference. Try an installed model:
+Follow [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/) and keep Ollama configured for local-only inference. Try an installed model:
 
 ```bash
 python3 context.py --model qwen3.5:4b
@@ -102,4 +114,4 @@ Nine tests check current revisions, scope isolation, withdrawn preferences, requ
 
 This approach is informed by the broader ideas in [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), implemented here without a vendor-specific memory service.
 
-**Next:** [Build an AI that reasons](../08-build-ai-that-reasons/README.md). Learn to verify the outcome of a small reasoning task before we evaluate the whole assistant.
+**Next:** [Build an AI that reasons](https://digitalveil.co.uk/guides/08-build-ai-that-reasons/). Learn to verify the outcome of a small reasoning task before we evaluate the whole assistant.

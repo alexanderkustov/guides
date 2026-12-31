@@ -1,5 +1,17 @@
 # Digital Veil — Guide 01: Turn messy notes into to-do lists with local AI
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/01-model-routing/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/01-model-routing
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 8 of 19 · Permanent guide ID 01.
+
+Requirements: Python 3.10+ and Ollama with two installed local models. Choose a fallback model your hardware can run, rather than assuming Inkling will fit.
+
+Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/).
+
+Previous lesson: [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/) · Next lesson: [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/)
+
 Ever have a note on your phone full of things to remember? Imagine turning that jumble into a neat to-do list without sending your personal notes to a paid AI service.
 
 **Run AI locally. Use the smallest model that can do the job reliably. Escalate the rest.**
@@ -49,7 +61,7 @@ flowchart LR
     F -- No --> G[Human review]
 ```
 
-The entire runnable implementation is in [router.py](router.py). The essential routing logic:
+The entire runnable implementation is in [router.py](https://github.com/alexanderkustov/guides/blob/master/guides/01-model-routing/router.py). The essential routing logic:
 
 ```python
 def route(note, chat, fast_model=FAST_MODEL, review_model=REVIEW_MODEL):
@@ -82,7 +94,7 @@ Run the same labeled dataset through the small model alone, Inkling alone, and t
 
 Valid JSON, a matching source quote, and a model's own review flag are not reliable measures of semantic correctness: a model can still omit a task, paraphrase it incorrectly or attach a misleading quote. Dates and conditions must be checked against the original. A production system needs task-specific validation, measured error rates, an explicit policy for high-risk cases, and human oversight.
 
-The included [network-free tests](test_router.py) verify the routing branches, including malformed responses and invented source quotes:
+The included [network-free tests](https://github.com/alexanderkustov/guides/blob/master/guides/01-model-routing/test_router.py) verify the routing branches, including malformed responses and invented source quotes:
 
 ```bash
 python -m unittest -v test_router
@@ -92,7 +104,7 @@ They do not test model quality, real inference speed, or savings.
 
 The objective isn't to use more AI. It's to get the same useful outcome with less compute and more control.
 
-**Next:** [Build the local personal admin capstone](../12-local-personal-admin-capstone/README.md). Model routing is an optional optimisation; apply it only when the evaluation justifies it.
+**Next:** [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/). Verify portability before combining the pieces in the capstone.
 
 ### References
 

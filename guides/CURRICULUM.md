@@ -1,6 +1,6 @@
 # Digital Veil AI Engineering Handbook: curriculum
 
-Learn AI without subscription dependency or vendor lock-in. Updated 2026-12-31 · Edition 2026-12-31.8.
+Learn AI without subscription dependency or vendor lock-in. Updated 2026-12-31 · Edition 2026-12-31.9.
 
 Guide IDs and URLs are permanent; lesson positions reflect the learning sequence. [AI for human flourishing](ai-for-human-flourishing/README.md) is a standalone statement.
 
@@ -11,7 +11,7 @@ Understand why LLMs matter, run a model on your own hardware, and learn to ask f
 1. [Why LLMs changed the product, not just the model](13-ai-as-a-product/README.md) — Understand what changed from traditional ML to language models, and turn a local AI demo into a useful, measurable product.
 2. [Your First Local Model](05-first-local-model/README.md) — Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.
 3. [The Prompting Playbook](04-prompting-playbook/README.md) — Make useful prompts with clear goals, facts, constraints and checkable answers, using a fictional travel decision.
-4. [A practical productivity stack](https://digitalveil.co.uk/guides/20-practical-productivity-stack/) — Build a calm, local-first daily workflow with plain-text files, reusable prompts and clear rules for when not to use AI.
+4. [A practical productivity stack](20-practical-productivity-stack/README.md) — Build a calm, local-first daily workflow with plain-text files, reusable prompts and clear rules for when not to use AI.
 
 ## Path 2: Build useful local AI
 
@@ -27,11 +27,11 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 8. [Turn messy notes into to-do lists with local AI](01-model-routing/README.md) — Build a small personal to-do assistant with Qwen and Inkling 2 Mini.
 9. [No single-vendor lock-in: build a tested local AI fallback](16-no-vendor-lock-in/README.md) — Keep prompts, context and checks in files you own; swap model APIs and rehearse a local fallback with a reproducible meeting-notes task.
 10. [Rent a cloud GPU without giving up control of your AI](18-cloud-gpu-inference/README.md) — Run a large open-weight model on AWS or Runpod, connect through a private tunnel, and compare UK rental and subscription costs with a tested calculator.
-11. [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/) — Compare popular AI harnesses, then build a Python harness for Qwen, Inkling and Ministral. Test concurrent requests, disagreement and timeouts before approving a draft.
-12. [Least privilege and safe tool use](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/) — Harden a local agent outside the model with tool allowlists, canonical path confinement, argument schemas, step budgets and JSONL audit logs.
-13. [Local multimodal workflows (images, receipts and PDFs)](https://digitalveil.co.uk/guides/22-local-multimodal-workflows/) — Route digital PDFs to deterministic parsers, call local vision models only for images and scans, and verify totals with exact Decimal arithmetic before human review.
-14. [Routines and scheduling](https://digitalveil.co.uk/guides/23-routines-and-scheduling/) — Schedule a local weekly briefing safely with atomic lockfiles, per-week idempotency, quiet hours, graceful model fallback and JSONL run logs.
-15. [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/) — Attack your own local assistant with a reproducible suite of prompt-injection, path-traversal, memory-poisoning, exfiltration and benign control cases.
+11. [Run local models in parallel and build your own harness](19-model-harnesses/README.md) — Compare popular AI harnesses, then build a Python harness for Qwen, Inkling and Ministral. Test concurrent requests, disagreement and timeouts before approving a draft.
+12. [Least privilege and safe tool use](21-least-privilege-safe-tools/README.md) — Harden a local agent outside the model with tool allowlists, canonical path confinement, argument schemas, step budgets and JSONL audit logs.
+13. [Local multimodal workflows (images, receipts and PDFs)](22-local-multimodal-workflows/README.md) — Extract selectable text from real single-page PDFs, route scanned pages and photos to local vision, reconcile totals and keep drafts subject to human approval.
+14. [Routines and scheduling](23-routines-and-scheduling/README.md) — Schedule a persistent local weekly briefing with an OS-held lock, timezone-aware periods, create-only drafts and auditable run logs.
+15. [Empirical red-teaming and adversarial testing](24-empirical-red-teaming/README.md) — Measure simulated attack outcomes, harmful proposal blocks and exact trusted-task success independently, including inconclusive failures.
 16. [Your own AI stack in one evening: n8n, Ollama, Qdrant, PostgreSQL](25-self-hosted-ai-stack/README.md) — Build a local automation stack with Docker, run an Ollama chat workflow, and retrieve evidence from your own documents using Qdrant and PostgreSQL.
 17. [Pentest your own app with an AI agent: evidence before release](26-ai-assisted-pentesting/README.md) — Use Shannon-style evidence-led application security testing, written scope and a local regression lab to verify fixes without exposing real systems.
 18. [Capstone: build a local personal admin assistant](12-local-personal-admin-capstone/README.md) — Combine scoped memory, real MCP tools, a verified weekly briefing and optional local-model drafts in one application.
@@ -64,15 +64,7 @@ Start with small local models appropriate to the task and device. Compare by mea
 The Under the Hood track starts without any pretrained model.
 
 
+
 ## Publishing a new lesson
 
-Add the guide README and code to its permanent guide directory. Update catalogue.json with the new path, scoped lesson position, requirements, recommended prerequisites, and neighbouring lessons. Update the path's guide_ids and lesson counts; never reuse or rename published IDs. Mark a topic published only when its guide exists.
-
-From this repository, render the machine-readable versions and navigation into the site's public directory (after writing the new guide page):
-
-```bash
-python3 guides/build_site_text.py /path/to/site/public
-python3 guides/build_site_navigation.py /path/to/site/public
-```
-
-The navigation generator updates the handbook catalogue, all published guide headers and Previous/Next links, and shared catalogue assets. It preserves article prose and interactive widgets. Keep the homepage path entries, Courses page and sitemap aligned with published paths.
+Read [the publication criteria](../GUIDES_CRITERIA.md). Update the public guide, assets and tests, path catalogue, validation level, source revision and neighbour navigation. Mirror Markdown and catalogue in the website repository, rebuild the text index and full text, HTML and sitemap, and run the publication checks. Never reuse a published ID. Older render scripts are not the release gate; verify the current website checks before deploying.

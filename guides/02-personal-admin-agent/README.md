@@ -1,5 +1,17 @@
 # Digital Veil — Guide 02: Build your own personal admin agent
 
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+
+Canonical guide: https://digitalveil.co.uk/guides/02-personal-admin-agent/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/02-personal-admin-agent
+
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 2 of 19 · Permanent guide ID 02.
+
+Requirements: Python 3.10+; Ollama and a local model for the AI-assisted version.
+
+Recommended preparation: [What an agent actually is](https://digitalveil.co.uk/guides/06-what-an-agent-is/).
+
+Previous lesson: [What an agent actually is](https://digitalveil.co.uk/guides/06-what-an-agent-is/) · Next lesson: [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/)
+
 Sunday evening. You have a bill to pay, a dentist's message to answer and a dozen other notices sitting unread. Instead of paying for another AI subscription, build a tiny assistant that prepares your weekly admin briefing on your own computer.
 
 **Hand off a job, not just a prompt.** Give the assistant a job description, examples, rules and measurable checks. Make the program incapable of sending, paying or deleting anything without a separate, explicitly designed action layer.
@@ -19,7 +31,7 @@ Before writing code, ask a local model to interview you:
 
 > I want to delegate my weekly personal admin review. Ask me one question at a time, up to ten. Find out what I need done, what the assistant can read, what counts as a deadline, when it should work, how to handle uncertainty, what it must ask me first, and how I will check the result. Then draft a short job description.
 
-Review the answers yourself. Save the agreed job as [AGENT.md](AGENT.md). In our example, the job is to read saved notices, identify outstanding actions, surface explicitly stated deadlines, and draft replies for review. The agent is not authorised to send, pay, delete or change appointments.
+Review the answers yourself. Save the agreed job as [AGENT.md](https://github.com/alexanderkustov/guides/blob/master/guides/02-personal-admin-agent/AGENT.md). In our example, the job is to read saved notices, identify outstanding actions, surface explicitly stated deadlines, and draft replies for review. The agent is not authorised to send, pay, delete or change appointments.
 
 This file is a reusable instruction document, not an executable agent. [AGENTS.md](https://agents.md/) is a related convention for coding agents; here we explicitly load our own AGENT.md in Python.
 
@@ -30,13 +42,13 @@ Install [Ollama](https://docs.ollama.com/quickstart). Enable [local-only mode](h
 Clone the example. It uses the Python standard library, so there's no package installation:
 
 ```bash
-git clone https://github.com/alexanderkustov/digitalveil.co.uk.git
-cd digitalveil.co.uk/guides/02-personal-admin-agent
+git clone https://github.com/alexanderkustov/guides.git
+cd guides/guides/02-personal-admin-agent
 ollama pull qwen2.5:7b
 python agent.py --as-of 2027-01-03
 ```
 
-Use Python 3.10 or newer (use python3 instead of python where needed). The example starts with the smaller Qwen model because it fits more ordinary computers. If you already run [Inkling 2 Mini](https://ollama.com/library/inkling-2-mini) locally, pull it and use `python agent.py --model inkling-2-mini --as-of 2027-01-03` instead. [Guide 01](../01-model-routing/README.md) explains the hardware requirements and model routing. Choose the model with evidence, not brand loyalty.
+Use Python 3.10 or newer (use python3 instead of python where needed). The example starts with the smaller Qwen model because it fits more ordinary computers. If you already run [Inkling 2 Mini](https://ollama.com/library/inkling-2-mini) locally, pull it and use `python agent.py --model inkling-2-mini --as-of 2027-01-03` instead. [Guide 01](https://digitalveil.co.uk/guides/01-model-routing/) explains the hardware requirements and model routing. Choose the model with evidence, not brand loyalty.
 
 Copy one notice per UTF-8 .txt file into a private local folder outside the repository; the example accepts up to 20 small text files, not PDFs or a live inbox. Run:
 
@@ -48,7 +60,7 @@ The program prints a briefing. It reads only regular text files in the chosen fo
 
 ## 3. Give it rules, tools and boundaries
 
-The [Python example](agent.py) loads AGENT.md and [RULES.md](RULES.md), then passes each notice to the model as untrusted data. It validates a fixed JSON structure, checks that a quote verbatim exists in the document, and rejects any deadline that is not a valid ISO date in that quote.
+The [Python example](https://github.com/alexanderkustov/guides/blob/master/guides/02-personal-admin-agent/agent.py) loads AGENT.md and [RULES.md](https://github.com/alexanderkustov/guides/blob/master/guides/02-personal-admin-agent/RULES.md), then passes each notice to the model as untrusted data. It validates a fixed JSON structure, checks that a quote verbatim exists in the document, and rejects any deadline that is not a valid ISO date in that quote.
 
 If validation fails, the program allows one repair attempt. If it still fails, that notice goes to human review. Ordinary Python sorts valid dates, highlights overdue and upcoming actions, and prints the result. There is no model-controlled action or mail client.
 
@@ -63,7 +75,7 @@ Keep credentials out of prompts and public Git repositories. Prefer a secrets ma
 
 ## 4. Treat mistakes as test cases
 
-Start with two good examples and one bad one. Our [synthetic examples](examples/) include a bill with a date, a reply deadline, a completed return, an unclear deadline and a suspicious instruction. Labels specify the expected status, deadline and whether a draft is needed.
+Start with two good examples and one bad one. Our [synthetic examples](https://github.com/alexanderkustov/guides/blob/master/guides/02-personal-admin-agent/examples/) include a bill with a date, a reply deadline, a completed return, an unclear deadline and a suspicious instruction. Labels specify the expected status, deadline and whether a draft is needed.
 
 ```bash
 python -m unittest -v test_agent
@@ -78,13 +90,13 @@ When the agent mistakes a dental appointment date for the reply deadline, add th
 
 ## 5. Own the system
 
-The example is deliberately small: a local model, ordinary Python, versioned instructions, a few source fixtures and tests. You can replace the model without rewriting the job. Use Git to review changes to rules and examples, and keep personal context in private storage. The new example is [MIT-licensed](LICENSE); model weights have their own licences.
+The example is deliberately small: a local model, ordinary Python, versioned instructions, a few source fixtures and tests. You can replace the model without rewriting the job. Use Git to review changes to rules and examples, and keep personal context in private storage. The new example is [MIT-licensed](https://github.com/alexanderkustov/guides/blob/master/guides/02-personal-admin-agent/LICENSE); model weights have their own licences.
 
 Once your simple assistant works reliably, add explicit tool interfaces, persistent state, scheduling and approval flows. LangGraph, CrewAI and other frameworks can help at that point; they are not prerequisites for starting.
 
 The interview-first job handoff in this guide is inspired by Greg Isenberg and Ruben Hassid's advice on delegating AI work. The local implementation and synthetic tests are built for this handbook. Define the job, give examples, check the results, record corrections, and keep the human in control. A bigger model is not a substitute for good engineering.
 
-**Next:** [Set up a local agent workspace](../07-local-agent-workspace/README.md). Establish clear read/write boundaries first; later we will benchmark quality, latency and cost before adding autonomy.
+**Next:** [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/). Establish clear read/write boundaries first; later we will benchmark quality, latency and cost before adding autonomy.
 
 ### References
 
