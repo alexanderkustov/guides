@@ -4,7 +4,7 @@ Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital 
 
 Canonical guide: https://digitalveil.co.uk/guides/17-foundational-ai-papers/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/17-foundational-ai-papers
 
-Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 1 of 3 · Permanent guide ID 17.
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 1 of 4 · Permanent guide ID 17.
 
 Requirements: No code. Optional guided reading, not a prerequisite for the practical language-model lab. Suggested reading time 150–190 minutes, plus the Chinchilla follow-up.
 

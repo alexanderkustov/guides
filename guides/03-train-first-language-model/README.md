@@ -1,10 +1,10 @@
 # Digital Veil — Guide 03: Train your first language model from scratch
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · 2026-12-31.4.
 
 Canonical guide: https://digitalveil.co.uk/guides/03-train-first-language-model/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/03-train-first-language-model
 
-Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 2 of 3 · Permanent guide ID 03.
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 2 of 4 · Permanent guide ID 03.
 
 Requirements: Python 3.10+; no packages, pretrained model or GPU.
 
