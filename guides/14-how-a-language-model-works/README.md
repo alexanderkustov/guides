@@ -1,6 +1,6 @@
 # Digital Veil — Guide 14: Inside your first language model: from counts to text
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · 2026-12-31.4.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.4.
 
 Canonical guide: https://digitalveil.co.uk/guides/14-how-a-language-model-works/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/14-how-a-language-model-works
 
