@@ -1,6 +1,6 @@
 # Digital Veil — Guide 03: Train your first language model from scratch
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · 2026-12-31.4.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.5.
 
 Canonical guide: https://digitalveil.co.uk/guides/03-train-first-language-model/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/03-train-first-language-model
 
