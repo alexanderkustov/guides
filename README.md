@@ -1,34 +1,46 @@
-# We are DIGITAL VEIL
-We research, validate, design and build digital products for some of the world’s most successful brands.
+# Digital Veil — The AI Engineering Handbook
 
-## The AI Engineering Handbook
+Practical, local-first guides for using, building, evaluating and training AI systems. [Live academy](https://digitalveil.co.uk/guides/) · [Curriculum](guides/CURRICULUM.md) · [Machine-readable catalogue](guides/catalogue.json)
 
-Practical, local-first guides for using, building, evaluating and training AI systems. Explore the [live academy](https://digitalveil.co.uk/guides/), [four-track curriculum](guides/CURRICULUM.md), and [machine-readable catalogue](guides/catalogue.json).
+## Path 1: AI foundations
 
-1. [Turn messy notes into to-do lists with local AI](guides/01-model-routing/README.md) — a local personal to-do assistant with Qwen and Inkling 2 Mini.
+Understand why LLMs matter, run a model on your own hardware, and learn to ask for checkable results.
 
-2. [Build your own personal admin agent](guides/02-personal-admin-agent/README.md) — a local weekly briefing with source evidence, draft replies and versioned rules.
+1. [Why LLMs changed the product, not just the model](guides/13-ai-as-a-product/README.md) — Understand what changed from traditional ML to language models, and turn a local AI demo into a useful, measurable product.
+2. [Your First Local Model](guides/05-first-local-model/README.md) — Install Ollama, choose a model for your hardware, run it locally and compare quality and latency with a small labelled probe.
+3. [The Prompting Playbook](guides/04-prompting-playbook/README.md) — Make useful prompts with clear goals, facts, constraints and checkable answers, using a fictional travel decision.
+4. [A practical productivity stack](https://digitalveil.co.uk/guides/20-practical-productivity-stack/) — Build a calm, local-first daily workflow with plain-text files, reusable prompts and clear rules for when not to use AI.
 
-3. [Train your first language model from scratch](guides/03-train-first-language-model/README.md) — train and evaluate a tiny character bigram model on a CPU, with no dependencies.
+## Path 2: Build useful local AI
 
-4. [The Prompting Playbook](guides/04-prompting-playbook/README.md) — a no-code, model-agnostic introduction with copyable prompts and checked practice cases.
+Build a local assistant from first principles, then add tools, memory, measurable reliability and cost optimisation.
 
-5. [Your First Local Model](guides/05-first-local-model/README.md) — install Ollama, choose a suitable local model and compare three labelled smoke tests.
+1. [What an agent actually is](guides/06-what-an-agent-is/README.md) — Build a tiny dinner-planning agent that checks your pantry, adapts to tool observations and stays within a budget.
+2. [Build your own personal admin agent](guides/02-personal-admin-agent/README.md) — Prepare a weekly briefing from bills, appointments and notices, with versioned instructions, tests and draft replies.
+3. [Set up a local agent workspace](guides/07-local-agent-workspace/README.md) — Turn meeting notes into reviewable tasks with a bounded local workspace, source evidence and create-only drafts.
+4. [Build your first MCP connector](guides/09-first-mcp-connector/README.md) — Connect a read-only household receipt catalogue to an MCP client and a local tool-capable language model.
+5. [Context engineering and memory](guides/10-context-engineering-memory/README.md) — Give a local AI only the current, relevant memory it needs, with explicit revisions, provenance and a context budget.
+6. [Build an AI that reasons](guides/08-build-ai-that-reasons/README.md) — Build a small symbolic reasoner, verify its decisions and give a local language model feedback to improve its answers.
+7. [Evaluate your local AI agent](guides/11-evaluate-local-agents/README.md) — Benchmark local models on six labelled tool-use tasks, measuring correctness, invalid calls, latency and failures.
+8. [Turn messy notes into to-do lists with local AI](guides/01-model-routing/README.md) — Build a small personal to-do assistant with Qwen and Inkling 2 Mini.
+9. [No single-vendor lock-in: build a tested local AI fallback](guides/16-no-vendor-lock-in/README.md) — Keep prompts, context and checks in files you own; swap model APIs and rehearse a local fallback with a reproducible meeting-notes task.
+10. [Rent a cloud GPU without giving up control of your AI](guides/18-cloud-gpu-inference/README.md) — Run a large open-weight model on AWS or Runpod, connect through a private tunnel, and compare UK rental and subscription costs with a tested calculator.
+11. [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/) — Compare popular AI harnesses, then build a Python harness for Qwen, Inkling and Ministral. Test concurrent requests, disagreement and timeouts before approving a draft.
+12. [Least privilege and safe tool use](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/) — Harden a local agent outside the model with tool allowlists, canonical path confinement, argument schemas, step budgets and JSONL audit logs.
+13. [Local multimodal workflows (images, receipts and PDFs)](https://digitalveil.co.uk/guides/22-local-multimodal-workflows/) — Route digital PDFs to deterministic parsers, call local vision models only for images and scans, and verify totals with exact Decimal arithmetic before human review.
+14. [Routines and scheduling](https://digitalveil.co.uk/guides/23-routines-and-scheduling/) — Schedule a local weekly briefing safely with atomic lockfiles, per-week idempotency, quiet hours, graceful model fallback and JSONL run logs.
+15. [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/) — Attack your own local assistant with a reproducible suite of prompt-injection, path-traversal, memory-poisoning, exfiltration and benign control cases.
+16. [Your own AI stack in one evening: n8n, Ollama, Qdrant, PostgreSQL](guides/25-self-hosted-ai-stack/README.md) — Build a local automation stack with Docker, run an Ollama chat workflow, and retrieve evidence from your own documents using Qdrant and PostgreSQL.
+17. [Capstone: build a local personal admin assistant](guides/12-local-personal-admin-capstone/README.md) — Combine scoped memory, real MCP tools, a verified weekly briefing and optional local-model drafts in one application.
+18. [Practise forward-deployed engineering with a fictional customer](guides/15-forward-deployed-engineering/README.md) — Discover the real business problem before building, test a minimal local solution, explain it to staff and write an evidence-based handover.
 
-6. [What an agent actually is](guides/06-what-an-agent-is/README.md) — a bounded dinner-planning agent with verified tool observations and a local model option.
+## Path 3: Build an LLM from scratch
 
-7. [Set up a local agent workspace](guides/07-local-agent-workspace/README.md) — turn notes into reviewable tasks with explicit input and output boundaries.
+Explore foundational research, train a tiny statistical model, then progress through tokenisation, neural prediction, attention and scaling.
 
-8. [Build an AI that reasons](guides/08-build-ai-that-reasons/README.md) — symbolic search, a deterministic verifier and an optional local LLM repair loop.
+1. [Five foundational AI research papers: a guided reading path from Turing to Transformers](guides/17-foundational-ai-papers/README.md) — An optional academic reading route through Turing, AlexNet, scaling laws, Transformers and backpropagation, with Chinchilla as an essential follow-up.
+2. [Train your first language model from scratch](guides/03-train-first-language-model/README.md) — Predict characters, fit a tiny probability model, save it and evaluate on held-out text. CPU only, no packages.
+3. [Inside your first language model: from counts to text](guides/14-how-a-language-model-works/README.md) — A visual, interactive walkthrough of Guide 03: tokenisation, transition counts, smoothing, cross-entropy, sampling and the path to GPT.
 
-9. [Build your first MCP connector](guides/09-first-mcp-connector/README.md) — a real read-only local MCP service with a model-independent client and optional Ollama tool calls.
 
-10. [Context engineering and memory](guides/10-context-engineering-memory/README.md) — scope, explicit memory revisions, source attribution and a bounded context for local models.
-
-11. [Evaluate your local AI agent](guides/11-evaluate-local-agents/README.md) — real CPU-only benchmarks, labelled tool-use cases, raw model traces and reproduction instructions.
-
-12. [Capstone: build a local personal admin assistant](guides/12-local-personal-admin-capstone/README.md) — scoped memory, an actual local MCP server and client, deterministic planning, review-only drafts and recorded local-model output.
-
-# TODO
-
-- Add 4 work samples/case studies
+[AI for human flourishing](guides/ai-for-human-flourishing/README.md) is our standalone statement of principles. Lessons 19–24 are currently hosted on the live academy; follow their links for code and examples.
