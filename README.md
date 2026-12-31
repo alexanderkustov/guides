@@ -45,3 +45,5 @@ Explore foundational research, train a tiny statistical model, then progress thr
 
 
 [AI for human flourishing](guides/ai-for-human-flourishing/README.md) is our standalone statement of principles. The public repository contains the lesson Markdown, code and tests; integration limitations are recorded in the catalogue and each lesson.
+
+Automated publication and [security checks](SECURITY-QA.md) run in GitHub Actions. Security reports redact candidate secret values and never upgrade dependencies automatically.

@@ -1,0 +1,10 @@
+# Security review
+
+Independent GitHub Actions scans run on pushes, pull requests, weekly and on manual dispatch. They have read-only repository permissions and pinned action refs. No scan uploads raw reports, probes deployed systems, upgrades dependencies, writes repository content or requires paid credentials.
+
+- Secret QA scans full Git history and the current checkout, including one archive layer (Gitleaks). Candidate secrets fail the job. Only rule, path, line and commit are reported; raw scanner output and temporary JSON stay local and are deleted. Investigate before treating a hit as a real credential. For an independently verified synthetic fixture, use an exact reviewed Gitleaks fingerprint in `.gitleaksignore`; never exempt the handbook or whole fixture folders. Rotate a real exposed secret immediately; removing a file alone doesn't remove Git history.
+- Website npm QA audits every tracked package-lock twice: all dependencies and runtime-only. Existing npm advisory debt is report-only (explicit warnings); service errors or invalid/incomplete results fail inconclusively. Run `python scripts/security_review.py npm --strict` locally to gate high/critical npm findings. Audit counts include indirect/metavulnerabilities; these are known package advisories, not proof of exploitable production code. No `npm audit fix` is run.
+- Guide Python QA refuses URL/editable/unpinned inputs, resolves each distinct pinned requirements set from PyPI in an isolated temporary wheel-only directory, and audits installed metadata using pinned pip-audit. All findings or unresolved dependencies fail. Current direct pins do not lock transitive packages, so this checks newly resolved versions, not an arbitrary existing environment. No source builds or application imports.
+
+An unavailable scanner, corrupt report, timeout or service error is inconclusive, never a clean result. Review warnings and decide dependency upgrades separately. Security review supplements, but does not replace, publication checks, human code review, authorization, tested patches, or dependency lockfile integrity. 
+
