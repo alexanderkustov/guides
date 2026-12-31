@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: pip
+    directories:
+      - /guides/09-first-mcp-connector
+      - /guides/12-local-personal-admin-capstone
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 1
+    groups:
+      mcp-consistent:
+        patterns: ['mcp']
+        group-by: dependency-name

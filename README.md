@@ -49,3 +49,10 @@ Explore foundational research, train a tiny statistical model, then progress thr
 Automated publication and [security checks](SECURITY-QA.md) run in GitHub Actions. Security reports redact candidate secret values and never upgrade dependencies automatically.
 
 [Book edition](https://digitalveil.co.uk/book/) is generated from this same source. Run `node scripts/build_book.mjs --public-source` with Node 24 to create a local searchable book in `book-dist/`; the builder verifies the pinned mdBook release. Run `python scripts/check_british_english.py` for a prose report, or `--strict` for CI. Code, links, quotations and technical terms are deliberately excluded where appropriate.
+
+
+[Accessibility statement](https://digitalveil.co.uk/accessibility/) describes our voluntary WCAG 2.2 AA target and feedback route.
+
+## Workflow maintenance
+
+The independent Workflow policy check enforces explicit read-only defaults, narrowly reviewed job-level write permissions and immutable remote action references. Dependabot proposes grouped, bounded weekly updates; review the diffs and full CI results before merging. No automatic merging or issue closure. CodeQL runs only in the public source repository. These checks do not by themselves configure branch protection or prevent the independent production host from deploying.

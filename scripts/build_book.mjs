@@ -59,7 +59,7 @@ export function prepareBook(source, work) {
   const src = join(work,'src');
   mkdirSync(src,{recursive:true});
   write(join(work,'book.toml'), `[book]\ntitle = "Digital Veil · The AI Engineering Handbook"\nauthors = ["Digital Veil"]\nlanguage = "en"\nsrc = "src"\n\n[output.html]\ndefault-theme = "light"\npreferred-dark-theme = "navy"\nsite-url = "/book/"\ngit-repository-url = "https://github.com/alexanderkustov/guides"\nadditional-css = ["book.css"]\n`);
-  write(join(work,'book.css'),`.light { --bg: #fffcf5; --fg: #262320; --sidebar-bg: #f5efe4; --sidebar-fg: #262320; --links: #715020; }\n:root { --content-max-width: 880px; --sidebar-width: 320px; }\n.content main img { max-width: 100%; height: auto; }\n`);
+  write(join(work,'book.css'),`.light { --bg: #fffcf5; --fg: #262320; --sidebar-bg: #f5efe4; --sidebar-fg: #262320; --links: #715020; }\n:root { --content-max-width: 760px; --sidebar-width: 320px; }\n .content main { font-size: 1.9rem; line-height: 1.7; overflow-wrap: anywhere; }\n.content main pre { font-size: 1.6rem; line-height: 1.6; overflow-x: auto; }\n.content main img { max-width: 100%; height: auto; }\n.content main :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }\n.book-accessibility-link { margin-top: 3rem; border-top: 1px solid var(--sidebar-fg); padding-top: 1rem; }\n`);
   const intro = '# The AI Engineering Handbook\n\n'+
     'Learn AI without subscription dependency or vendor lock-in. A practical, searchable book of '+guides.length+' free lessons, generated from the same Markdown as the original tutorials.\n\n'+
     '**Edition '+cat.version+'** · [Original tutorials]('+ORIGIN+'/guides/) · [Open source repository](https://github.com/alexanderkustov/guides)\n\n'+
@@ -118,7 +118,7 @@ export function annotateBook(output, meta) {
     const canonical=canonicals.get(name)||ORIGIN+'/book/';
     const noindex=canonicals.has(name)||name==='print.html'||name==='404.html';
     if(!html.includes('</head>'))throw new Error('Book HTML missing head '+name);
-    write(p,html.replace('</head>',`<link rel="canonical" href="${canonical}">\n${noindex?'<meta name="robots" content="noindex,follow">\n':''}</head>`));
+    write(p,html.replace('</main>','<p class="book-accessibility-link"><a href="https://digitalveil.co.uk/accessibility/">Accessibility and feedback</a></p></main>').replace('</head>',`<link rel="canonical" href="${canonical}">\n${noindex?'<meta name="robots" content="noindex,follow">\n':''}</head>`));
   }
   write(join(output,'book-version.json'),JSON.stringify({...meta,builder:'mdBook '+VERSION},null,2)+'\n');
 }
