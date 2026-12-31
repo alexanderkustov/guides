@@ -4,13 +4,13 @@ Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital 
 
 Canonical guide: https://digitalveil.co.uk/guides/25-self-hosted-ai-stack/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/25-self-hosted-ai-stack
 
-Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 16 of 18 · Permanent guide ID 25.
+Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 16 of 19 · Permanent guide ID 25.
 
 Requirements: Docker with Compose v2.24+, Python 3.9+, Git and enough memory/disk for a local model. No paid AI API required; initial downloads need internet.
 
 Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), [Least privilege and safe tool use](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/), [Local multimodal workflows (images, receipts and PDFs)](https://digitalveil.co.uk/guides/22-local-multimodal-workflows/), [Routines and scheduling](https://digitalveil.co.uk/guides/23-routines-and-scheduling/), [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/).
 
-Previous lesson: [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/) · Next lesson: [Capstone: build a local personal admin assistant](https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/)
+Previous lesson: [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/) · Next lesson: [Pentest your own app with an AI agent: evidence before release](https://digitalveil.co.uk/guides/26-ai-assisted-pentesting/)
 
 Most people meet AI automation inside someone else's cloud: workflows in their editor, data in their database, models behind their API. That is fine for a demo. It is a poor foundation for something you intend to keep.
 
@@ -116,7 +116,7 @@ Export the workflow JSON, inspect it for credential names, pinned data, private 
 
 Six offline unit tests passed, and the generated YAML was parsed against the pinned upstream Compose file to confirm loopback ports for all profiles, local-only Ollama and the read-only shared mount. These tests check the configuration changes and refuse overwriting existing files; they do not validate the full Docker stack or measure local-model answers. The upstream guide and Compose revision were reviewed on 31 December 2026; Docker execution was not available for this publication.
 
-**Next:** Continue to [Capstone: build a local personal admin assistant](https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/) to build the same kind of system using transparent code, MCP and a verifier instead of relying on the visual editor.
+**Next:** Continue to [Pentest your own app with an AI agent: evidence before release](https://digitalveil.co.uk/guides/26-ai-assisted-pentesting/) to practise evidence-led security testing and verify an access-control fix before release.
 
 ### References and licences
 

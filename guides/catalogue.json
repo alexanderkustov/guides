@@ -598,7 +598,7 @@
       "published": "2026-12-31",
       "updated": "2026-12-31",
       "version": "2026-12-31.1",
-      "published_commit": null,
+      "published_commit": "7b29ed4c666ed8038a3597f4bf727063ecca449d",
       "url": "https://digitalveil.co.uk/guides/26-ai-assisted-pentesting/",
       "markdown_url": "https://digitalveil.co.uk/guides/26-ai-assisted-pentesting.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/26-ai-assisted-pentesting",
