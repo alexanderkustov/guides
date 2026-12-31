@@ -36,7 +36,6 @@
       "title": "Build an LLM from scratch",
       "summary": "Explore foundational research, train a tiny statistical model, then progress through tokenisation, neural prediction, attention and scaling.",
       "planned": [
-        "Build a subword tokenizer",
         "Train a neural next-token predictor",
         "Implement attention from scratch",
         "Build a miniature GPT-style Transformer",
@@ -47,8 +46,8 @@
         "Train a reasoning model with a verifier and rewards"
       ],
       "next_topics": [
-        "Build a subword tokenizer",
-        "Train a neural next-token predictor"
+        "Train a neural next-token predictor",
+        "Implement attention from scratch"
       ],
       "status": "published"
     },
@@ -775,14 +774,14 @@
       "published": "2026-12-30",
       "updated": "2026-12-30",
       "version": "2026-12-30.3",
-      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
+      "published_commit": "706bf0a26e9a6a99c10f8c7fe1f8ec873caaba96",
       "url": "https://digitalveil.co.uk/guides/17-foundational-ai-papers/",
       "markdown_url": "https://digitalveil.co.uk/guides/17-foundational-ai-papers.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/17-foundational-ai-papers",
       "recommended_prerequisite_guide_ids": [],
       "requirements": "No code. Optional guided reading, not a prerequisite for the practical language-model lab. Suggested reading time 150–190 minutes, plus the Chinchilla follow-up.",
       "lesson_number": 1,
-      "lesson_count": 3,
+      "lesson_count": 4,
       "previous_guide_id": null,
       "next_guide_id": "03",
       "validation": {
@@ -801,13 +800,13 @@
       "status": "published",
       "published": "2026-12-29",
       "updated": "2026-12-31",
-      "version": "2026-12-31.3",
-      "published_commit": "0b0aba6984936b2e877bc556265e08e88f4914f6",
+      "version": "2026-12-31.5",
+      "published_commit": "706bf0a26e9a6a99c10f8c7fe1f8ec873caaba96",
       "url": "https://digitalveil.co.uk/guides/03-train-first-language-model/",
       "markdown_url": "https://digitalveil.co.uk/guides/03-train-first-language-model.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/03-train-first-language-model",
       "lesson_number": 2,
-      "lesson_count": 3,
+      "lesson_count": 4,
       "previous_guide_id": "17",
       "next_guide_id": "14",
       "recommended_prerequisite_guide_ids": [],
@@ -828,15 +827,15 @@
       "status": "published",
       "published": "2026-12-29",
       "updated": "2026-12-31",
-      "version": "2026-12-31.3",
-      "published_commit": "0b0aba6984936b2e877bc556265e08e88f4914f6",
+      "version": "2026-12-31.4",
+      "published_commit": "706bf0a26e9a6a99c10f8c7fe1f8ec873caaba96",
       "url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works/",
       "markdown_url": "https://digitalveil.co.uk/guides/14-how-a-language-model-works.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/14-how-a-language-model-works",
       "lesson_number": 3,
-      "lesson_count": 3,
+      "lesson_count": 4,
       "previous_guide_id": "03",
-      "next_guide_id": null,
+      "next_guide_id": "27",
       "recommended_prerequisite_guide_ids": [
         "03"
       ],
@@ -844,6 +843,35 @@
       "validation": {
         "level": "offline tests",
         "limitations": "Maths/browser sample verified; not a real Transformer."
+      }
+    },
+    {
+      "id": "27",
+      "slug": "27-subword-tokeniser",
+      "track": "under-the-hood",
+      "format": "lab",
+      "title": "Build a subword tokeniser",
+      "summary": "Learn byte-pair encoding on fictional repair café notes, trace the first merge by hand and measure token counts on unseen text.",
+      "tools": "Python · CPU only",
+      "status": "published",
+      "published": "2026-12-31",
+      "updated": "2026-12-31",
+      "version": "2026-12-31.1",
+      "published_commit": "706bf0a26e9a6a99c10f8c7fe1f8ec873caaba96",
+      "url": "https://digitalveil.co.uk/guides/27-subword-tokeniser/",
+      "markdown_url": "https://digitalveil.co.uk/guides/27-subword-tokeniser.md",
+      "source": "https://github.com/alexanderkustov/guides/tree/master/guides/27-subword-tokeniser",
+      "lesson_number": 4,
+      "lesson_count": 4,
+      "previous_guide_id": "14",
+      "next_guide_id": null,
+      "recommended_prerequisite_guide_ids": [
+        "14"
+      ],
+      "requirements": "Python 3.8+ and a terminal. The offline lab uses the standard library and runs on a laptop CPU.",
+      "validation": {
+        "level": "offline tests",
+        "limitations": "Exact merge order, saved token IDs and byte round trips checked on fictional notes. No language model trained."
       }
     }
   ],
@@ -898,12 +926,13 @@
       "guide_ids": [
         "17",
         "03",
-        "14"
+        "14",
+        "27"
       ]
     }
   ],
   "updated": "2026-12-31",
-  "version": "2026-12-31.10",
+  "version": "2026-12-31.11",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",
