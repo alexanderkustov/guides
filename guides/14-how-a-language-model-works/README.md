@@ -1,10 +1,10 @@
 # Digital Veil — Guide 14: Inside your first language model: from counts to text
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.4.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/14-how-a-language-model-works/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/14-how-a-language-model-works
 
-Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 3 of 4 · Permanent guide ID 14.
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 3 of 5 · Permanent guide ID 14.
 
 Requirements: Read Train your first language model from scratch (Guide 03) first. Browser exercises need no installation; Python is optional.
 
@@ -12,11 +12,21 @@ Recommended preparation: [Train your first language model from scratch](https://
 
 Previous lesson: [Train your first language model from scratch](https://digitalveil.co.uk/guides/03-train-first-language-model/)
 
+## Short answer
+
+This interactive walkthrough opens up the tiny character language model from Guide 03 using just six training characters (`banana`), tracing **tokenisation, bigram transition counts, Laplace smoothing, cross-entropy loss and temperature sampling** step by step in your browser (£0, no installation required; Python optional). **What it is not:** this is a transparent mathematical walkthrough of a character bigram model, not a Transformer or modern LLM.
+
+## Evidence
+
+- Primary references: [Jurafsky & Martin, Speech and Language Processing — N-gram Language Models](https://web.stanford.edu/~jurafsky/slp3/) and [Attention Is All You Need (Vaswani et al., 2017)](https://arxiv.org/abs/1706.03762), reviewed 31 December 2026.
+- Tested here: automated verification of the exact `banana` transition counts, smoothed probabilities, cross-entropy maths and interactive browser sample. Not tested: not a real Transformer.
+
+
 You have trained a tiny character model in [Guide 03](https://digitalveil.co.uk/guides/03-train-first-language-model/). Now open the model up. We will follow the same Python functions with just six training characters: `banana`.
 
 The whole journey is: training text → tokens → transition counts → probabilities → held-out evaluation → generated text. The trained state is saved as JSON. There are no embeddings, attention layers, neural weights or gradient descent. This is a statistical bigram model, not a large language model, but its prediction objective is a useful starting point.
 
-## 1. Tokenisation — turn text into symbols
+## 1. How does a language model turn text into probabilities? (Tokenisation)
 
 The function `tokens(text, vocab)` maps every known character to itself and everything else to one special unknown token, `<UNK>`.
 

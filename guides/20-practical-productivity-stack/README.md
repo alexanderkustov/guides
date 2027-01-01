@@ -1,6 +1,6 @@
 # Digital Veil — Guide 20: A practical productivity stack
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/20-practical-productivity-stack/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/20-practical-productivity-stack
 
@@ -11,6 +11,16 @@ Requirements: No code. A plain-text folder on your computer; Ollama and a local 
 Recommended preparation: [The Prompting Playbook](https://digitalveil.co.uk/guides/04-prompting-playbook/).
 
 Previous lesson: [The Prompting Playbook](https://digitalveil.co.uk/guides/04-prompting-playbook/)
+
+## Short answer
+
+A practical local-first AI productivity stack needs only **four plain layers**: a local plain-text folder of notes, reusable prompt files, a local model runtime (Ollama in local-only mode) and explicit rules for when **not** to use AI. This no-code lesson takes about 20–30 minutes (£0 subscription; optional local model run) and walks through a concrete weekly inbox review. Main limit: it uses a fictional weekly inbox and checklist rather than a measured live productivity trial.
+
+## Evidence
+
+- Primary references: [Ollama quickstart](https://docs.ollama.com/quickstart) and [Ollama local-only mode FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features), reviewed 31 December 2026.
+- Tested here: worked weekly review workflow on a fictional inbox and checklist. Not tested: no live user productivity trial or time-saved claim.
+
 
 Most people try a language model once, get a decent answer, and then either forget to use it again or collect five overlapping subscriptions that create more admin than they remove.
 
@@ -29,7 +39,7 @@ You do not need a specialist workspace app or a paid AI subscription to get cons
 
 Download the starter layout in [stack-checklist.md](https://digitalveil.co.uk/guides/20-practical-productivity-stack/stack-checklist.md) (MIT licence). Keep your real notes in a private local folder—never commit personal bills, addresses or client messages to a public repository.
 
-## 2. Decide where not to use AI
+## 2. When should you not use AI in a daily workflow?
 
 The quickest way to ruin a personal workflow is to route every task through a model. Use this three-way filter before you paste anything into a chat:
 

@@ -1,6 +1,6 @@
 # Digital Veil — Guide 15: Practise forward-deployed engineering with a fictional customer
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/15-forward-deployed-engineering/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/15-forward-deployed-engineering
 
@@ -12,6 +12,16 @@ Recommended preparation: [Why LLMs changed the product, not just the model](http
 
 Previous lesson: [Capstone: build a local personal admin assistant](https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/)
 
+## Short answer
+
+**Forward-deployed engineering (FDE)** starts with observing real user workflows and defining a measurable outcome before writing code — often discovering that a small deterministic fix beats a chatbot. This 30-minute Python 3.10+ exercise (£0; optional local model for role-play) walks through discovery, scoping, a minimal safe fix and an evidence-based handover for a fictional customer. Main limit: uses a fictional customer scenario and automated tests, with no measured real staff or customer outcomes.
+
+## Evidence
+
+- Primary references: [OpenAI London FDE role overview](https://openai.com/careers/forward-deployed-engineer-london-london-uk/), [Palantir architecture overview](https://www.palantir.com/docs/foundry/architecture-center/overview) and [Model Context Protocol documentation](https://modelcontextprotocol.io/), reviewed 31 December 2026.
+- Tested here: network-free unit tests for the minimal workflow fix on fictional customer records. Not tested: no measured real-world staff or customer outcomes.
+
+
 A customer asks for an AI chatbot. What if the real problem is a spreadsheet that sends staff to the wrong place?
 
 Forward-deployed engineering is a way of working close to the people who use software. [OpenAI's London FDE role](https://openai.com/careers/forward-deployed-engineer-london-london-uk/) describes customer discovery, technical scoping, implementation and production rollout. [Palantir's architecture overview](https://www.palantir.com/docs/foundry/architecture-center/overview) describes engineers working closely with operational problems and feeding what they learn back into products. Those are examples of employers' stated responsibilities, not proof of a universal role definition or labour-market growth.
@@ -20,7 +30,7 @@ The useful skill is not the ability to ship AI in a meeting. It is discovering t
 
 **Time:** plan for 45–60 minutes for a first practice session; implementation time varies. **Requirements:** Python 3.10+, basic terminal skills. A locally installed model is optional for the role-play; there is no paid API or internet requirement to run the fixture. This is a fictional training exercise, not a customer engagement, certification or promise of employment.
 
-## 1. Begin with a customer, not a technology stack
+## 1. What does a forward-deployed AI engineer actually do?
 
 Choose a project that can plausibly solve a real workflow problem. Work in an isolated copy with invented data. Do not connect a customer's production systems, disclose their records to a model, or make changes on their behalf.
 

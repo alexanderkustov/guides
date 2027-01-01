@@ -1,6 +1,6 @@
 # No single-vendor lock-in: build a tested local AI fallback
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-31 · Edition 2026-12-31.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/16-no-vendor-lock-in/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/16-no-vendor-lock-in
 
@@ -12,6 +12,17 @@ Recommended preparation: [Context engineering and memory](https://digitalveil.co
 
 Previous lesson: [Turn messy notes into to-do lists with local AI](https://digitalveil.co.uk/guides/01-model-routing/) · Next lesson: [Rent a cloud GPU without giving up control of your AI](https://digitalveil.co.uk/guides/18-cloud-gpu-inference/)
 
+## Short answer
+
+To test an AI workflow for vendor lock-in, separate your **instructions** (`INSTRUCTIONS.md`), **context** (`CONTEXT.md`), **labelled fixtures and deterministic checks** (`examples/`), and a single replaceable transport function `complete(system, user)` supporting both Ollama `/api/chat` and OpenAI-compatible `/v1/chat/completions`. Allow 30–45 minutes with Python 3.10+ and no third-party packages (£0 to run tests; hardware/electricity apply for local inference). Run the same four meeting-notes fixtures across two models or runtimes and compare exact pass/fail and latency. Main limit: a shared text API does not guarantee identical tool schemas, context limits or reasoning quality across providers.
+
+## Evidence
+
+- Transport boundary supports [Ollama `/api/chat`](https://docs.ollama.com/api/chat) and OpenAI-compatible `/v1/chat/completions`, with local-only server guidance from [Ollama FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features), reviewed 31 December 2026.
+- Four synthetic committee-notes fixtures check explicit agreements, unassigned tasks, empty meetings and prompt-injection refusal using deterministic JSON field comparison.
+- Tested here: network-free unit tests in `test_portability.py` with mock adapters. Not tested: no hosted API request or live cross-provider equivalence claim is made.
+
+
 A subscription price changes. An API goes down. A model you built around disappears. Can you still turn your meeting notes into an accurate action list?
 
 This lesson builds a small, portable AI workflow. You own the instructions, context, examples and acceptance checks. The model is a replaceable component, not the application. Start with two local models or runtimes; a hosted model is an optional comparison, not a prerequisite.
@@ -20,7 +31,7 @@ This lesson builds a small, portable AI workflow. You own the instructions, cont
 
 > AI can draft and suggest. You remain responsible for the contract, verification and real-world consequences. Never mistake a plausible answer for an approved action.
 
-## 1. Own the contract, not the chat history
+## 1. How do you test an AI workflow for vendor lock-in?
 
 Lock-in often accumulates through convenience. A prompt in one chat interface, context stored in a provider's memory, and checks that live only in a human's head make switching much harder. Some services offer exports; even when they do, export is not the same as a tested migration.
 

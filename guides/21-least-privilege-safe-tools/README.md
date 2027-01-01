@@ -1,6 +1,6 @@
 # Digital Veil — Guide 21: Least privilege and safe tool use
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/21-least-privilege-safe-tools
 
@@ -11,6 +11,16 @@ Requirements: Python 3.9+ and a terminal. The offline demo and tests use only th
 Recommended preparation: [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/), [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/).
 
 Previous lesson: [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/) · Next lesson: [Local multimodal workflows (images, receipts and PDFs)](https://digitalveil.co.uk/guides/22-local-multimodal-workflows/)
+
+## Short answer
+
+A system prompt is not a security boundary — **least privilege for AI tools must be enforced in host code outside the model**. This 30-minute Python 3.9+ standard-library lesson (£0; Ollama optional) implements five concrete controls: an explicit tool allowlist, canonical path confinement (`Path.is_relative_to`), strict argument schemas, create-only drafts marked pending human review, and a step budget with a JSONL audit log. Main limit: tested on synthetic files as a policy guard, not an OS sandbox or model safety certification.
+
+## Evidence
+
+- Primary references: [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) and [Ollama local-only FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features), reviewed 31 December 2026.
+- Tested here: network-free unit tests verifying tool allowlists, path-traversal rejection, schema validation, step budgets and JSONL audit logs on synthetic files. Not tested: not an OS sandbox or model safety certification.
+
 
 A polite system prompt is not a security boundary. If your assistant can read a utility bill that contains hidden instructions—or if a small local model hallucinates a file path—the only thing that stops damage is what your **code** refuses to execute.
 
@@ -34,7 +44,7 @@ Four concrete failure modes can happen here even with a well-intentioned local m
 
 None of these should rely on the model "remembering" to behave.
 
-## 2. Five rules enforced outside the model
+## 2. How do you enforce least privilege for AI agent tools?
 
 Download [tool_guard.py](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/tool_guard.py), [test_tool_guard.py](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/test_tool_guard.py), [README.txt](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/README.txt) and [LICENSE.txt](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/LICENSE.txt) (MIT licence) into an empty folder.
 

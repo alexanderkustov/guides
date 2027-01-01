@@ -1,6 +1,6 @@
 # Digital Veil — Guide 13: Why LLMs changed the product, not just the model
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/13-ai-as-a-product/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/13-ai-as-a-product
 
@@ -9,6 +9,16 @@ Learning path: [AI foundations](https://digitalveil.co.uk/guides/#track-ai-fluen
 Requirements: No code. Read first; the optional local-model exercise can wait until Lesson 2.
 
 Next lesson: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/)
+
+## Short answer
+
+Large language models changed software products because one general text interface can draft, classify and structure messy inputs without training a separate bespoke model for every task — but **the model is only one component**. A dependable AI product requires clear user outcomes, deterministic validation, fallback paths and measurement of real task success and review time. This no-code lesson takes about 15 minutes (£0, no subscription). Main limit: it uses illustrative product calculations rather than a customer benchmark.
+
+## Evidence
+
+- Primary references: [Google Cloud Vision API launch](https://cloud.google.com/blog/products/gcp/google-cloud-vision-api-available-to-all), [GPT-3 few-shot learners paper](https://openai.com/index/language-models-are-few-shot-learners/) and [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents), reviewed 29 December 2026.
+- Tested here: worked conceptual and product-framing example. Not tested: illustrative product calculation only; no customer benchmark.
+
 
 Machine learning was commercially useful long before chatbots. The important shift was that language models made intelligence easier to access and reuse. Agents now face a similar challenge: turning a capability into a dependable product.
 
@@ -20,7 +30,7 @@ But it is wrong to say that ML could *only* be sold inside another product. In F
 
 The change is best understood as a reduction in the friction between a capability and a useful first experience, rather than the invention of commercial AI.
 
-## What language models changed
+## What did language models change about software products?
 
 - **Interface:** ordinary language became a general-purpose way to request work, rather than a different form or API for every task.
 - **Generality:** a pretrained model can often handle multiple language tasks using instructions and examples, without retraining for each. The [GPT-3 research](https://openai.com/index/language-models-are-few-shot-learners/) demonstrated this in 2020, alongside important failures. Generality is not universal competence.

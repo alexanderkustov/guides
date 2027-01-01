@@ -1,6 +1,6 @@
 # Capstone: build a local personal admin assistant
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/12-local-personal-admin-capstone/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/12-local-personal-admin-capstone
 
@@ -12,6 +12,16 @@ Recommended preparation: [Build your own personal admin agent](https://digitalve
 
 Previous lesson: [Pentest your own app with an AI agent: evidence before release](https://digitalveil.co.uk/guides/26-ai-assisted-pentesting/) · Next lesson: [Practise forward-deployed engineering with a fictional customer](https://digitalveil.co.uk/guides/15-forward-deployed-engineering/)
 
+## Short answer
+
+This capstone combines **scoped JSON memory, a real local MCP receipt connector, a deterministic weekly briefing and optional local-model draft wording** into one Python 3.11+ personal admin assistant (£0 API cost). Every external fact is retrieved via bounded read-only MCP tools and every outgoing draft requires human review before sending. Main limit: verified with a real local MCP subprocess and one local-model example on fictional household data, not a production inbox.
+
+## Evidence
+
+- Integrates the real local MCP subprocess (`stdio`) from Guide 09, scoped JSON memory from Guide 10 and create-only draft boundaries from Guide 07.
+- Tested here: real local MCP integration tests and one local-model example run on fictional records. Not tested: no live email/calendar integration or multi-user deployment.
+
+
 It's Monday morning. You have an insurance renewal to review, an electrician appointment to confirm, a broken washing machine, and a broadband contract whose end date you need to check.
 
 Instead of opening half a dozen apps, imagine opening one local assistant. It shows what needs your attention this week, pulls the receipt relevant to a task you choose, and drafts a message you can review. It never sends anything, pays a bill or books an appointment.
@@ -20,7 +30,7 @@ This capstone combines the previous lessons into a working application. It is in
 
 **Time:** 30–45 minutes. **Requirements:** Python 3.11+, MCP SDK 2.4.1. Optional Ollama or llama.cpp with an installed local model. No paid API or third-party account.
 
-## 1. How the pieces fit together
+## 1. How do memory, MCP tools and drafts fit together in a local assistant?
 
 ```text
 Approved memory → current scope and review window

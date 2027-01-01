@@ -1,6 +1,6 @@
 # Digital Veil — Guide 25: Your own AI stack in one evening: n8n, Ollama, Qdrant, PostgreSQL
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/25-self-hosted-ai-stack/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/25-self-hosted-ai-stack
 
@@ -12,13 +12,24 @@ Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guid
 
 Previous lesson: [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/) · Next lesson: [Pentest your own app with an AI agent: evidence before release](https://digitalveil.co.uk/guides/26-ai-assisted-pentesting/)
 
+## Short answer
+
+You can self-host a local AI automation stack in one evening using Docker Compose v2.24+, Python 3.9+ and four services: **n8n** (workflow orchestration), **Ollama** (local chat and embedding models), **Qdrant** (vector document retrieval) and **PostgreSQL** (structured state and execution history). There is £0 per-token API cost after initial image and model downloads, though hardware, electricity and maintenance still apply. Allow roughly 16 GB system RAM and 20 GB free disk. Main limit: this is a loopback-bound local lab (`127.0.0.1`), not a hardened public server, and n8n uses a Sustainable Use Licence with commercial restrictions.
+
+## Evidence
+
+- Pinned upstream infrastructure: [n8n self-hosted AI starter kit](https://github.com/n8n-io/self-hosted-ai-starter-kit) at commit `662bd8892476b41d9084417a569cc84013354674` (Apache 2.0 template; n8n itself uses the Sustainable Use Licence), reviewed 31 December 2026.
+- Retrieval wiring follows the [n8n Qdrant Vector Store node documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoreqdrant/) and [Ollama local-only FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features), reviewed 31 December 2026.
+- Tested here: network-free unit tests for `prepare_local.py` (loopback port confinement, fresh `.env` credentials, read-only input mount) and mocked readiness checks in `check_local.py`. Not tested: Docker daemon and end-to-end live inference were unavailable on the review machine.
+
+
 Most people meet AI automation inside someone else's cloud: workflows in their editor, data in their database, models behind their API. That is fine for a demo. It is a poor foundation for something you intend to keep.
 
 This lesson builds a local household document assistant. Ask it when the fictional washing-machine warranty expires, compare its answer with the source, then turn the same workflow into a weekly draft. The [n8n self-hosted AI starter kit](https://github.com/n8n-io/self-hosted-ai-starter-kit) supplies the infrastructure; you supply the rules, documents and checks.
 
 **Ground rule:** Treat AI like a fast, confident intern with no skin in the game. Define the constraints first. Never ship something you cannot debug or verify.
 
-## 1. Four layers, four jobs
+## 1. What does a self-hosted n8n, Ollama, Qdrant and PostgreSQL stack include?
 
 - **n8n**: visual workflow editor and orchestration. Use a fixed chain for extraction and retrieval before allowing an agent to choose tools.
 - **Ollama**: local chat and embedding models; change a model without rewriting your workflow.

@@ -1,6 +1,6 @@
 # Digital Veil — Guide 02: Build your own personal admin agent
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/02-personal-admin-agent/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/02-personal-admin-agent
 
@@ -11,6 +11,17 @@ Requirements: Python 3.10+; Ollama and a local model for the AI-assisted version
 Recommended preparation: [What an agent actually is](https://digitalveil.co.uk/guides/06-what-an-agent-is/).
 
 Previous lesson: [What an agent actually is](https://digitalveil.co.uk/guides/06-what-an-agent-is/) · Next lesson: [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/)
+
+## Short answer
+
+This guide builds a local personal admin assistant in Python 3.10+ (standard library only, no paid subscription) that reads up to 20 plain-text `.txt` notices from a private folder, calls a local Ollama model on `127.0.0.1:11434`, validates verbatim source quotes and ISO dates, and prints a weekly briefing with draft replies for human review. It is deliberately incapable of sending emails, making payments or modifying appointments. Allow about 30 minutes. Main limit: the examples use synthetic notices, the automated tests use mocked model outputs, and a verbatim quote does not prove the model interpreted a deadline correctly.
+
+## Evidence
+
+- Local-only Ollama configuration (`OLLAMA_NO_CLOUD=1` or `disable_ollama_cloud: true`) and loopback chat API — [Ollama FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) and [Ollama chat API](https://docs.ollama.com/api/chat), reviewed 31 December 2026.
+- Versioned instruction file `AGENT.md` follows the spirit of the [AGENTS.md convention](https://agents.md/), loaded explicitly by Python alongside `RULES.md`.
+- Tested here: network-free unit tests in `test_agent.py` covering schema failures, invented quotes, false dates, bounded retries and file limits using mocked outputs. Not tested: no real-model accuracy benchmark.
+
 
 Sunday evening. You have a bill to pay, a dentist's message to answer and a dozen other notices sitting unread. Instead of paying for another AI subscription, build a tiny assistant that prepares your weekly admin briefing on your own computer.
 
@@ -25,7 +36,7 @@ Here's what the sample briefing should look like on Sunday, 3 January 2027:
 
 These are synthetic notices and an illustrative briefing, not measured model output. No messages, payments or bookings are made.
 
-## 1. Interview the assistant into a job
+## 1. How do you define a personal admin agent job safely?
 
 Before writing code, ask a local model to interview you:
 

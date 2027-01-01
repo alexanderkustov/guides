@@ -1,16 +1,27 @@
 # Rent a cloud GPU without giving up control of your AI
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-31 · Edition 2026-12-31.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2027-01-01 · Edition 2027-01-01.4.
 
 Canonical guide: https://digitalveil.co.uk/guides/18-cloud-gpu-inference/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/18-cloud-gpu-inference
 
 Learning path: [Build useful local AI](https://digitalveil.co.uk/guides/#track-local-agent) · Lesson 10 of 19 · Permanent guide ID 18.
 
-Requirements: Python 3.10+ for the offline calculator. Optional paid cloud deployment needs a cloud account, GPU quota and CLI access; skip it if local inference is enough.
+Requirements: Python 3.10+ for the offline calculator and migration rehearsal. Optional paid cloud deployment needs a cloud account, GPU quota and CLI access; skip it if local inference is enough.
 
 Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/), [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/).
 
 Previous lesson: [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/) · Next lesson: [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/)
+
+## Short answer
+
+Renting a cloud GPU is **more expensive than a £20/month AI subscription for daily general use**, based on a price snapshot checked 30 December 2026 (assuming £0.78/USD and 20% UK VAT, including monthly persistent storage). Spend parity with £20/month is **1.07 hours/month** on AWS London `g7e.4xlarge` (96 GB GPU), **2.92 hours/month** on Runpod RTX PRO 6000 (96 GB), and **11.32 hours/month** on Runpod L40S (48 GB). Renting makes sense for occasional heavy open-weight models, custom code or controlled infrastructure over an authenticated SSM or SSH tunnel. Section 9 adds a synthetic, local migration exercise across two worker endpoints. Main limit: this is remote infrastructure (not on-device inference), and no paid GPU was provisioned for this guide.
+
+## Evidence
+
+- AWS London `eu-west-2` on-demand list prices: `g7e.4xlarge` (SKU `BP9YMKDYGV7MRUFD`) $6.94905/h, gp3 storage (SKU `MJ9PYUE89BCM5XDZ`) $0.0928/GB-month — [official AWS London EC2 price list](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261229175456/eu-west-2/index.csv), dated 29 December 2026 (checked 30 December 2026).
+- Runpod list prices: RTX PRO 6000 (96 GB) $2.69/h, L40S (48 GB) $1.09/h, standard network volume $0.09/GB-month — [Runpod pricing](https://www.runpod.io/pricing), checked 30 December 2026; UK iOS App Store subscriptions checked 30 December 2026: ChatGPT Plus £19.99, Claude Pro £20.00.
+- Tested here: seven network-free unit tests verifying `cost.py` arithmetic, storage, running charges and parity calculations against `prices.json`. Not tested: cloud procedure is documentation-based; no paid GPU was provisioned or real inference benchmarked.
+
 
 Your laptop runs small models comfortably, but a larger open-weight model may exceed its memory. You do not have to choose between buying expensive hardware and switching to a proprietary chat service. Rent a GPU for a few hours, run your own model server, and connect the same local workflow through an authenticated tunnel.
 
@@ -171,7 +182,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:11435:127.0.0.1:11434 \
 
 Use your Pod's actual SSH details. The same local API test works. Public SSH is a different security model from SSM; if you cannot enforce an acceptable access policy, choose a private network or the AWS pattern instead. For shared production inference, higher-throughput runtimes such as vLLM can be useful after you understand the single-user boundary.
 
-## 7. UK cost comparison: a subscription is often cheaper
+## 7. Is renting a cloud GPU cheaper than ChatGPT Plus? (UK cost comparison)
 
 **Price snapshot checked 30 December 2026.** All GPU rates below are US-dollar on-demand list prices, before taxes. AWS prices were extracted from the [official London price list dated 29 December 2026](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261229175456/eu-west-2/index.csv): Linux, shared tenancy, no bundled paid software. SKU BP9YMKDYGV7MRUFD is $6.94905/hour; ordinary London gp3 storage SKU MJ9PYUE89BCM5XDZ is $0.0928/GB-month. The less roomy g7e.2xlarge is $5.84531/hour (not used in the table). [AWS public IPv4](https://aws.amazon.com/vpc/pricing/) adds $0.005/hour in this scenario when running. Runpod's [pricing page](https://www.runpod.io/pricing) lists $2.69/hour for the 96 GB RTX PRO 6000, and $1.09/hour for the 48 GB L40S; persistent [standard network volume](https://docs.runpod.io/storage/network-volumes) costs $0.09/GB-month. Check the actual region, capacity and quote before starting.
 
@@ -213,6 +224,109 @@ aws ec2 wait instance-stopped --region eu-west-2 --instance-ids i-REPLACE_ME
 Confirm the instance is stopped. Closing the laptop, shutting the model down or detaching the tunnel does **not** stop instance billing. EBS and retained snapshots or Elastic IPs can still cost money. If you no longer need the environment, back up only the intended artefacts, terminate the disposable instance and remove unneeded retained resources after checking them. In Runpod, terminate the disposable Pod if you want its container to be released; detach, preserve or delete network storage deliberately. Lost capacity on restart is possible. Monitor the bill after shutdown and set a time-bound stop mechanism in any repeated deployment.
 
 The guiding principle is this: **own the model choice, workflow, data boundaries and evaluation; rent compute only when it is the right tool.** This pattern is a complement to local inference, not an argument that all AI should move to the cloud.
+
+## 9. Build an AI service that can survive its cloud provider
+
+Imagine you operate a repair café's AI assistant. It costs £2 an hour to rent the GPU it uses, but it receives a handful of requests each morning. One day there is no capacity in your normal region. Another provider has a suitable GPU. Can you move the assistant without rewriting it, changing its behaviour, or losing your records?
+
+This is the practical appeal of **nomadic compute**. [Xe Iaso's 2025 conference talk](https://xeiaso.net/talks/2025/ai-chatbot-friends/) describes moving parts of a chatbot from home hardware to rented accelerators, keeping an exit strategy and reducing idle costs. The transcript is [available at a fixed source revision](https://github.com/Xe/site/blob/896b5df9e634a4c2cfc0d7a9942fafa60a5b3d7e/lume/src/talks/2025/ai-chatbot-friends.mdx). The reported $5/month chatbot was one particular workload, not a general price estimate or a current quote.
+
+Our follow-up is a **CPU-only migration rehearsal**. You will move a fictional task between two local HTTP workers. They return fixed responses and are not LLMs. The eight tests check the release and cutover rules, not inference quality or cloud provisioning. You need Python 3.10+ and 10–15 minutes; no credentials or paid GPU.
+
+### Own the expensive-to-replace parts
+
+```text
+Your controlled workspace
+  application, prompts, records, tests
+  approved release manifest and model digest
+                  |
+        private authenticated route
+             /           \
+       GPU worker A    GPU worker B
+     approved region   approved region
+     same contract     same contract
+```
+
+Keep the workflow and its original records on infrastructure you control. A rented worker receives only the permitted input, not the entire workspace. Preserve model weights or a reproducible, licence-compliant retrieval recipe in controlled storage, plus their cryptographic digests. Record the tokeniser, model revision, quantisation, chat template, runtime version, configuration and sampling parameters. A model name alone is not a version lock. A valid digest proves byte identity against a trusted manifest; it does not prove safety or output correctness.
+
+A GPU is not automatically interchangeable with another GPU. VRAM must cover weights, runtime buffers and context cache; kernel support, driver and CUDA versions, compute precision, memory bandwidth, batch capacity and latency can change cost and behaviour. Benchmark the target accelerator and runtime on your own cases.
+
+### Rehearse the switch before paying for the second provider
+
+From the public repository:
+
+```bash
+git clone https://github.com/alexanderkustov/guides.git
+cd guides/guides/18-cloud-gpu-inference
+python3 -m unittest -v test_nomadic
+python3 nomadic.py
+python3 nomadic.py --candidate good --approve
+python3 nomadic.py --candidate wrong-digest --approve
+python3 nomadic.py --candidate drift --approve
+python3 nomadic.py --candidate unavailable --approve
+```
+
+The [migration rehearsal](https://github.com/alexanderkustov/guides/blob/master/guides/18-cloud-gpu-inference/nomadic.py) creates two disposable loopback-only HTTP workers on random local ports. It does not start cloud services or send requests to the internet. Its fictional release contains a fixed artefact digest and contract digest. An unchanged model name is deliberately insufficient.
+
+Observed local results from the included fixture exercise:
+
+- Healthy candidate, no approval: `REVIEW`; A stays active, even though all three acceptance cases passed.
+- Healthy candidate, explicit approval: `SWITCH`; B is selected.
+- Different artefact digest: `HOLD`; A stays active.
+- Same claimed digest, unsafe simulated answer: `HOLD`; A stays active.
+- Unavailable or invalid response: `HOLD`; A stays active. A real service should separately report whether its active provider is healthy.
+
+The test cases include arithmetic, extracting an opening time and declining to publish an unconfirmed venue. In the deliberately drifted fixture, the last answer changes from HOLD to PUBLISH. No publication tool exists in this lab. Eight [unit tests](https://github.com/alexanderkustov/guides/blob/master/guides/18-cloud-gpu-inference/test_nomadic.py) passed, including malformed responses, invalid ports and an unavailable worker. Even when the fixture switches, it never mutates a real service.
+
+In production, replace those fictional endpoints and answers with your own reviewed, authenticated model adapters. Verify actual artefacts from a trusted release manifest during provisioning; the lab's worker-reported digest is not remote attestation. Re-run a labelled task suite before cutover, compare latency and correction time, and explicitly approve the destination. Do not silently replay a user's private prompt on another cloud or repeat an external side effect. If both workers fail, stop and use the manual workflow. Fixed seeds and low temperature may reduce variation but cannot guarantee determinism across runtimes or factual accuracy.
+
+### Optional paid exercise: SkyPilot as the provisioning layer
+
+[SkyPilot](https://github.com/skypilot-org/skypilot) can select among resource candidates available to your own cloud accounts. Unlike a hosted model API, it is a control plane for infrastructure. Its [provisioning documentation](https://github.com/skypilot-org/skypilot/blob/06eba1750794ea7ed3b820d84b6b451d61c6e0ca/docs/source/examples/auto-failover.rst) shows resource constraints and candidate regions. The [task schema](https://github.com/skypilot-org/skypilot/blob/06eba1750794ea7ed3b820d84b6b451d61c6e0ca/docs/source/reference/yaml-spec.rst) documents job setup and autostop. These pinned docs are reference material; check the installed release's CLI help before launch.
+
+Start in disposable, separately authorised cloud accounts with scoped credentials and billing alerts, and only allow regions appropriate for your data. Install a reviewed stable SkyPilot release using its [installation instructions](https://github.com/skypilot-org/skypilot/blob/06eba1750794ea7ed3b820d84b6b451d61c6e0ca/docs/source/getting-started/installation.rst). For AWS and GCP, the documented package extras are `skypilot[aws,gcp]`. Run `sky check aws gcp`, `sky --version` and `sky launch --help`; do not put credentials into prompts or the task YAML.
+
+Create `gpu-smoke.yaml`:
+
+```yaml
+resources:
+  accelerators: {A10g: 1, L4: 1}
+  any_of:
+    - infra: aws/eu-west-2
+    - infra: gcp/europe-west2
+  autostop:
+    idle_minutes: 5
+    down: true
+run: |
+  nvidia-smi
+```
+
+This is a **hardware smoke job**, not a deployed inference endpoint. The choices are illustrative; do not assume either region offers the requested accelerator or that its price or VRAM is suitable for your chosen model. Adjust only after checking capacity, quota, data location, networking and price. No public application port is requested, no model or user data is uploaded, and the job runs only a GPU diagnostic.
+
+Review the candidate plan without provisioning:
+
+```bash
+sky launch --dryrun -c dv-migration-a gpu-smoke.yaml
+```
+
+If you explicitly choose to incur the quoted cost, launch without the dry-run flag. Leave the confirmation prompt enabled:
+
+```bash
+sky launch -c dv-migration-a gpu-smoke.yaml
+sky status
+sky down dv-migration-a
+sky status
+```
+
+This tutorial did not run SkyPilot or provision GPUs. The commands are documentation-based and optional. Confirm termination in the provider console and billing view, including disks, snapshots and other retained resources. Autodown is idle-based and not a guaranteed maximum spend; set an independent wall-clock termination plan and do not leave the cluster unattended. Review the setup against your installed version before paying. In particular, health checks or active jobs may keep a service from becoming idle.
+
+For a real inference migration, first create a private endpoint on one approved worker using the secure connection pattern in sections 3–6. Repeat on an approved second provider, independently retrieve the same verified weights and runtime, and run the same labelled probes through authenticated tunnels. Only switch your application's endpoint after review, then shut down the old worker. Restrict SSH and firewall exposure; provisioning is separate from securing an API. Never add a public inference port to make a tunnel problem disappear.
+
+### What makes it worthwhile?
+
+Suppose a fictional £2/hour GPU is needed for 1 hour each weekday in a 20-day month. Keeping it warm continuously for 730 hours would cost £1,460 in compute alone; running it only for that hour plus 15 minutes of startup each day costs £50. Both omit storage, egress, failed launches, taxes and administration. They also assume batching is acceptable and that the new worker can complete the work. Real provider prices belong in section 7's calculator, not this illustrative example.
+
+Before migrating, write down four acceptance measures: exact task correctness and refusals, total billed time including cold starts, cost per completed task, and human correction time. Ask the café volunteers whether the new delay or review flow actually helps them. Preserve the manual checklist if the service is unavailable. Rent computation when the benefit earns its cost, rather than optimising for a cheaper token with worse outcomes.
 
 **Next:** [Run local models in parallel and build your own harness](https://digitalveil.co.uk/guides/19-model-harnesses/). Compare several reviewers on the same task and decide when to hold a draft.
 

@@ -1,14 +1,25 @@
 # Digital Veil — Guide 03: Train your first language model from scratch
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.5.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/03-train-first-language-model/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/03-train-first-language-model
 
-Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 2 of 4 · Permanent guide ID 03.
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 2 of 5 · Permanent guide ID 03.
 
 Requirements: Python 3.10+; no packages, pretrained model or GPU.
 
 Previous lesson: [Five foundational AI research papers: a guided reading path from Turing to Transformers](https://digitalveil.co.uk/guides/17-foundational-ai-papers/) · Next lesson: [Inside your first language model: from counts to text](https://digitalveil.co.uk/guides/14-how-a-language-model-works/)
+
+## Short answer
+
+Yes — you can train a tiny character-level bigram language model from scratch on any laptop CPU using **Python 3.10+ with zero third-party packages**, no GPU, no pretrained weights and £0 API cost. It counts adjacent character pairs in 518 training characters, applies Laplace smoothing, saves a 3,163-byte JSON model, and drops held-out perplexity from **25.00** (uniform guessing) to **9.87** on 150 held-out targets. **What it is not:** this is a tiny statistical character model, not an LLM — it cannot reason, answer questions or follow instructions.
+
+## Evidence
+
+- Measured CPU run (Python 3.12.16, checked-in sample files): 518 training characters, 150 held-out targets, 25-token vocabulary, uniform baseline perplexity 25.00, trained held-out cross-entropy 2.2895 nats/token, trained perplexity 9.87, saved `model.json` 3,163 bytes.
+- Seven automated unit tests in `test_tiny_lm.py` verify counts, probability normalisation, Laplace smoothing, unknown tokens, evaluation and seeded sampling.
+- Tested here: deterministic CPU training, evaluation and sampling on miniature household notes. Not tested: not a neural network or LLM, and perplexity is not comparable to subword LLM benchmarks.
+
 
 Every large language model starts with a deceptively simple task: predict what comes next. Before running someone else's model, let's build the smallest useful teaching example of that process ourselves.
 
@@ -18,7 +29,7 @@ You need Python 3.10 or newer. No GPU, model download, library installation, sub
 
 Want to understand the model rather than just run it? Read [Guide 14: Inside your first language model: from counts to text](https://digitalveil.co.uk/guides/14-how-a-language-model-works/) for an interactive walkthrough of every function, using the six characters in banana.
 
-## 1. Turn text into tokens
+## 1. How do you train a tiny language model without a GPU? (Tokenisation)
 
 Start with the phrase `make tea`. A modern model might split it into subwords, but our first tokeniser simply treats every character, including spaces and newlines, as a token. Build a vocabulary of unique characters using only the training data, plus one special unknown token.
 

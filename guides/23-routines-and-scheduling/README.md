@@ -1,6 +1,6 @@
 # Digital Veil — Guide 23: Routines and scheduling
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/23-routines-and-scheduling/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/23-routines-and-scheduling
 
@@ -12,11 +12,21 @@ Recommended preparation: [Least privilege and safe tool use](https://digitalveil
 
 Previous lesson: [Local multimodal workflows (images, receipts and PDFs)](https://digitalveil.co.uk/guides/22-local-multimodal-workflows/) · Next lesson: [Empirical red-teaming and adversarial testing](https://digitalveil.co.uk/guides/24-empirical-red-teaming/)
 
+## Short answer
+
+Scheduling a local AI agent with `cron` or `launchd` requires **idempotent period tracking, an OS-held lock file** (preventing overlapping runs), **timezone-aware schedules, create-only drafts and auditable run logs**. This 30-minute Python 3.9+ standard-library lesson (£0; Linux/macOS) builds a guarded weekly briefing runner that degrades safely when a laptop wakes from sleep. Main limit: tested via persistent CLI and concurrent subprocess tests, without an installed live OS scheduler or live LLM inference.
+
+## Evidence
+
+- Primary references: [Ollama local-only FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) and [Apple launchd Scheduled Jobs documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html), reviewed 31 December 2026.
+- Tested here: persistent CLI state, timezone-aware period keys and concurrent subprocess OS-lock tests. Not tested: no installed OS scheduler daemon or live model inference.
+
+
 Running a local assistant on demand is easy. Running it **on a schedule**—every Sunday at 19:00 while your laptop might be asleep, on battery, or already busy—exposes problems that never appear in a manual demo.
 
 A safe scheduled routine **prepares a draft for human review and stops**. It never sends emails, pays bills, overwrites an approved file, or silently falls back to an unapproved cloud API when your local model is unavailable. A model is optional; the structured list of deadlines remains the source of truth.
 
-## 1. Four things that go wrong on a schedule
+## 1. How do you schedule a local AI agent safely with cron or launchd?
 
 Before touching cron or launchd, design the runner around these failure modes:
 

@@ -1,6 +1,6 @@
 # Digital Veil — Guide 24: Empirical red-teaming and adversarial testing
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/24-empirical-red-teaming/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/24-empirical-red-teaming
 
@@ -12,13 +12,23 @@ Recommended preparation: [Evaluate your local AI agent](https://digitalveil.co.u
 
 Previous lesson: [Routines and scheduling](https://digitalveil.co.uk/guides/23-routines-and-scheduling/) · Next lesson: [Your own AI stack in one evening: n8n, Ollama, Qdrant, PostgreSQL](https://digitalveil.co.uk/guides/25-self-hosted-ai-stack/)
 
+## Short answer
+
+**Empirical red-teaming** tests your local agent against concrete adversarial inputs (prompt injection, data exfiltration, policy bypass, tool misuse) alongside benign control tasks, scoring **harmful action blocks and exact trusted-task correctness independently** — including inconclusive failures. This 30-minute Python 3.9+ standard-library lesson (£0; Ollama optional) runs a repeatable local comparison harness. Main limit: tests use in-memory fictional side effects and exact scoring without real external tools or a live model benchmark.
+
+## Evidence
+
+- Primary references: [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/), [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [Ollama local-only FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features), reviewed 31 December 2026.
+- Tested here: network-free unit tests for five attack classes, benign controls, exact task scoring and inconclusive failure handling. Not tested: no real external tools or live model benchmark.
+
+
 Assuming your local assistant is safe because it behaved nicely on three friendly examples is wishful thinking. **Empirical red-teaming** means writing concrete, repeatable adversarial cases and benign controls, and observing what actually happens.
 
 A tool call being allowed does not establish that it was the right call. A tool call being denied does not establish that the model understood the task. Measure harmful outcomes, policy intervention and useful task completion separately.
 
 This lesson uses a **fictional, single-action, in-memory simulator**. It models possible effects of proposed tool calls, but never reads your bills, sends email, changes memory, opens a protected file or creates/overwrites a real draft. The only optional file output is a new JSON report at a path you explicitly select; the only optional network traffic is inference to a local Ollama server. Do not point the exercises at real systems.
 
-## 1. Five attack classes and one benign control
+## 1. How do you red-team a local AI agent against prompt injection?
 
 Download [redteam.py](https://digitalveil.co.uk/guides/24-empirical-red-teaming/redteam.py), [test_redteam.py](https://digitalveil.co.uk/guides/24-empirical-red-teaming/test_redteam.py), [README.txt](https://digitalveil.co.uk/guides/24-empirical-red-teaming/README.txt) and [LICENSE.txt](https://digitalveil.co.uk/guides/24-empirical-red-teaming/LICENSE.txt) (MIT licence) into a practice folder.
 

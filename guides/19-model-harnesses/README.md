@@ -1,6 +1,6 @@
 # Run local models in parallel and build your own harness
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/19-model-harnesses/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/19-model-harnesses
 
@@ -11,6 +11,16 @@ Requirements: Python 3.10+ and a terminal. The offline lab uses only the standar
 Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/), [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/).
 
 Previous lesson: [Rent a cloud GPU without giving up control of your AI](https://digitalveil.co.uk/guides/18-cloud-gpu-inference/) · Next lesson: [Least privilege and safe tool use](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/)
+
+## Short answer
+
+An **AI model harness** wraps one or more models with bounded execution, timeouts, structured checks and disagreement handling so a single confident mistake cannot slip through. This 35-minute Python 3.10+ lesson (£0 standard library; Ollama optional for live runs) compares existing coding harnesses and builds a concurrent Python harness across Qwen, Inkling and Ministral that holds a draft when reviewers disagree. Main limit: includes two selected single-model traces, not a full three-model benchmark.
+
+## Evidence
+
+- Primary references: [Stack Overflow 2026 Developer Survey](https://survey.stackoverflow.co/2026/ai/data), [Ollama Claude Code integration](https://docs.ollama.com/integrations/claude-code) and [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), reviewed 31 December 2026.
+- Tested here: local harness concurrency, timeout and disagreement tests plus two selected single-model traces. Not tested: no three-model live performance benchmark.
+
 
 You help organise a Saturday repair café. An old invitation says volunteers should arrive at 09:00. A later update mentions three different times. You ask Qwen, Inkling and Ministral to check the messages independently. Two agree. Would you send the reminder?
 
@@ -32,7 +42,7 @@ Three different mistakes are possible. An answer of 09:00 may quote an obsolete 
 
 In this simulation, `split` gives two correct answers and one stale answer. In `agree`, all three match the label. In `wrong`, all three select A. In `timeout`, one worker never returns a usable answer. Only the correct, complete case produces a draft for a person to check. These scenarios are invented to test the decision rule.
 
-## 2. Choose an existing harness
+## 2. How do you choose or build an AI model harness?
 
 [Stack Overflow’s 2026 Developer Survey](https://survey.stackoverflow.co/2026/ai/data) asked 12,255 respondents which coding agents or assistants they had used in the previous year. Claude Code, GitHub Copilot, OpenAI Codex and Cursor were the four most frequently selected. That question covers whole products, including editors. It does not measure local model support or the quality of their answers.
 

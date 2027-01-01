@@ -1,6 +1,6 @@
 # Build an AI that reasons
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/08-build-ai-that-reasons/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/08-build-ai-that-reasons
 
@@ -12,13 +12,23 @@ Recommended preparation: [What an agent actually is](https://digitalveil.co.uk/g
 
 Previous lesson: [Context engineering and memory](https://digitalveil.co.uk/guides/10-context-engineering-memory/) · Next lesson: [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/)
 
+## Short answer
+
+In practical software, **reasoning** combines proposing candidate plans with an **independent verifier** that checks constraints and feeds errors back for repair. This 25-minute Python 3.10+ lesson (£0 for local tests; local model optional) solves a timed errands route with a small symbolic solver and verifier before inviting a local language model into a bounded proposal-and-repair loop. Main limit: the symbolic solver is measured and verified locally, while live LLM inference is not benchmarked.
+
+## Evidence
+
+- Primary research references: [Scaling LLM Test-Time Compute Optimally (Snell et al., 2024)](https://arxiv.org/abs/2408.03314) and [DeepSeek-R1 (2025)](https://arxiv.org/abs/2501.12948), reviewed 31 December 2026.
+- Tested here: network-free unit tests verifying the symbolic solver, constraint checker and bounded repair loop. Not tested: real local LLM inference is not benchmarked.
+
+
 It's four in the afternoon. You need to collect something from the pharmacy, visit the post office, buy groceries and get home by five. The nearest shop isn't necessarily the right place to go first.
 
 This is a small reasoning problem: your answer must respect facts, time constraints and the consequences of earlier decisions. A convincing explanation is not enough.
 
 **Time:** 15 minutes. **Requirements:** Python 3.10+, no packages or model needed for the first exercise. Optional Ollama and an installed local model for the second.
 
-## 1. What does "reasoning" actually mean?
+## 1. What does AI reasoning actually mean in code?
 
 There are at least three different things you can build:
 

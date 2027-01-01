@@ -24,7 +24,7 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 7. [Evaluate your local AI agent](guides/11-evaluate-local-agents/README.md) — Benchmark local models on six labelled tool-use tasks, measuring correctness, invalid calls, latency and failures.
 8. [Turn messy notes into to-do lists with local AI](guides/01-model-routing/README.md) — Build a small personal to-do assistant with Qwen and Inkling 2 Mini.
 9. [No single-vendor lock-in: build a tested local AI fallback](guides/16-no-vendor-lock-in/README.md) — Keep prompts, context and checks in files you own; swap model APIs and rehearse a local fallback with a reproducible meeting-notes task.
-10. [Rent a cloud GPU without giving up control of your AI](guides/18-cloud-gpu-inference/README.md) — Run a large open-weight model on AWS or Runpod, connect through a private tunnel, and compare UK rental and subscription costs with a tested calculator.
+10. [Rent a cloud GPU without giving up control of your AI](guides/18-cloud-gpu-inference/README.md) — Run large open-weight models on rented GPUs, compare UK costs, and rehearse a controlled migration between providers using a local fixture.
 11. [Run local models in parallel and build your own harness](guides/19-model-harnesses/README.md) — Compare popular AI harnesses, then build a Python harness for Qwen, Inkling and Ministral. Test concurrent requests, disagreement and timeouts before approving a draft.
 12. [Least privilege and safe tool use](guides/21-least-privilege-safe-tools/README.md) — Harden a local agent outside the model with tool allowlists, canonical path confinement, argument schemas, step budgets and JSONL audit logs.
 13. [Local multimodal workflows (images, receipts and PDFs)](guides/22-local-multimodal-workflows/README.md) — Extract selectable text from real single-page PDFs, route scanned pages and photos to local vision, reconcile totals and keep drafts subject to human approval.
@@ -42,6 +42,8 @@ Explore foundational research, train a tiny statistical model, then progress thr
 1. [Five foundational AI research papers: a guided reading path from Turing to Transformers](guides/17-foundational-ai-papers/README.md) — An optional academic reading route through Turing, AlexNet, scaling laws, Transformers and backpropagation, with Chinchilla as an essential follow-up.
 2. [Train your first language model from scratch](guides/03-train-first-language-model/README.md) — Predict characters, fit a tiny probability model, save it and evaluate on held-out text. CPU only, no packages.
 3. [Inside your first language model: from counts to text](guides/14-how-a-language-model-works/README.md) — A visual, interactive walkthrough of Guide 03: tokenisation, transition counts, smoothing, cross-entropy, sampling and the path to GPT.
+4. [Build a subword tokeniser](guides/27-subword-tokeniser/README.md) — Trace byte-pair encoding on fictional notes and measure token counts on unseen text.
+5. [Open weights and how to inspect a model file](guides/29-open-weights-and-inspection/README.md) — Inspect binary model headers and verify artefact digests with Python.
 
 
 [AI for human flourishing](guides/ai-for-human-flourishing/README.md) is our standalone statement of principles. The public repository contains the lesson Markdown, code and tests; integration limitations are recorded in the catalogue and each lesson.

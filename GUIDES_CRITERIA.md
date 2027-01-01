@@ -22,6 +22,10 @@ Digital Veil exists to make AI systems **more widely understood, customisable, a
 
 ---
 
+## Editorial approach
+
+Begin with a recognisable problem and the trade-off a reader actually faces. Explain the architecture with a small, accessible diagram before commands where it helps. Prefer candid accounts of tested failures, recovery steps and measured costs over flawless demos; label fictional examples and avoid turning a personal anecdote into a universal claim. A little humour is welcome when it clarifies rather than distracts. For infrastructure choices, show the exit strategy.
+
 ## Central Criteria Checklist (Per Guide)
 
 ### 1. Local-First & Independence

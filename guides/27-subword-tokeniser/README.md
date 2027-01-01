@@ -1,14 +1,25 @@
 # Digital Veil — Guide 27: Build a subword tokeniser
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/27-subword-tokeniser/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/27-subword-tokeniser
 
-Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 4 of 4 · Permanent guide ID 27.
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 4 of 5 · Permanent guide ID 27.
 
-Previous lesson: [Inside your first language model](https://digitalveil.co.uk/guides/14-how-a-language-model-works/)
+Previous lesson: [Inside your first language model](https://digitalveil.co.uk/guides/14-how-a-language-model-works/) · Next lesson: [Open weights and how to inspect a model file](https://digitalveil.co.uk/guides/29-open-weights-and-inspection/)
 
-## Count a new job note
+## Short answer
+
+You can build and test a **byte-pair encoding (BPE) subword tokeniser** from scratch on any laptop CPU using **Python 3.8+ and only the standard library** (zero third-party packages, network-free, £0 cost). Starting from 256 raw UTF-8 byte IDs on four fictional repair-café notes, the trainer learns 9 merges (vocabulary size 265), cutting two held-out notes from **29 bytes to 20 tokens** while keeping exact UTF-8 byte round-trip decoding for accents and emoji. **What it is not:** a tokeniser only maps text to integer IDs — it is not a language model and predicts no text on its own.
+
+## Evidence
+
+- Verified local fixture counts (31 December 2026): 9 learned merges produce 265 token IDs; held-out `lamp at café 🔧` drops from 18 UTF-8 bytes to 14 tokens, and `loose clamp` drops from 11 bytes to 6 tokens (29 bytes → 20 tokens total).
+- Automated unit tests (`test_tokeniser.py`) verify exact merge order, tie-breaking by lowest byte-ID pair, saved/reloaded IDs, overlapping repeats, empty input and unseen Unicode round trips.
+- Tested here: exact BPE merge order, token IDs and UTF-8 byte round trips on fictional notes. Not tested: no language model is trained and no real-corpus compression benchmark is claimed.
+
+
+## How does a byte-pair encoding (BPE) subword tokeniser work?
 
 A volunteer at a fictional repair café writes `lamp at café 🔧`. How many prediction steps would a language model need to emit this note one token at a time? It depends on the tokeniser. Start with one token for each UTF-8 byte. The note has 11 ASCII letters or spaces before the é, two bytes for é, one space and four bytes for the spanner. Count the bytes yourself before training.
 

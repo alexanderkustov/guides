@@ -1,6 +1,6 @@
 # Set up a local agent workspace
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/07-local-agent-workspace/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/07-local-agent-workspace
 
@@ -12,6 +12,16 @@ Recommended preparation: [Build your own personal admin agent](https://digitalve
 
 Previous lesson: [Build your own personal admin agent](https://digitalveil.co.uk/guides/02-personal-admin-agent/) · Next lesson: [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/)
 
+## Short answer
+
+A safe local agent workspace confines an assistant to a **single dedicated folder** with explicit read-only inputs, create-only draft outputs (never overwriting source files) and source-line citations for every extracted task. This 25-minute Python 3.10+ lesson (£0 for local tests; local Ollama optional) turns fictional meeting notes into reviewable action drafts without exposing your home directory. Main limit: the automated suite tests synthetic workspace fixtures and an optional local model rather than production files.
+
+## Evidence
+
+- Workspace boundary enforces create-only draft output and source provenance checks in Python standard library code.
+- Tested here: network-free unit tests on synthetic meeting-note workspace fixtures. Not tested: optional local model accuracy depends on the reader’s chosen model and hardware.
+
+
 You have three meetings, a notebook full of decisions, and an hour before the next call. The last thing you want is to manually reconstruct who agreed to do what.
 
 But handing an AI access to your entire home directory is a bad solution. What if it reads a private contract, confuses an old note with a current one, or overwrites your original meeting record?
@@ -20,7 +30,7 @@ The answer isn't a bigger model. It's a smaller workspace.
 
 **Time:** 20 minutes. **Requirements:** Python 3.10+; optionally Ollama and a model downloaded locally. No Python packages, external accounts, meeting integrations or paid APIs required.
 
-## 1. Give the agent its own desk
+## 1. How do you isolate a local AI agent workspace?
 
 A workspace is a small, explicitly chosen folder containing the information and outputs for one job. It is not your whole laptop.
 

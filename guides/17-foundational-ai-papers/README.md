@@ -1,14 +1,25 @@
 # Five foundational AI research papers: a guided reading path from Turing to Transformers
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2026-12-30 · Edition 2026-12-30.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-30 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/17-foundational-ai-papers/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/17-foundational-ai-papers
 
-Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 1 of 4 · Permanent guide ID 17.
+Learning path: [Build an LLM from scratch](https://digitalveil.co.uk/guides/#track-under-the-hood) · Lesson 1 of 5 · Permanent guide ID 17.
 
 Requirements: No code. Optional guided reading, not a prerequisite for the practical language-model lab. Suggested reading time 150–190 minutes, plus the Chinchilla follow-up.
 
 Next lesson: [Train your first language model from scratch](https://digitalveil.co.uk/guides/03-train-first-language-model/)
+
+## Short answer
+
+This guided reading path covers **five foundational AI papers** in learning order — **Turing (1950)**, **AlexNet (2012)**, **Scaling Laws (2020)**, **Attention Is All You Need (2017)** and **Back-propagating Errors (1986)** — plus the essential **Chinchilla (2022)** follow-up. Total suggested first-pass reading time is **150–190 minutes** for the five core papers plus **10–15 minutes** for Chinchilla, with no coding, GPU or subscription required (£0). Main limit: reading times are suggested first-pass budgets rather than measured completion times, and these notes complement rather than replace the original papers.
+
+## Evidence
+
+- Primary peer-reviewed and archival sources linked in full: [Turing (1950)](https://doi.org/10.1093/mind/LIX.236.433), [Krizhevsky et al. (2012)](https://papers.nips.cc/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf) (15.3% vs 26.2% top-5 ImageNet error), [Vaswani et al. (2017)](https://arxiv.org/abs/1706.03762), [Kaplan et al. (2020)](https://arxiv.org/abs/2001.08361) and [Hoffmann et al. (2022)](https://arxiv.org/abs/2203.15556) (70B Chinchilla vs 280B Gopher).
+- Total suggested first-pass budget: 30–40 min (Turing) + 20 min (AlexNet) + 25 min (Scaling Laws) + 45–60 min (Transformers) + 30–45 min (Backprop) = 150–190 min, plus 10–15 min (Chinchilla).
+- Tested here: primary-paper reading guide and self-check exercises. Not tested: no original training environments were reproduced and no benchmark is claimed.
+
 
 You do not need to read every equation in a research paper on the first pass. You need to understand which problem the authors addressed, how they tested their answer, and what their evidence does **not** establish.
 
@@ -16,7 +27,7 @@ This is an optional academic companion to the **Build an LLM from scratch** path
 
 **Budget:** 150–190 minutes across the five core papers, plus approximately 10–15 minutes for the Chinchilla follow-up. These are suggested first-pass reading times, not measured completion times. No coding or AI subscription is required. If you prefer to learn by doing, jump straight to [Train your first language model from scratch](https://digitalveil.co.uk/guides/03-train-first-language-model/) and return to the papers as questions arise.
 
-## The reading order
+## Which AI research papers should you read first? (Reading order)
 
 | Order | Paper | First-pass time | What you should understand |
 |---|---|---:|---|

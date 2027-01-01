@@ -1,6 +1,6 @@
 # What an agent actually is
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/06-what-an-agent-is/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/06-what-an-agent-is
 
@@ -12,13 +12,23 @@ Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guid
 
 Next lesson: [Build your own personal admin agent](https://digitalveil.co.uk/guides/02-personal-admin-agent/)
 
+## Short answer
+
+An **AI agent** is a program that runs in a loop — observing state, choosing a permitted tool or action, reading the tool’s result and repeating until a goal or step limit is reached — rather than answering in a single chat turn. This 25-minute Python 3.10+ lesson (£0 for local tests; local Ollama model optional) builds a dinner-planning agent that checks a fictional pantry and shop prices under a £3 budget. Main limit: automated tests verify deterministic and mocked model routes, not a live LLM benchmark.
+
+## Evidence
+
+- Primary reference: [Ollama structured outputs documentation](https://docs.ollama.com/capabilities/structured-outputs), reviewed 31 December 2026.
+- Tested here: network-free unit tests covering deterministic pantry/budget logic and mocked model tool loops. Not tested: no live model benchmark.
+
+
 It's 6 pm. You have food at home, £3 to spend on anything missing, and no idea what to cook.
 
 Ask a chatbot and you might get a recipe which sounds delicious but assumes you have Parmesan. Ask an agent with access to your pantry and prices and it can check what you actually have, discover that Parmesan would exceed your budget, and investigate another option. The important difference isn't the conversational interface. It's whether the system can take a permitted action, observe the result and use it to decide what to do next.
 
 **Time:** 15 minutes. **Requirements:** Python 3.10+ for the offline exercise; Ollama and an installed local model only for the optional AI run. No paid API, Python packages, accounts or shopping integrations required.
 
-## Three things people call AI agents
+## What is an AI agent (and how does the loop work)?
 
 - Chatbot: you ask for a dinner idea; the model generates an answer from the context it was given.
 - Workflow: code always checks the pantry, computes all three recipe costs and selects the cheapest. Predictable and excellent for a well-defined job.

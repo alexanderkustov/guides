@@ -1,6 +1,6 @@
 # Digital Veil — Guide 01: Turn messy notes into to-do lists with local AI
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/01-model-routing/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/01-model-routing
 
@@ -11,6 +11,16 @@ Requirements: Python 3.10+ and Ollama with two installed local models. Choose a 
 Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/), [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/).
 
 Previous lesson: [Evaluate your local AI agent](https://digitalveil.co.uk/guides/11-evaluate-local-agents/) · Next lesson: [No single-vendor lock-in: build a tested local AI fallback](https://digitalveil.co.uk/guides/16-no-vendor-lock-in/)
+
+## Short answer
+
+**Model routing** sends simple, routine inputs to a fast small local model and escalates only genuinely harder cases to a larger local model — keeping personal notes off paid cloud APIs. This 25-minute Python 3.10+ lesson (£0 API cost; hardware/electricity apply) builds a messy-notes-to-to-do router using Ollama with two local models (such as Qwen and a larger fallback your hardware supports). Main limit: automated unit tests verify the routing logic, not live model quality or cost savings.
+
+## Evidence
+
+- Primary references: [Ollama quickstart](https://docs.ollama.com/quickstart), [Ollama local-only FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) and [Inkling 2 Mini model card](https://thinkingmachines.ai/model-card/inkling-2-mini/), reviewed 31 December 2026.
+- Tested here: network-free unit tests validating routing rules and fallback selection. Not tested: no measured live inference speed, accuracy or monetary savings claimed.
+
 
 Ever have a note on your phone full of things to remember? Imagine turning that jumble into a neat to-do list without sending your personal notes to a paid AI service.
 
@@ -46,7 +56,7 @@ python -m pip install ollama
 
 On a machine with less memory, try `ollama pull qwen2.5:7b` and run the example with `--review-model qwen2.5:7b` instead. Use models and context sizes appropriate for your hardware.
 
-## 2. Build a simple AI router
+## 2. How does local AI model routing work?
 
 The 1.5B model first extracts tasks and an exact supporting quote from the original note for each task. The program checks that the JSON has the expected structure and that each quote really appears in the note. A review flag, malformed output or unsupported quote triggers exactly one second attempt using Inkling 2 Mini, still running locally.
 

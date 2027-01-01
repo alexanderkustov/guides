@@ -1,6 +1,6 @@
 # Digital Veil — Guide 22: Local multimodal workflows (images, receipts and PDFs)
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2026-12-31 · Edition 2026-12-31.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/22-local-multimodal-workflows/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/22-local-multimodal-workflows
 
@@ -12,11 +12,21 @@ Recommended preparation: [Build your first MCP connector](https://digitalveil.co
 
 Previous lesson: [Least privilege and safe tool use](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/) · Next lesson: [Routines and scheduling](https://digitalveil.co.uk/guides/23-routines-and-scheduling/)
 
+## Short answer
+
+For **local multimodal workflows** (PDF bills, scanned receipts and phone photos), extract selectable text deterministically first (e.g. with Poppler) and route only scans or images to a local vision model — then reconcile line totals with Python `Decimal` arithmetic before human approval. This 35-minute Python 3.9+ lesson (£0; Poppler for real PDFs; Ollama vision optional) keeps sensitive household records local. Main limit: real single-page PDF extraction and rasterisation are tested, while vision-model outputs are mocked.
+
+## Evidence
+
+- Primary references: [Ollama vision capabilities](https://docs.ollama.com/capabilities/vision), [Ollama local-only FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) and [Poppler utilities](https://poppler.freedesktop.org/), reviewed 31 December 2026.
+- Tested here: actual single-page PDF text extraction, rasterisation and `Decimal` reconciliation tests. Not tested: vision-model output is mocked; no live vision benchmark.
+
+
 Real household and small-business admin rarely arrives as clean JSON. It arrives as PDF utility bills, crumpled paper receipts, and quick phone photos.
 
 Sending every file straight to a vision model is slow, noisy and unnecessary. A reliable local multimodal workflow **routes clean digital text to deterministic code first**, calls a local vision-language model only when visual layout or scanned pixels actually require it, and checks every extracted number outside the model before anyone approves a record.
 
-## 1. Route by input quality, not hype
+## 1. How do you process receipts and PDFs with local AI reliably?
 
 Before calling a vision model, ask one question: *does this file already contain clean selectable text?*
 

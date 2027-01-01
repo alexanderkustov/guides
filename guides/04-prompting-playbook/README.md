@@ -1,6 +1,6 @@
 # Digital Veil — Guide 04: The Prompting Playbook
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/04-prompting-playbook/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/04-prompting-playbook
 
@@ -11,6 +11,16 @@ Requirements: No code. An installed local model is useful for the prompt exercis
 Recommended preparation: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/).
 
 Previous lesson: [Your First Local Model](https://digitalveil.co.uk/guides/05-first-local-model/) · Next lesson: [A practical productivity stack](https://digitalveil.co.uk/guides/20-practical-productivity-stack/)
+
+## Short answer
+
+Effective prompting does not rely on magic phrases — it specifies a **clear goal, grounded facts, explicit constraints, output format and a way to check the answer**. This no-code lesson takes about 20 minutes (£0; an installed local Ollama model is optional) and walks through a fictional morning train-booking decision with concrete answer keys so you can spot omissions and invented assumptions. Main limit: the lesson supplies answer keys and worked examples rather than measured model accuracy scores.
+
+## Evidence
+
+- Primary references: [Ollama quickstart](https://docs.ollama.com/quickstart), [Ollama local-only FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features) and [Mistral prompting documentation](https://docs.mistral.ai/inference/prompting), reviewed 31 December 2026.
+- Tested here: worked prompt templates and checkable answer keys on a fictional travel scenario. Not tested: no measured live model benchmark.
+
 
 You do not need a collection of magic phrases to use AI well. You need to describe the work clearly enough that you can tell whether the result is right.
 
@@ -31,7 +41,7 @@ The cheapest fare is B, but it only gets you to the venue at 09:50. The cheapest
 
 This is an exercise, not a real train timetable. The answer comes from the supplied facts and simple arithmetic, not an AI prediction.
 
-## 2. Give the model a job, not a magic phrase
+## 2. How do you write a checkable AI prompt?
 
 Try this exact [copyable prompt](https://github.com/alexanderkustov/guides/blob/master/guides/04-prompting-playbook/travel-prompt.txt). The structure makes the decision boundary visible.
 

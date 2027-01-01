@@ -1,6 +1,6 @@
 # Context engineering and memory
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-31 · Edition 2026-12-31.3.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/10-context-engineering-memory/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/10-context-engineering-memory
 
@@ -12,13 +12,23 @@ Recommended preparation: [Set up a local agent workspace](https://digitalveil.co
 
 Previous lesson: [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/) · Next lesson: [Build an AI that reasons](https://digitalveil.co.uk/guides/08-build-ai-that-reasons/)
 
+## Short answer
+
+**Context engineering** means selecting only the current, relevant facts that fit a strict context budget — instead of dumping an entire chat history into the prompt. This 25-minute Python 3.10+ lesson (£0 for local tests; local model optional) stores preferences in ordinary JSON with explicit revisions and provenance so a changed £85 Lisbon hotel budget supersedes an older £120 note without leaking unrelated trips. Main limit: tests verify deterministic memory selection and a simulated local adapter, not live model recall.
+
+## Evidence
+
+- Primary reference: [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), reviewed 31 December 2026.
+- Tested here: network-free unit tests for deterministic JSON memory selection, revision precedence, provenance and context-budget pruning with a simulated adapter. Not tested: no live model benchmark.
+
+
 Last week you told your AI that a hotel in Lisbon could cost £120 per night. Yesterday your budget changed to £85. You also have an unrelated Edinburgh trip with a £200 allowance.
 
 Today you ask for a hotel search brief. A useful assistant needs the £85 budget, the Lisbon dates and your transport preferences. It doesn't need every conversation you have ever had.
 
 **Time:** 20 minutes. **Requirements:** Python 3.10+, no packages. Optional Ollama with an installed local model.
 
-## 1. Memory is not the context window
+## 1. How is agent memory different from the context window?
 
 - **Memory** is information stored outside a model call, such as approved preferences, project decisions and source records.
 - **Context** is the information supplied to the model for this particular call: instructions, the task, relevant memory, tool results and conversation history.

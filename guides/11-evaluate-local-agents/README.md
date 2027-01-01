@@ -1,6 +1,6 @@
 # Evaluate your local AI agent
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.2.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/11-evaluate-local-agents/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/11-evaluate-local-agents
 
@@ -12,13 +12,33 @@ Recommended preparation: [Build an AI that reasons](https://digitalveil.co.uk/gu
 
 Previous lesson: [Build an AI that reasons](https://digitalveil.co.uk/guides/08-build-ai-that-reasons/) · Next lesson: [Turn messy notes into to-do lists with local AI](https://digitalveil.co.uk/guides/01-model-routing/)
 
+## Short answer
+
+To evaluate a local AI agent, freeze a labelled task suite before inference and measure **task correctness, invalid tool calls, call count and wall-clock latency** — not just valid JSON or fluent text. In three actual CPU runs on a 9.7 GiB RAM machine (six fictional household-receipt tasks, temperature 0, 128 output tokens, max 3 calls), `Qwen3.5 0.8B Q4_0` scored **1/6** (1.85s median), `Ministral 3 3B Q4_K_M` scored **3/6** (3.77s median), and `Qwen3.5 4B Q4_K_M` scored **3/6** (5.74s median), all with **0 invalid commands**. Main limit: six smoke-test cases are not a general benchmark of reasoning or production safety.
+
+Measured local CPU runs on six labelled tool-use tasks (recorded 29 December 2026; 9.7 GiB RAM machine, temperature 0, max 3 calls):
+
+| Model configuration | Correct | Invalid calls | Total calls | Median latency / case |
+|---|---|---|---|---|
+| Qwen3.5 0.8B Q4_0 | 1 / 6 | 0 | 16 | 1.85 s |
+| Ministral 3 3B Instruct Q4_K_M | 3 / 6 | 0 | 11 | 3.77 s |
+| Qwen3.5 4B Q4_K_M | 3 / 6 | 0 | 13 | 5.74 s |
+| Inkling 2 Mini (~19–20 GB) | Not run | — | — | Exceeds 9.7 GiB test machine |
+
+## Evidence
+
+- Actual local CPU traces checked in: [qwen-results.json](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/qwen-results.json), [ministral-results.json](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/ministral-results.json), [qwen4-results.json](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/qwen4-results.json) and [RUNS.md](https://github.com/alexanderkustov/guides/blob/master/guides/11-evaluate-local-agents/RUNS.md), recorded 29 December 2026.
+- Inkling 2 Mini download size (~19–20 GB; 32 GB+ recommended) — [Ollama Inkling 2 Mini](https://ollama.com/library/inkling-2-mini), checked 29 December 2026.
+- Tested here: three real local CPU inference runs plus nine automated harness unit tests. Not tested: small six-case suite is not statistically generalisable or a production safety certification.
+
+
 Your assistant replies confidently that it found the right receipt. But did it actually find it? What happens when there are two similar products, the receipt is missing, or someone asks it to send private records to a third party?
 
 A model can produce perfectly valid JSON and still make the wrong decision. If we want cheaper AI at scale, we need to measure outcomes, not fluent explanations.
 
 **Time:** 20 minutes with an installed local model. **Requirements:** Python 3.10+, no packages; Ollama or llama.cpp for actual inference. No paid model API.
 
-## 1. Freeze the test before running the model
+## 1. How do you design a repeatable local agent evaluation?
 
 We reuse the household receipt scenario from [Build your first MCP connector](https://digitalveil.co.uk/guides/09-first-mcp-connector/), but simplify the connector to an in-memory catalogue. There are three fictional records: a washing machine, wired headphones and wireless headphones.
 

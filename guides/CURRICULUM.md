@@ -1,6 +1,6 @@
 # Digital Veil AI Engineering Handbook: curriculum
 
-Learn AI without subscription dependency or vendor lock-in. Updated 2026-12-31 · Edition 2026-12-31.9.
+Learn AI without subscription dependency or vendor lock-in. Updated 2027-01-01 · Edition 2027-01-01.4.
 
 Guide IDs and URLs are permanent; lesson positions reflect the learning sequence. [AI for human flourishing](ai-for-human-flourishing/README.md) is a standalone statement.
 
@@ -26,7 +26,7 @@ Build a local assistant from first principles, then add tools, memory, measurabl
 7. [Evaluate your local AI agent](11-evaluate-local-agents/README.md) — Benchmark local models on six labelled tool-use tasks, measuring correctness, invalid calls, latency and failures.
 8. [Turn messy notes into to-do lists with local AI](01-model-routing/README.md) — Build a small personal to-do assistant with Qwen and Inkling 2 Mini.
 9. [No single-vendor lock-in: build a tested local AI fallback](16-no-vendor-lock-in/README.md) — Keep prompts, context and checks in files you own; swap model APIs and rehearse a local fallback with a reproducible meeting-notes task.
-10. [Rent a cloud GPU without giving up control of your AI](18-cloud-gpu-inference/README.md) — Run a large open-weight model on AWS or Runpod, connect through a private tunnel, and compare UK rental and subscription costs with a tested calculator.
+10. [Rent a cloud GPU without giving up control of your AI](18-cloud-gpu-inference/README.md) — Run large open-weight models on rented GPUs, compare UK costs, and rehearse a controlled migration between providers using a local fixture.
 11. [Run local models in parallel and build your own harness](19-model-harnesses/README.md) — Compare popular AI harnesses, then build a Python harness for Qwen, Inkling and Ministral. Test concurrent requests, disagreement and timeouts before approving a draft.
 12. [Least privilege and safe tool use](21-least-privilege-safe-tools/README.md) — Harden a local agent outside the model with tool allowlists, canonical path confinement, argument schemas, step budgets and JSONL audit logs.
 13. [Local multimodal workflows (images, receipts and PDFs)](22-local-multimodal-workflows/README.md) — Extract selectable text from real single-page PDFs, route scanned pages and photos to local vision, reconcile totals and keep drafts subject to human approval.
@@ -44,6 +44,8 @@ Explore foundational research, train a tiny statistical model, then progress thr
 1. [Five foundational AI research papers: a guided reading path from Turing to Transformers](17-foundational-ai-papers/README.md) — An optional academic reading route through Turing, AlexNet, scaling laws, Transformers and backpropagation, with Chinchilla as an essential follow-up.
 2. [Train your first language model from scratch](03-train-first-language-model/README.md) — Predict characters, fit a tiny probability model, save it and evaluate on held-out text. CPU only, no packages.
 3. [Inside your first language model: from counts to text](14-how-a-language-model-works/README.md) — A visual, interactive walkthrough of Guide 03: tokenisation, transition counts, smoothing, cross-entropy, sampling and the path to GPT.
+4. [Build a subword tokeniser](27-subword-tokeniser/README.md) — Trace byte-pair encoding on fictional notes and measure token counts on unseen text.
+5. [Open weights and how to inspect a model file](29-open-weights-and-inspection/README.md) — Inspect binary model headers and verify artefact digests with Python.
 
 ## Future specialisation: Local Build
 

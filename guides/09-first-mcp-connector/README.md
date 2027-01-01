@@ -1,6 +1,6 @@
 # Build your first MCP connector
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2026-12-29 · Edition 2026-12-29.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-29 · Updated 2027-01-01 · Edition 2027-01-01.2.
 
 Canonical guide: https://digitalveil.co.uk/guides/09-first-mcp-connector/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/09-first-mcp-connector
 
@@ -12,11 +12,26 @@ Recommended preparation: [Set up a local agent workspace](https://digitalveil.co
 
 Previous lesson: [Set up a local agent workspace](https://digitalveil.co.uk/guides/07-local-agent-workspace/) · Next lesson: [Context engineering and memory](https://digitalveil.co.uk/guides/10-context-engineering-memory/)
 
+## Short answer
+
+This 25-minute tutorial builds a local read-only **Model Context Protocol (MCP)** server and client in Python 3.11+ using the pinned **MCP Python SDK 2.4.1** over `stdio` (no open HTTP port, no paid API or account). It exposes two bounded tools — `list_items` and `lookup_receipt` — over fictional household receipt records, with optional connection to a local Ollama tool-capable model. Main limit: an MCP server is executable code (not a sandbox), and the verified tests check the real local MCP subprocess with mocked model calls rather than benchmarking a live LLM.
+
+## Evidence
+
+- Protocol specification: [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) defines how hosts, clients and servers exchange tools and context over transports such as `stdio`, reviewed 31 December 2026.
+- Implementation pins MCP Python SDK `2.4.1` (`MCPServer` and `@tool` decorator) and enforces a two-tool allowlist and four-call cap in host code.
+- Tested here: eight automated tests communicating with a real local MCP subprocess (discovery, retrieval, unknown IDs, host permissions and bounded retries). Not tested: no live LLM tool-calling benchmark is claimed.
+
+
 Your washing machine breaks down. Where did you put the receipt? Was the warranty recorded as one year or two? An AI can help find the answer, but it needs access to the right information, not guesswork.
 
 Instead of building a custom integration for every model, build a small service using an open protocol: MCP.
 
 **Time:** 25 minutes. **Requirements:** Python 3.11+ and the MCP Python SDK. Ollama and a tool-capable local model are optional. No paid API, cloud service or account. Internet access is needed initially to install the SDK and download a model, if chosen.
+
+## What is MCP?
+
+The **Model Context Protocol (MCP)** is an open specification ([modelcontextprotocol.io](https://modelcontextprotocol.io/)) that standardises how an AI application (the host) discovers and calls tools or reads context from external servers via an MCP client. Instead of writing bespoke glue code for each model provider, you implement one MCP server and enforce permissions in the host and server.
 
 ## 1. Where MCP fits
 
