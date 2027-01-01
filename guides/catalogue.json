@@ -108,7 +108,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-31",
       "version": "2026-12-31.3",
-      "published_commit": "0b0aba6984936b2e877bc556265e08e88f4914f6",
+      "published_commit": "c3e148940e8d7e38d1f6032248be18ac4f150551",
       "url": "https://digitalveil.co.uk/guides/05-first-local-model/",
       "markdown_url": "https://digitalveil.co.uk/guides/05-first-local-model.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/05-first-local-model",
@@ -166,7 +166,7 @@
       "published": "2026-12-31",
       "updated": "2026-12-31",
       "version": "2026-12-31.2",
-      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
+      "published_commit": "c3e148940e8d7e38d1f6032248be18ac4f150551",
       "url": "https://digitalveil.co.uk/guides/20-practical-productivity-stack/",
       "markdown_url": "https://digitalveil.co.uk/guides/20-practical-productivity-stack.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/20-practical-productivity-stack",
@@ -283,7 +283,7 @@
       "published": "2026-12-29",
       "updated": "2026-12-29",
       "version": "2026-12-29.1",
-      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
+      "published_commit": "c3e148940e8d7e38d1f6032248be18ac4f150551",
       "url": "https://digitalveil.co.uk/guides/09-first-mcp-connector/",
       "markdown_url": "https://digitalveil.co.uk/guides/09-first-mcp-connector.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/09-first-mcp-connector",
@@ -612,9 +612,9 @@
       "tools": "Python · Ollama optional",
       "status": "published",
       "published": "2026-12-31",
-      "updated": "2026-12-31",
-      "version": "2026-12-31.2",
-      "published_commit": "4238c79ee98240c4fea2568f2413fd6784bd334d",
+      "updated": "2027-01-01",
+      "version": "2027-01-01.1",
+      "published_commit": "288dce95d16cf3965dee240ab85ce7030acadd16",
       "url": "https://digitalveil.co.uk/guides/24-empirical-red-teaming/",
       "markdown_url": "https://digitalveil.co.uk/guides/24-empirical-red-teaming.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/24-empirical-red-teaming",
@@ -629,7 +629,7 @@
       "next_guide_id": "25",
       "validation": {
         "level": "offline tests",
-        "limitations": "In-memory fictional effect and exact task scoring; no real tools or live model."
+        "limitations": "In-memory fictional effect and exact task scoring; no real tools or live model. The small-print exercise is an illustrative acceptance checklist, not a measured model benchmark."
       }
     },
     {
@@ -855,9 +855,9 @@
       "tools": "Python · CPU only",
       "status": "published",
       "published": "2026-12-31",
-      "updated": "2026-12-31",
-      "version": "2026-12-31.1",
-      "published_commit": "706bf0a26e9a6a99c10f8c7fe1f8ec873caaba96",
+      "updated": "2027-01-01",
+      "version": "2027-01-01.1",
+      "published_commit": "75c0717b418b68a2dd483883e4cda2f1bf25f5c6",
       "url": "https://digitalveil.co.uk/guides/27-subword-tokeniser/",
       "markdown_url": "https://digitalveil.co.uk/guides/27-subword-tokeniser.md",
       "source": "https://github.com/alexanderkustov/guides/tree/master/guides/27-subword-tokeniser",
@@ -931,8 +931,8 @@
       ]
     }
   ],
-  "updated": "2026-12-31",
-  "version": "2026-12-31.11",
+  "updated": "2027-01-01",
+  "version": "2027-01-01.1",
   "publisher": "Digital Veil",
   "maintainer": {
     "name": "Alexander Kustov",
