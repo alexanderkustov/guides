@@ -44,6 +44,8 @@ Keep the API on its default loopback interface (127.0.0.1:11434). Do not expose 
 
 Begin small. The B in a model's name refers to billions of parameters, not gigabytes of memory. Quantisation stores weights at lower numerical precision, reducing disk space and memory usage at a potential cost to accuracy. Larger prompts and generated text also need working memory.
 
+Before you download, compare the [local model recommendations](https://digitalveil.co.uk/guides/#local-models) by task, file size and hardware.
+
 Here are candidate models and approximate listed download sizes as of 29 December 2026. These are **not RAM requirements or performance rankings**.
 
 - [Qwen 3.5 0.8B](https://ollama.com/library/qwen3.5:0.8b) — about 1.2–1.3 GB. A small starting point on limited hardware.

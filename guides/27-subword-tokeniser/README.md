@@ -41,14 +41,59 @@ The JSON array records each winning pair in order. Its first entry defines ID 25
 
 ## Read the held-out result
 
-On the supplied fictional fixtures the nine merges give a vocabulary of 265 IDs, including the original 256. The first note falls from 18 byte tokens to 14 tokens because the learned piece `lamp ` includes its trailing space. The second, `loose clamp`, falls from 11 to 6. Look at its last two pieces, `lam` and `p`. Without a following space the rule for `p␠` cannot fire. Together the notes take 20 prediction positions for 29 original bytes. File compression also depends on how IDs and the merge table are stored.
+On the supplied fictional fixtures the nine merges give a vocabulary of 265 IDs, including the original 256. The first note falls from 18 byte tokens to 14 tokens because the learned piece `lamp ` includes its trailing space. The second, `loose clamp`, falls from 11 to 6. Look at its last two pieces, `lam` and `p`. Without a following space the rule for `p␠` cannot fire. Together the notes take 20 tokens for 29 original bytes. File compression also depends on how IDs and the merge table are stored.
 
 The offline tests check exact merge order and held-out IDs after saving and loading, note boundaries, overlapping repeats, empty input and unseen Unicode. These fixture counts measure sequence length. They give no estimate of next-token accuracy on real repair notes.
 
+## What does one space change?
+
+Write down the IDs you expect for `lamp` at the end of a note. Then add one space after the p. Which version takes fewer tokens? Keep the quotes in these commands so the shell passes the final space to Python.
+
+```sh
+python3 tokeniser.py encode merges.json "lamp"
+python3 tokeniser.py encode merges.json "lamp "
+```
+
+For `lamp`, the first two merges build `lam` (257), leaving `p` (112) on its own. With a space, the third merge joins `p` and the space into ID 258. The fourth joins 257 and 258 into ID 259. Adding a byte has shortened the sequence from two tokens to one. Decode 259 and the space comes back with the word.
+
 ## Carry the same targets into the next lab
 
-Keep the merge table and both fixture files. For each note independently, take the encoded IDs except the last as inputs and the same IDs except the first as targets. For `loose clamp`, the first training-style question would be whether ID 263 follows ID 260. Keep that note held out when comparing the count-based baseline with the neural predictor. Both must predict the same positions with the same vocabulary for their losses to be comparable.
+Keep the merge table and both fixture files. For `loose clamp`, the encoder prints `[260, 263, 32, 99, 257, 112]`. Cover the first ID to read the five targets. Cover the last ID instead to read the five inputs. At the first position the model sees `lo` (260) and must predict `ose` (263). At the last position the correct next piece is `p` (112).
 
-For a variation, replace one training note with another fictional job, save a second table and compare the pieces on the original held-out notes. A changed ID can represent different bytes in the two tables. Keep each table with the model trained on its IDs.
+Repeat the shift for the 14-token note. It supplies 13 targets, giving 18 scored predictions across the two notes. Joining the notes before shifting would add a spurious question about what follows the end of the first job. Keep the notes separate and score both predictors on these same 18 targets when comparing their held-out losses.
+
+## Retrain after changing one job note
+
+Suppose the first job had been `loose hinge` instead of `lamp dim`. The training set would then contain `loose` three times. Predict how the new table will split the first word of `loose clamp`. In the lab directory, start `python3` and enter the following lines. They change the first note in memory and save the new table alongside `merges.json`.
+
+```python
+from pathlib import Path
+from tokeniser import notes, save, train
+
+jobs = notes("training.json")
+jobs[0] = "loose hinge"
+save(Path("merges-hinge.json"), train(jobs))
+exit()
+```
+
+Back in the terminal, encode the same two held-out notes with each table. Look at both the IDs and the bytes printed beside them.
+
+```sh
+python3 tokeniser.py encode merges.json
+python3 tokeniser.py encode merges-hinge.json
+```
+
+For `loose clamp`, the original table starts with `lo` (260) and `ose` (263). The new table builds `lo` and `os`, joins them into `loos`, then adds `e`. Its first token now covers the whole word. Read each line below as the pieces of the same note, with ␠ marking its space.
+
+```text
+Original   lo (260)     ose (263)   ␠ (32)   c (99)   lam (257)   p (112)
+Retrained  loose (263)              ␠ (32)   c (99)   lam (258)   p (112)
+```
+
+The second encoding saves one token, dropping from six to five. The other held-out note, `lamp at café 🔧`, still takes 14 tokens. Its opening piece still covers `lamp `, including the space, but its ID moves from 259 to 262. Across both notes the total falls from 20 tokens to 19.
+
+Imagine a predictor trained with the original table emits ID 263. Its intended text is `ose`. Decoding that same prediction with the retrained table would print `loose`. Both tables contain 265 IDs, so checking vocabulary size alone would miss the mistake. Keep `merges.json` with the original predictor and use that pair for the next lab.
 
 The example code and fixtures are available under the [MIT licence](https://digitalveil.co.uk/guides/27-subword-tokeniser/LICENSE.txt).
+
+Next draft: [Train a neural next-token predictor](https://github.com/alexanderkustov/digitalveil.co.uk/tree/main/drafts/28-neural-next-token-predictor).

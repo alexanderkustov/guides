@@ -142,3 +142,5 @@ When you outgrow copy-and-paste and want local Python code to read folders, call
 - Starter files ([weekly-inbox.txt](https://digitalveil.co.uk/guides/20-practical-productivity-stack/weekly-inbox.txt), [weekly-review-prompt.txt](https://digitalveil.co.uk/guides/20-practical-productivity-stack/weekly-review-prompt.txt), [stack-checklist.md](https://digitalveil.co.uk/guides/20-practical-productivity-stack/stack-checklist.md)) are published by Digital Veil under the [MIT licence](https://digitalveil.co.uk/guides/20-practical-productivity-stack/LICENSE.txt).
 - [Ollama quickstart](https://docs.ollama.com/quickstart) and [local-only mode FAQ](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features).
 - Third-party models (`Qwen 3.5`, `Ministral 3`) retain their own licences on [Ollama](https://ollama.com/library).
+
+Try the [AI adoption maturity self-assessment preview](https://digitalveil.co.uk/guides/outline/ai-adoption-maturity-self-assessment/) with your weekly review.

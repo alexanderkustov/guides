@@ -40,6 +40,8 @@ MCP makes the connector reusable with compatible hosts. It does not mean every L
 
 Our fictional household records contain two approved items: a washing machine and headphones. The server exposes only two read-only functions.
 
+Before connecting the model, decide what a receipt lookup needs. It can search the catalogue and read a matching record. Editing a warranty or opening an arbitrary file falls outside that job. Enforce those limits in the host and server. You’ll extend this idea in [Least privilege and safe tool use](https://digitalveil.co.uk/guides/21-least-privilege-safe-tools/).
+
 - list_items: returns the known item IDs.
 - lookup_receipt: returns one exact record by its ID, including purchase date, recorded warranty end and receipt reference.
 
