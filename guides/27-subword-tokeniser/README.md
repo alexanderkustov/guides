@@ -1,6 +1,6 @@
 # Digital Veil — Guide 27: Build a subword tokeniser
 
-Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2026-12-31 · Edition 2026-12-31.1.
+Maintained by [Alexander Kustov](https://github.com/alexanderkustov) · Digital Veil. Published 2026-12-31 · Updated 2027-01-01 · Edition 2027-01-01.1.
 
 Canonical guide: https://digitalveil.co.uk/guides/27-subword-tokeniser/ · Public source: https://github.com/alexanderkustov/guides/tree/master/guides/27-subword-tokeniser
 
@@ -96,4 +96,4 @@ Imagine a predictor trained with the original table emits ID 263. Its intended t
 
 The example code and fixtures are available under the [MIT licence](https://digitalveil.co.uk/guides/27-subword-tokeniser/LICENSE.txt).
 
-Next draft: [Train a neural next-token predictor](https://github.com/alexanderkustov/digitalveil.co.uk/tree/main/drafts/28-neural-next-token-predictor).
+Next planned lesson: Train a neural next-token predictor (not yet published).
